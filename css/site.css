@@ -140,7 +140,6 @@ h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.1; letter-spacing: -.0
   font-size: clamp(1.25rem, 3.8vw, 2.25rem);
 }
 .level-tag { padding: .3em .72em; background: var(--soft); border-radius: 2rem; color: #285d30; font-size: .68em; text-decoration: none; }
-.compact-title { display: none; }
 .test-progress { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .3rem 1rem; }
 progress { accent-color: var(--green); width: 100%; }
 .test-progress progress { appearance: none; height: .62rem; border: 0; border-radius: 2rem; overflow: hidden; background: var(--line); }
@@ -156,7 +155,7 @@ progress { accent-color: var(--green); width: 100%; }
   flex-wrap: wrap;
   align-items: start;
   gap: .35rem clamp(.4rem, 2.2vw, 1.5rem);
-  margin: 0 auto calc(var(--field-height) + var(--field-gap) + .4rem);
+  margin: 0 auto;
   max-width: 40rem;
 }
 .word { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; max-inline-size: 100%; font-size: clamp(1.4rem, 4.5vw, 2.75rem); font-weight: 500; line-height: 1.15; }
@@ -184,7 +183,7 @@ input {
   min-height: 2.75rem;
 }
 input::placeholder { color: #58656e; opacity: 1; }
-.answer { position: absolute; left: 0; top: calc(100% + var(--field-gap)); width: 100%; height: var(--field-height); }
+.answer { display: block; width: min(100%, 40rem); min-height: var(--field-height); margin: var(--field-gap) auto .4rem; }
 .hints-block > p { color: #394650; font-size: .94rem; max-width: 40rem; margin-inline: auto; }
 .hints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; padding: 0; margin: 1.35rem 0 0; list-style: none; }
 .hints li {
@@ -279,45 +278,12 @@ dd { margin: 0; }
   .exercise-actions button { width: 100%; }
 }
 
-.page-test.keyboard-open .site-header,
-.keyboard-open .full-title,
-.keyboard-open .exercise-heading h1 .chevron,
-.keyboard-open .blank-marker { display: none; }
-.page-test.keyboard-open .shell { width: min(100% - 1rem, 38rem); margin: 0 auto; padding: .3rem 0; }
-.keyboard-open .exercise-heading { gap: .35rem; margin-bottom: .4rem; padding: 0 .25rem; }
-.keyboard-open .exercise-heading h1 { justify-content: start; gap: .7rem; font-size: 1.1rem; }
-.keyboard-open .level-tag { background: transparent; padding: .24rem .45rem; height: 1.7rem; font-size: 0; }
-.keyboard-open .level-tag::before { content: "‹"; font-size: 1.4rem; line-height: 1; }
-.keyboard-open .compact-title { display: inline; }
-.keyboard-open .test-progress { grid-template-columns: 1fr auto; gap: .15rem .65rem; font-size: .78rem; }
-.keyboard-open #word-stage { grid-column: 1 / -1; text-align: center; }
-.keyboard-open .test-progress progress { grid-column: 1; grid-row: auto; height: .45rem; }
-.keyboard-open .exercise { border: 0; border-radius: 0; padding: 0; box-shadow: none; }
-.keyboard-open .sentence {
-  gap: .15rem .5rem;
-  margin: 0 0 .45rem;
-  border: 1px solid var(--line);
-  padding: .45rem .3rem;
-  border-radius: .9rem;
+.hints .hint-correct {
+  color: var(--green);
+  background: var(--soft);
+  border-color: #84ae90;
+  box-shadow: 0 0 .65rem #4f986b38;
 }
-.keyboard-open .word { font-size: clamp(1rem, 4.4vw, 1.3rem); }
-.keyboard-open .word-line { align-items: center; min-height: 2.1rem; }
-.keyboard-open .gloss { font-size: .74rem; margin-top: 0; }
-.keyboard-open .answer { position: static; width: clamp(4rem, 20vw, 6rem); min-height: 2rem; height: 2rem; padding: .1rem .27rem; text-align: center; border-color: #238548; }
-.keyboard-open .answer:focus { outline: 0; box-shadow: inset 0 0 0 1px #238548; }
-.keyboard-open .phrase-answer { width: clamp(8rem, 55vw, 14rem); }
-.keyboard-open .hints-block { border: 1px solid var(--line); background: #f7f8f8; padding: .35rem; border-radius: .9rem; }
-.keyboard-open .hints-block > p { font-size: .76rem; margin: 0; }
-.keyboard-open .hints { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: .28rem; gap: .22rem; }
-.keyboard-open .hints li { padding: .16rem .1rem; font-size: .8rem; border-radius: .45rem; }
-.keyboard-open .exercise-actions { margin-top: .4rem; }
-.keyboard-open .exercise-actions button { min-height: 2.1rem; padding-block: .3rem; font-size: .85rem; }
-
-@media (max-width: 22.5rem) {
-  .keyboard-open .hints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.keyboard-short .exercise-heading { display: none; }
 
 .answer[data-result] { opacity: 1; }
 .answer[data-result="correct"] {

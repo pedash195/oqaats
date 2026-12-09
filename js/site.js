@@ -164,7 +164,6 @@ async function loadExercise() {
 
   levelLink.textContent = level;
   levelLink.setAttribute('aria-label', `Рівень ${level}. До всіх рівнів`);
-  document.querySelector('#compact-level').textContent = level;
   document.title = `Тест ${level} · Німецька онлайн`;
 
   try {
@@ -184,24 +183,12 @@ function startPractice(questions, loading) {
   const progress = document.querySelector('#test-progress');
   const sourceNote = document.querySelector('#exercise-source');
   const sourceLink = sourceNote.querySelector('a');
-  const answer = document.createElement('input');
+  const answer = document.querySelector('#answer');
   let queue = [];
   let nextIndex = 0;
   let question;
   let stage;
   let submitted = false;
-
-  answer.className = 'answer';
-  answer.lang = 'de';
-  answer.type = 'text';
-  answer.required = true;
-  answer.autocomplete = 'off';
-  answer.autocapitalize = 'none';
-  answer.spellcheck = false;
-  answer.enterKeyHint = 'done';
-  answer.placeholder = 'Впишіть відповідь німецькою';
-  answer.setAttribute('aria-label', 'Пропущене слово або вираз німецькою');
-  answer.setAttribute('aria-describedby', 'blank-gloss instructions');
 
   function showNext() {
     while (nextIndex < queue.length && readWord(queue[nextIndex].wordId).stage === 'learned') {
@@ -241,10 +228,9 @@ function startPractice(questions, loading) {
     answer.value = '';
     delete answer.dataset.result;
     answer.removeAttribute('aria-invalid');
-    answer.classList.toggle('phrase-answer', question.answer.includes(' '));
     answer.disabled = false;
     answer.readOnly = false;
-    renderSentence(sentence, question.words, answer);
+    renderSentence(sentence, question.words);
     sourceNote.hidden = !question.source;
     if (question.source) {
       sourceLink.textContent = question.source.author + ' · Tatoeba';
@@ -294,6 +280,9 @@ function startPractice(questions, loading) {
       feedback.textContent = 'Прогрес уже оновлено. Перейдіть до наступного завдання.';
     } else if (!correct) {
       updateStreak(stage, 0);
+      for (const hint of hintList.children) {
+        if (hint.textContent === question.answer) hint.classList.add('hint-correct');
+      }
       feedback.textContent = `Правильна відповідь — ${question.answer}. Серію на цьому етапі скинуто.`;
     } else if (result.stage !== stage) {
       updateStreak(stage, readTargets()[stage]);
@@ -317,7 +306,6 @@ function startPractice(questions, loading) {
     if (question) sentence.focus();
   });
 
-  watchKeyboard(answer, sentence, hintList);
   showNext();
 }
 
@@ -331,7 +319,7 @@ function updateStreak(stage, streak) {
   meter.value = streak;
 }
 
-function renderSentence(sentence, words, answer) {
+function renderSentence(sentence, words) {
   sentence.replaceChildren();
   for (const word of words) {
     const token = document.createElement('span');
@@ -354,7 +342,7 @@ function renderSentence(sentence, words, answer) {
       blank.setAttribute('aria-hidden', 'true');
       gloss.id = 'blank-gloss';
       german.textContent = word.after || '';
-      line.append(blank, answer, german);
+      line.append(blank, german);
     }
 
     token.append(line, gloss);
@@ -369,70 +357,4 @@ function renderHints(hintList, hints) {
     item.textContent = hint;
     hintList.append(item);
   }
-}
-
-function watchKeyboard(answer, sentence, hints) {
-  const viewport = window.visualViewport;
-  const touchScreen = window.matchMedia('(any-pointer: coarse)');
-  const visibleHeight = () => viewport?.height ?? window.innerHeight;
-  const placeholder = answer.placeholder;
-  let restingHeight = visibleHeight();
-  let restingWidth = window.innerWidth;
-  let keyboardWasVisible = false;
-  let layoutFrame;
-
-  function scheduleLayout() {
-    cancelAnimationFrame(layoutFrame);
-    layoutFrame = requestAnimationFrame(updateLayout);
-  }
-
-  function updateLayout() {
-    const height = visibleHeight();
-    const focused = document.activeElement === answer;
-    if (window.innerWidth !== restingWidth) {
-      restingWidth = window.innerWidth;
-      restingHeight = height;
-      keyboardWasVisible = false;
-    }
-    const reduced = restingHeight - height > 90;
-
-    if (!focused) {
-      if (!reduced || window.innerWidth > window.innerHeight) {
-        restingHeight = height;
-      }
-      keyboardWasVisible = false;
-    } else if (reduced) {
-      keyboardWasVisible = true;
-    }
-
-    const zoomed = (viewport?.scale ?? 1) > 1.05;
-    const compact = focused && !zoomed && (reduced || (touchScreen.matches && !keyboardWasVisible));
-    document.body.classList.toggle('keyboard-open', compact);
-    document.body.classList.toggle('keyboard-short', compact && height < 290);
-    answer.placeholder = compact ? '' : placeholder;
-
-    if (compact) {
-      const viewportTop = viewport?.offsetTop ?? 0;
-      const viewportBottom = viewportTop + height;
-      const sentenceBounds = sentence.getBoundingClientRect();
-      const taskBottom = hints.hidden ? sentenceBounds.bottom : hints.getBoundingClientRect().bottom;
-
-      if (taskBottom - sentenceBounds.top <= height) {
-        if (sentenceBounds.top < viewportTop || taskBottom > viewportBottom) {
-          sentence.scrollIntoView({ block: 'start' });
-        }
-      } else {
-        // Long sentences still scroll when the keyboard leaves little room.
-        const field = answer.getBoundingClientRect();
-        if (field.top < viewportTop || field.bottom > viewportBottom) {
-          answer.scrollIntoView({ block: 'center' });
-        }
-      }
-    }
-  }
-
-  answer.addEventListener('focus', updateLayout);
-  answer.addEventListener('blur', scheduleLayout);
-  window.addEventListener('resize', scheduleLayout);
-  viewport?.addEventListener('resize', scheduleLayout);
 }

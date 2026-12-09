@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Тест · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/site.css?v=stable-test-layout">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js" defer></script>
   <script src="./js/progress.js" defer></script>
-  <script src="./js/site.js" defer></script>
+  <script src="./js/site.js?v=stable-test-layout" defer></script>
 </head>
 <body class="page-test">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -30,8 +30,7 @@
       <h1 id="test-title">
         <a class="level-tag" id="test-level" href="./index.html" aria-label="Усі рівні">A1</a>
         <span class="chevron" aria-hidden="true"></span>
-        <span class="full-title">Проходження тесту</span>
-        <span class="compact-title">Рівень <span id="compact-level">A1</span></span>
+        <span>Проходження тесту</span>
       </h1>
       <div class="test-progress" id="test-progress" hidden>
         <span id="word-stage"></span>
@@ -44,6 +43,7 @@
       <noscript>Для перегляду завдання потрібен JavaScript.</noscript>
       <form id="exercise" hidden>
         <div id="sentence" class="sentence" role="group" aria-label="Німецьке речення з дослівним перекладом"></div>
+        <input id="answer" class="answer" type="text" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="Впишіть відповідь німецькою" aria-label="Пропущене слово або вираз німецькою" aria-describedby="blank-gloss instructions" required>
         <div class="hints-block">
           <p id="instructions"><span class="guided-instructions">Впишіть відповідь німецькою. Нижче є чотири підказки.</span><span class="recall-instructions" hidden>Впишіть пропущене слово або вираз німецькою.</span></p>
           <ul id="hints" class="hints" aria-label="Підказки" lang="de"></ul>
