@@ -377,11 +377,23 @@ function watchKeyboard(answer, sentence, hints) {
   const visibleHeight = () => viewport?.height ?? window.innerHeight;
   const placeholder = answer.placeholder;
   let restingHeight = visibleHeight();
+  let restingWidth = window.innerWidth;
   let keyboardWasVisible = false;
+  let layoutFrame;
+
+  function scheduleLayout() {
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = requestAnimationFrame(updateLayout);
+  }
 
   function updateLayout() {
     const height = visibleHeight();
     const focused = document.activeElement === answer;
+    if (window.innerWidth !== restingWidth) {
+      restingWidth = window.innerWidth;
+      restingHeight = height;
+      keyboardWasVisible = false;
+    }
     const reduced = restingHeight - height > 90;
 
     if (!focused) {
@@ -393,25 +405,34 @@ function watchKeyboard(answer, sentence, hints) {
       keyboardWasVisible = true;
     }
 
-    const compact = focused && (reduced || (touchScreen.matches && !keyboardWasVisible));
+    const zoomed = (viewport?.scale ?? 1) > 1.05;
+    const compact = focused && !zoomed && (reduced || (touchScreen.matches && !keyboardWasVisible));
     document.body.classList.toggle('keyboard-open', compact);
     document.body.classList.toggle('keyboard-short', compact && height < 290);
     answer.placeholder = compact ? '' : placeholder;
 
     if (compact) {
       const viewportTop = viewport?.offsetTop ?? 0;
-      const taskTop = sentence.getBoundingClientRect().top;
-      const taskBottom = hints.hidden ? sentence.getBoundingClientRect().bottom : hints.getBoundingClientRect().bottom;
+      const viewportBottom = viewportTop + height;
+      const sentenceBounds = sentence.getBoundingClientRect();
+      const taskBottom = hints.hidden ? sentenceBounds.bottom : hints.getBoundingClientRect().bottom;
 
-      // Keep the entire prompt and hints visible whenever they fit in the viewport.
-      if (taskBottom - taskTop <= height && (taskTop < viewportTop || taskBottom > viewportTop + height)) {
-        sentence.scrollIntoView({ block: 'start' });
+      if (taskBottom - sentenceBounds.top <= height) {
+        if (sentenceBounds.top < viewportTop || taskBottom > viewportBottom) {
+          sentence.scrollIntoView({ block: 'start' });
+        }
+      } else {
+        // Long sentences still scroll when the keyboard leaves little room.
+        const field = answer.getBoundingClientRect();
+        if (field.top < viewportTop || field.bottom > viewportBottom) {
+          answer.scrollIntoView({ block: 'center' });
+        }
       }
     }
   }
 
   answer.addEventListener('focus', updateLayout);
-  answer.addEventListener('blur', () => requestAnimationFrame(updateLayout));
-  window.addEventListener('resize', updateLayout);
-  viewport?.addEventListener('resize', updateLayout);
+  answer.addEventListener('blur', scheduleLayout);
+  window.addEventListener('resize', scheduleLayout);
+  viewport?.addEventListener('resize', scheduleLayout);
 }
