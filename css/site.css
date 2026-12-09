@@ -159,18 +159,10 @@ progress { accent-color: var(--green); width: 100%; }
   max-width: 40rem;
 }
 .word { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; max-inline-size: 100%; font-size: clamp(1.4rem, 4.5vw, 2.75rem); font-weight: 500; line-height: 1.15; }
-.word-line { display: flex; align-items: baseline; max-inline-size: 100%; min-height: 1.2em; }
+.word-line { display: block; max-inline-size: 100%; min-height: 1.2em; text-align: center; }
 .word-line > [lang="de"], .gloss { min-inline-size: 0; overflow-wrap: anywhere; text-align: center; }
 .gloss { margin-top: .25em; font-size: .52em; font-weight: 400; color: var(--muted); }
-.blank-marker { position: relative; flex: 0 0 2.5em; }
-.blank-marker::before { content: "\00a0"; }
-.blank-marker::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: .12em;
-  border-bottom: .085em solid currentColor;
-}
+.blank-marker { white-space: nowrap; }
 input {
   min-width: 0;
   border-radius: .8rem;

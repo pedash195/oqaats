@@ -339,6 +339,7 @@ function renderSentence(sentence, words) {
     } else {
       const blank = document.createElement('span');
       blank.className = 'blank-marker';
+      blank.textContent = '_____';
       blank.setAttribute('aria-hidden', 'true');
       gloss.id = 'blank-gloss';
       german.textContent = word.after || '';
