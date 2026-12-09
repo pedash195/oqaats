@@ -176,7 +176,7 @@ input {
 }
 input::placeholder { color: #58656e; opacity: 1; }
 .answer { display: block; width: min(100%, 40rem); min-height: var(--field-height); margin: var(--field-gap) auto .4rem; }
-.hints-block > p { color: #394650; font-size: .94rem; max-width: 40rem; margin-inline: auto; }
+.sentence-translation { color: #394650; font-size: .94rem; max-width: 40rem; margin: .55rem auto 0; overflow-wrap: anywhere; }
 .hints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; padding: 0; margin: 1.35rem 0 0; list-style: none; }
 .hints li {
   border: 1px solid #dfe3e6;

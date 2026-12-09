@@ -167,15 +167,26 @@ async function loadExercise() {
   document.title = `Тест ${level} · Німецька онлайн`;
 
   try {
-    const [exercises] = await Promise.all([fetchExercises(), accountReady]);
-    startPractice(exercises[level], loading);
+    const [exercises, translations] = await Promise.all([fetchExercises(), fetchTranslations(), accountReady]);
+    startPractice(exercises[level], translations, loading);
   } catch {
     loading.textContent = 'Не вдалося завантажити завдання або прогрес. Оновіть сторінку.';
   }
 }
 
-function startPractice(questions, loading) {
+async function fetchTranslations() {
+  try {
+    const response = await fetch('./data/translations-uk.json');
+    if (response.ok) return await response.json();
+  } catch {
+    // The test can still display its interlinear glosses.
+  }
+  return {};
+}
+
+function startPractice(questions, translations, loading) {
   const sentence = document.querySelector('#sentence');
+  const translation = document.querySelector('#sentence-translation');
   const hintList = document.querySelector('#hints');
   const feedback = document.querySelector('#exercise-feedback');
   const checkButton = document.querySelector('#check-answer');
@@ -221,8 +232,6 @@ function startPractice(questions, loading) {
     stage = current.stage;
     updateStreak(stage, current.streak);
     const guided = stage === 'guided';
-    document.querySelector('.guided-instructions').hidden = !guided;
-    document.querySelector('.recall-instructions').hidden = guided;
     hintList.hidden = !guided;
 
     answer.value = '';
@@ -231,6 +240,11 @@ function startPractice(questions, loading) {
     answer.disabled = false;
     answer.readOnly = false;
     renderSentence(sentence, question.words);
+    const completeSentence = question.words.map(word =>
+      word.de || question.answer + (word.after || '')
+    ).join(' ');
+    translation.textContent = Object.hasOwn(translations, completeSentence) ? translations[completeSentence] : '';
+    translation.hidden = !translation.textContent;
     sourceNote.hidden = !question.source;
     if (question.source) {
       sourceLink.textContent = question.source.author + ' · Tatoeba';
