@@ -307,6 +307,12 @@ function startPractice(questions, translations, loading, review) {
   const sourceNote = document.querySelector('#exercise-source');
   const sourceLink = sourceNote.querySelector('a');
   const answer = document.querySelector('#answer');
+  const spelling = document.createElement('p');
+  spelling.className = 'answer answer-spelling';
+  spelling.lang = answer.lang;
+  spelling.dataset.result = 'correct';
+  spelling.hidden = true;
+  answer.after(spelling);
   const nextPracticeQuestion = review ? null : createPracticeQueue(questions);
   let reviewIndex = 0;
   let question;
@@ -350,6 +356,8 @@ function startPractice(questions, translations, loading, review) {
     answer.removeAttribute('aria-invalid');
     answer.disabled = false;
     answer.readOnly = false;
+    answer.hidden = false;
+    spelling.hidden = true;
     renderSentence(sentence, question.words);
     const completeSentence = question.words.map(word =>
       word.de || question.answer + (word.after || '')
@@ -391,9 +399,11 @@ function startPractice(questions, translations, loading, review) {
       return;
     }
 
-    const correct = scoreAnswer(question, answer.value);
+    const match = scoreAnswer(question, answer.value);
+    const correct = Boolean(match);
+    const autoAdvance = correct && (match.typoIndex ?? -1) === -1;
     submitted = true;
-    if (correct) {
+    if (autoAdvance) {
       answer.dataset.result = 'correct';
       // Retain the same editable field while saving so the mobile keyboard can stay open.
       answer.focus();
@@ -423,34 +433,52 @@ function startPractice(questions, translations, loading, review) {
     }
 
     if (correct) {
-      let message = 'Правильно!';
+      let detail = '';
       if (!result) {
-        message = 'Правильно! Прогрес уже оновлено.';
+        detail = 'Прогрес уже оновлено.';
       } else if (review) {
         const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
           .format(new Date(result.reviewDueAt));
-        message = `Правильно! Наступне повторення: ${date}.`;
+        detail = `Наступне повторення: ${date}.`;
       } else if (result.stage !== stage) {
-        message = result.stage === 'learned'
+        detail = result.stage === 'learned'
           ? `Слово ${question.answer} вивчено!`
           : 'Перший етап завершено. Наступного разу це слово буде без варіантів.';
       }
-      showNext(message);
-      return;
-    }
-
-    answer.dataset.result = 'incorrect';
-    answer.setAttribute('aria-invalid', 'true');
-    if (!result) {
-      feedback.textContent = `Правильна відповідь — ${question.answer}. Прогрес уже оновлено.`;
-    } else if (review) {
-      feedback.textContent = `Правильна відповідь — ${question.answer}. Повторимо завтра.`;
-    } else {
-      updateStreak(stage, 0);
-      for (const hint of hintList.children) {
-        if (hint.textContent === question.answer) hint.classList.add('hint-correct');
+      if (autoAdvance) {
+        showNext(detail || 'Правильно!');
+        return;
       }
-      feedback.textContent = `Правильна відповідь — ${question.answer}. Серію на цьому етапі скинуто.`;
+
+      if (!review && result) {
+        updateStreak(stage, result.stage === stage ? result.streak : readTargets()[stage]);
+      }
+      const { characters, typoIndex } = match;
+      const wrongLetter = document.createElement('u');
+      wrongLetter.textContent = characters[typoIndex];
+      spelling.replaceChildren(
+        characters.slice(0, typoIndex).join(''),
+        wrongLetter,
+        characters.slice(typoIndex + 1).join('')
+      );
+      answer.hidden = true;
+      spelling.hidden = false;
+      feedback.textContent = [`Зараховано з опискою. Правильно: ${question.answer}.`, detail]
+        .join(' ').trimEnd();
+    } else {
+      answer.dataset.result = 'incorrect';
+      answer.setAttribute('aria-invalid', 'true');
+      if (!result) {
+        feedback.textContent = `Правильна відповідь — ${question.answer}. Прогрес уже оновлено.`;
+      } else if (review) {
+        feedback.textContent = `Правильна відповідь — ${question.answer}. Повторимо завтра.`;
+      } else {
+        updateStreak(stage, 0);
+        for (const hint of hintList.children) {
+          if (hint.textContent === question.answer) hint.classList.add('hint-correct');
+        }
+        feedback.textContent = `Правильна відповідь — ${question.answer}. Серію на цьому етапі скинуто.`;
+      }
     }
 
     answer.disabled = true;

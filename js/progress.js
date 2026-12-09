@@ -123,8 +123,20 @@ async function saveReview(wordId, correct) {
 }
 
 function scoreAnswer(question, written) {
-  // German nouns must retain their capitalization. Normalize equivalent Unicode spellings.
-  return written.trim().normalize('NFC') === question.answer.normalize('NFC');
+  const characters = Array.from(written.trim().normalize('NFC'));
+  const expected = Array.from(question.answer.normalize('NFC'));
+  if (characters.length !== expected.length) return null;
+
+  const letter = /^\p{L}$/u;
+  let typoIndex = -1;
+  for (let index = 0; index < expected.length; index++) {
+    const entered = characters[index];
+    const correct = expected[index];
+    if (entered.toLowerCase() === correct.toLowerCase()) continue;
+    if (typoIndex !== -1 || !letter.test(entered) || !letter.test(correct)) return null;
+    typoIndex = index;
+  }
+  return { characters, typoIndex };
 }
 
 function shuffle(items) {
