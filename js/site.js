@@ -315,7 +315,7 @@ function startPractice(questions, translations, loading, review) {
   let reviewed = 0;
   let reviewCorrect = 0;
 
-  function showNext() {
+  function showNext(focusSentence = false) {
     question = review ? questions[reviewIndex++] : nextPracticeQuestion();
     if (!question) {
       exercise.hidden = true;
@@ -373,6 +373,11 @@ function startPractice(questions, translations, loading, review) {
     exercise.hidden = false;
     progress.hidden = false;
     loading.hidden = true;
+    if (window.matchMedia('(width > 42rem) and (hover: hover) and (pointer: fine)').matches) {
+      answer.focus();
+    } else if (focusSentence) {
+      sentence.focus();
+    }
   }
 
   exercise.addEventListener('submit', async event => {
@@ -438,10 +443,7 @@ function startPractice(questions, translations, loading, review) {
   });
 
   sentence.tabIndex = -1;
-  nextButton.addEventListener('click', () => {
-    showNext();
-    if (question) sentence.focus();
-  });
+  nextButton.addEventListener('click', () => showNext(true));
 
   showNext();
 }
