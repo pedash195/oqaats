@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <title>Мої заняття · Німецька онлайн</title>
+  <link rel="stylesheet" href="./css/site.css">
+  <script src="./js/progress.js" defer></script>
+  <script src="./js/site.js" defer></script>
+</head>
+<body class="page-lessons">
+  <a href="#main" class="skip">До основного вмісту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html"><span class="flag" aria-hidden="true"></span>Німецька онлайн</a>
+      <button type="button" class="menu-toggle" aria-label="Меню" aria-controls="site-nav" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Головна навігація">
+        <a href="./index.html">Головна</a>
+        <a href="./lessons.html" aria-current="page">Мої заняття</a>
+        <a href="./profile.html">Профіль <span class="person-icon" aria-hidden="true"></span></a>
+        <a class="login-link" href="./login.html">Вхід</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <h1>Мої заняття</h1>
+      <p>Слова, які пройшли обидва етапи.</p>
+    </section>
+    <ul class="lesson-list">
+      <li data-level="A1"><div><h2>A1 · Початковий</h2><progress aria-label="Прогрес A1" max="100" value="0" hidden></progress><small>Завантажую прогрес…</small></div><a href="./test.html?level=A1">Продовжити A1</a></li>
+      <li data-level="A2"><div><h2>A2 · Базовий</h2><progress aria-label="Прогрес A2" max="100" value="0" hidden></progress><small>Завантажую прогрес…</small></div><a href="./test.html?level=A2">Продовжити A2</a></li>
+      <li data-level="B1"><div><h2>B1 · Середній</h2><progress aria-label="Прогрес B1" max="100" value="0" hidden></progress><small>Завантажую прогрес…</small></div><a href="./test.html?level=B1">Продовжити B1</a></li>
+      <li data-level="B2"><div><h2>B2 · Вище середнього</h2><progress aria-label="Прогрес B2" max="100" value="0" hidden></progress><small>Завантажую прогрес…</small></div><a href="./test.html?level=B2">Продовжити B2</a></li>
+    </ul>
+  </main>
+</body>
+</html>

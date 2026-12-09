@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <title>Профіль · Німецька онлайн</title>
+  <link rel="stylesheet" href="./css/site.css">
+  <script src="./js/progress.js" defer></script>
+  <script src="./js/site.js" defer></script>
+</head>
+<body class="page-profile">
+  <a href="#main" class="skip">До основного вмісту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html"><span class="flag" aria-hidden="true"></span>Німецька онлайн</a>
+      <button type="button" class="menu-toggle" aria-label="Меню" aria-controls="site-nav" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Головна навігація">
+        <a href="./index.html">Головна</a>
+        <a href="./lessons.html">Мої заняття</a>
+        <a href="./profile.html" aria-current="page">Профіль <span class="person-icon" aria-hidden="true"></span></a>
+        <a class="login-link" href="./login.html">Вхід</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="card account" aria-labelledby="profile-title">
+      <h1 id="profile-title">Профіль</h1>
+      <dl class="profile-details">
+        <div><dt>Ім’я</dt><dd>Гість</dd></div>
+        <div><dt>Електронна пошта</dt><dd>Не вказано</dd></div>
+      </dl>
+      <div class="links">
+        <a class="primary" href="./login.html">Увійти</a>
+        <a href="./lessons.html">Мої заняття</a>
+      </div>
+    </section>
+    <section class="card account progress-settings" aria-labelledby="progress-settings-title">
+      <h2 id="progress-settings-title">Налаштування навчання</h2>
+      <p>Пороги діють для незавершених етапів. Прогрес зберігається в цьому браузері.</p>
+      <form id="progress-settings" class="stack">
+        <label for="guided-target">Правильних поспіль із варіантами</label>
+        <input id="guided-target" type="number" min="1" max="100" step="1" value="10" required>
+        <label for="recall-target">Правильних поспіль без варіантів</label>
+        <input id="recall-target" type="number" min="1" max="100" step="1" value="10" required>
+        <button class="primary" type="submit">Зберегти налаштування</button>
+        <p id="settings-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
