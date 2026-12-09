@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./css/site.css">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js" defer></script>
-  <script src="./js/site.js" defer></script>
+  <script src="./js/site.js?v=google-login" defer></script>
 </head>
 <body class="page-login">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -28,6 +28,10 @@
     <section class="card account" aria-labelledby="login-title">
       <h1 id="login-title">Вхід</h1>
       <p>Увійдіть, щоб зберігати прогрес і продовжувати заняття на різних пристроях.</p>
+      <div class="stack">
+        <button id="google-login" class="primary" type="button">Продовжити з Google</button>
+        <p id="google-feedback" class="feedback" role="status"></p>
+      </div>
       <form id="login-form" class="stack">
         <label for="email">Електронна пошта</label>
         <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
@@ -37,7 +41,10 @@
         <button class="primary" type="submit" value="register">Зареєструватися</button>
         <p id="login-feedback" class="feedback" role="status"></p>
       </form>
-      <a href="./profile.html">Відкрити профіль</a>
+      <div class="links">
+        <a href="./profile.html">Відкрити профіль</a>
+        <a href="./privacy.html">Політика приватності</a>
+      </div>
     </section>
   </main>
 </body>

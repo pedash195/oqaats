@@ -18,6 +18,26 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const googleLogin = document.querySelector('#google-login');
+if (googleLogin) {
+  googleLogin.addEventListener('click', async () => {
+    const feedback = document.querySelector('#google-feedback');
+    googleLogin.disabled = true;
+    feedback.textContent = 'Відкриваю вхід через Google…';
+    try {
+      await accountReady;
+      const { error } = await accountClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: new URL('./profile.html', location.href).href }
+      });
+      if (error) throw error;
+    } catch {
+      feedback.textContent = 'Не вдалося відкрити вхід через Google. Спробуйте ще раз.';
+      googleLogin.disabled = false;
+    }
+  });
+}
+
 const login = document.querySelector('#login-form');
 if (login) {
   login.addEventListener('submit', async event => {
