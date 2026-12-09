@@ -315,7 +315,7 @@ function startPractice(questions, translations, loading, review) {
   let reviewed = 0;
   let reviewCorrect = 0;
 
-  function showNext(focusSentence = false) {
+  function showNext(previousFeedback = '') {
     question = review ? questions[reviewIndex++] : nextPracticeQuestion();
     if (!question) {
       exercise.hidden = true;
@@ -365,7 +365,7 @@ function startPractice(questions, translations, loading, review) {
     if (guided) renderHints(hintList, question.hints);
 
     submitted = false;
-    feedback.textContent = '';
+    feedback.textContent = previousFeedback;
     nextButton.textContent = review && reviewIndex === questions.length ? 'Завершити повторення' : 'Наступне завдання';
     nextButton.hidden = true;
     checkButton.hidden = false;
@@ -373,12 +373,14 @@ function startPractice(questions, translations, loading, review) {
     exercise.hidden = false;
     progress.hidden = false;
     loading.hidden = true;
-    if (window.matchMedia('(width > 42rem) and (hover: hover) and (pointer: fine)').matches) {
-      answer.focus();
-    } else if (focusSentence) {
-      sentence.focus();
-    }
+    answer.focus();
   }
+
+  answer.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    if (!submitted && !event.repeat) exercise.requestSubmit(checkButton);
+  });
 
   exercise.addEventListener('submit', async event => {
     event.preventDefault();
@@ -391,8 +393,14 @@ function startPractice(questions, translations, loading, review) {
 
     const correct = scoreAnswer(question, answer.value);
     submitted = true;
+    if (correct) {
+      answer.dataset.result = 'correct';
+      // Retain the same editable field while saving so the mobile keyboard can stay open.
+      answer.focus();
+    } else {
+      answer.readOnly = true;
+    }
     checkButton.disabled = true;
-    answer.readOnly = true;
 
     let result;
     try {
@@ -404,36 +412,45 @@ function startPractice(questions, translations, loading, review) {
       submitted = false;
       checkButton.disabled = false;
       answer.readOnly = false;
+      delete answer.dataset.result;
       return;
     }
 
-    answer.dataset.result = correct ? 'correct' : 'incorrect';
-    answer.setAttribute('aria-invalid', String(!correct));
-    if (!result) {
-      feedback.textContent = 'Прогрес уже оновлено. Перейдіть до наступного завдання.';
-    } else if (review) {
+    if (review && result) {
       reviewed++;
       if (correct) reviewCorrect++;
       document.querySelector('#test-meter').value = reviewIndex;
-      const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
-        .format(new Date(result.reviewDueAt));
-      feedback.textContent = correct
-        ? `Правильно! Наступне повторення: ${date}.`
-        : `Правильна відповідь — ${question.answer}. Повторимо завтра.`;
-    } else if (!correct) {
+    }
+
+    if (correct) {
+      let message = 'Правильно!';
+      if (!result) {
+        message = 'Правильно! Прогрес уже оновлено.';
+      } else if (review) {
+        const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
+          .format(new Date(result.reviewDueAt));
+        message = `Правильно! Наступне повторення: ${date}.`;
+      } else if (result.stage !== stage) {
+        message = result.stage === 'learned'
+          ? `Слово ${question.answer} вивчено!`
+          : 'Перший етап завершено. Наступного разу це слово буде без варіантів.';
+      }
+      showNext(message);
+      return;
+    }
+
+    answer.dataset.result = 'incorrect';
+    answer.setAttribute('aria-invalid', 'true');
+    if (!result) {
+      feedback.textContent = `Правильна відповідь — ${question.answer}. Прогрес уже оновлено.`;
+    } else if (review) {
+      feedback.textContent = `Правильна відповідь — ${question.answer}. Повторимо завтра.`;
+    } else {
       updateStreak(stage, 0);
       for (const hint of hintList.children) {
         if (hint.textContent === question.answer) hint.classList.add('hint-correct');
       }
       feedback.textContent = `Правильна відповідь — ${question.answer}. Серію на цьому етапі скинуто.`;
-    } else if (result.stage !== stage) {
-      updateStreak(stage, readTargets()[stage]);
-      feedback.textContent = result.stage === 'learned'
-        ? `Слово ${question.answer} вивчено!`
-        : 'Перший етап завершено. Наступного разу це слово буде без варіантів.';
-    } else {
-      updateStreak(stage, result.streak);
-      feedback.textContent = 'Правильно!';
     }
 
     answer.disabled = true;
@@ -442,8 +459,7 @@ function startPractice(questions, translations, loading, review) {
     nextButton.focus();
   });
 
-  sentence.tabIndex = -1;
-  nextButton.addEventListener('click', () => showNext(true));
+  nextButton.addEventListener('click', () => showNext());
 
   showNext();
 }
