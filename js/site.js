@@ -18,6 +18,18 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const profileLabel = nav.querySelector('.profile-label');
+if (profileLabel && typeof authReady !== 'undefined') {
+  authReady.then(() => {
+    const metadata = accountUser?.user_metadata;
+    const name = [metadata?.full_name, metadata?.name, metadata?.given_name]
+      .find(value => typeof value === 'string' && value.trim());
+    if (name) profileLabel.textContent = name.trim();
+  }, () => {
+    // Keep the default label when the session cannot be restored.
+  });
+}
+
 const googleLogin = document.querySelector('#google-login');
 if (googleLogin) {
   googleLogin.addEventListener('click', async () => {
