@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Мої заняття · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/site.css?v=review">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js" defer></script>
-  <script src="./js/progress.js" defer></script>
-  <script src="./js/site.js" defer></script>
+  <script src="./js/progress.js?v=review" defer></script>
+  <script src="./js/site.js?v=review" defer></script>
 </head>
 <body class="page-lessons">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -29,6 +29,13 @@
     <section class="intro">
       <h1>Мої заняття</h1>
       <p>Слова, які пройшли обидва етапи.</p>
+    </section>
+    <section class="card review-card" aria-labelledby="review-title">
+      <div>
+        <h2 id="review-title">Повторити сьогодні</h2>
+        <p id="review-count" role="status">Завантажую чергу…</p>
+      </div>
+      <a id="review-start" class="primary" href="./test.html?review=1" hidden>Почати повторення</a>
     </section>
     <ul class="lesson-list">
       <li data-level="A1"><div><h2>A1 · Початковий</h2><progress aria-label="Прогрес A1" max="100" value="0" hidden></progress><small>Завантажую прогрес…</small></div><a href="./test.html?level=A1">Продовжити A1</a></li>

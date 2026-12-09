@@ -149,8 +149,17 @@ if (levelCards.length) {
 }
 
 async function updateLevelCards(catalog, cards) {
+  const reviewCount = document.querySelector('#review-count');
+  const reviewStart = document.querySelector('#review-start');
   try {
     const [exercises] = await Promise.all([catalog, accountReady]);
+    if (reviewCount) {
+      const count = collectDueReviews(exercises).size;
+      reviewCount.textContent = count
+        ? `Слів до повторення: ${count}. За заняття — до ${reviewSessionSize}.`
+        : 'Зараз немає слів до повторення.';
+      reviewStart.hidden = count === 0;
+    }
     for (const card of cards) {
       const words = [...new Set(exercises[card.dataset.level].map(question => question.wordId))];
       const learned = words.filter(word => readWord(word).stage === 'learned').length;
@@ -167,6 +176,10 @@ async function updateLevelCards(catalog, cards) {
       }
     }
   } catch {
+    if (reviewCount) {
+      reviewCount.textContent = 'Не вдалося завантажити чергу повторень.';
+      reviewStart.hidden = true;
+    }
     for (const label of document.querySelectorAll('.lesson-list small')) {
       label.textContent = 'Не вдалося завантажити прогрес.';
     }
@@ -177,18 +190,29 @@ const exercise = document.querySelector('#exercise');
 if (exercise) loadExercise();
 
 async function loadExercise() {
-  const requestedLevel = new URLSearchParams(location.search).get('level');
+  const params = new URLSearchParams(location.search);
+  const review = params.get('review') === '1';
+  const requestedLevel = params.get('level');
   const level = levels.includes(requestedLevel) ? requestedLevel : 'A1';
   const loading = document.querySelector('#loading');
   const levelLink = document.querySelector('#test-level');
 
   levelLink.textContent = level;
   levelLink.setAttribute('aria-label', `Рівень ${level}. До всіх рівнів`);
-  document.title = `Тест ${level} · Німецька онлайн`;
+  document.title = review ? 'Повторення · Німецька онлайн' : `Тест ${level} · Німецька онлайн`;
+  if (review) {
+    levelLink.textContent = '‹';
+    levelLink.setAttribute('aria-label', 'До всіх рівнів');
+    document.querySelector('#exercise-title').textContent = 'Повторення слів';
+  }
 
   try {
     const [exercises, translations] = await Promise.all([fetchExercises(), fetchTranslations(), accountReady]);
-    startPractice(exercises[level], translations, loading);
+    const questions = review
+      ? shuffle([...collectDueReviews(exercises).values()]).slice(0, reviewSessionSize)
+        .map(variants => variants[Math.floor(Math.random() * variants.length)])
+      : exercises[level];
+    startPractice(questions, translations, loading, review);
   } catch {
     loading.textContent = 'Не вдалося завантажити завдання або прогрес. Оновіть сторінку.';
   }
@@ -204,7 +228,7 @@ async function fetchTranslations() {
   return {};
 }
 
-function startPractice(questions, translations, loading) {
+function startPractice(questions, translations, loading, review) {
   const sentence = document.querySelector('#sentence');
   const translation = document.querySelector('#sentence-translation');
   const hintList = document.querySelector('#hints');
@@ -215,17 +239,19 @@ function startPractice(questions, translations, loading) {
   const sourceNote = document.querySelector('#exercise-source');
   const sourceLink = sourceNote.querySelector('a');
   const answer = document.querySelector('#answer');
-  let queue = [];
+  let queue = review ? questions : [];
   let nextIndex = 0;
   let question;
   let stage;
   let submitted = false;
+  let reviewed = 0;
+  let reviewCorrect = 0;
 
   function showNext() {
-    while (nextIndex < queue.length && readWord(queue[nextIndex].wordId).stage === 'learned') {
+    while (!review && nextIndex < queue.length && readWord(queue[nextIndex].wordId).stage === 'learned') {
       nextIndex++;
     }
-    if (nextIndex === queue.length) {
+    if (!review && nextIndex === queue.length) {
       const activeWords = new Set(questions.map(candidate => candidate.wordId));
       for (const wordId of activeWords) {
         if (readWord(wordId).stage === 'learned') activeWords.delete(wordId);
@@ -241,7 +267,10 @@ function startPractice(questions, translations, loading) {
     if (!question) {
       exercise.hidden = true;
       progress.hidden = true;
-      loading.textContent = 'Усі слова цього рівня вивчено.';
+      loading.textContent = review
+        ? (questions.length ? `Повторення завершено. Правильно: ${reviewCorrect} з ${reviewed}.` : 'Зараз немає слів до повторення.')
+        : 'Усі слова цього рівня вивчено.';
+      if (review) document.querySelector('#review-home').hidden = false;
       loading.hidden = false;
       loading.tabIndex = -1;
       loading.focus();
@@ -250,8 +279,17 @@ function startPractice(questions, translations, loading) {
 
     const current = readWord(question.wordId);
     stage = current.stage;
-    updateStreak(stage, current.streak);
-    const guided = stage === 'guided';
+    if (review) {
+      const meter = document.querySelector('#test-meter');
+      meter.setAttribute('aria-label', 'Прогрес заняття з повторення');
+      meter.max = questions.length;
+      meter.value = nextIndex - 1;
+      document.querySelector('#word-stage').textContent = 'Повторення без підказок';
+      document.querySelector('#test-streak').textContent = `${nextIndex} з ${questions.length}`;
+    } else {
+      updateStreak(stage, current.streak);
+    }
+    const guided = !review && stage === 'guided';
     hintList.hidden = !guided;
 
     answer.value = '';
@@ -275,6 +313,7 @@ function startPractice(questions, translations, loading) {
 
     submitted = false;
     feedback.textContent = '';
+    nextButton.textContent = review && nextIndex === questions.length ? 'Завершити повторення' : 'Наступне завдання';
     nextButton.hidden = true;
     checkButton.hidden = false;
     checkButton.disabled = false;
@@ -299,7 +338,9 @@ function startPractice(questions, translations, loading) {
 
     let result;
     try {
-      result = await saveAttempt(question.wordId, stage, correct);
+      result = review
+        ? await saveReview(question.wordId, correct)
+        : await saveAttempt(question.wordId, stage, correct);
     } catch {
       feedback.textContent = 'Не вдалося зберегти прогрес. Спробуйте ще раз.';
       submitted = false;
@@ -312,6 +353,15 @@ function startPractice(questions, translations, loading) {
     answer.setAttribute('aria-invalid', String(!correct));
     if (!result) {
       feedback.textContent = 'Прогрес уже оновлено. Перейдіть до наступного завдання.';
+    } else if (review) {
+      reviewed++;
+      if (correct) reviewCorrect++;
+      document.querySelector('#test-meter').value = nextIndex;
+      const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
+        .format(new Date(result.reviewDueAt));
+      feedback.textContent = correct
+        ? `Правильно! Наступне повторення: ${date}.`
+        : `Правильна відповідь — ${question.answer}. Повторимо завтра.`;
     } else if (!correct) {
       updateStreak(stage, 0);
       for (const hint of hintList.children) {

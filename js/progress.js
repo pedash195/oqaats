@@ -20,8 +20,16 @@ function readTargets() {
   }));
 }
 
+const reviewIntervals = [1, 3, 7, 14, 30];
+const reviewSessionSize = 12;
+const dayMs = 24 * 60 * 60 * 1000;
+
+function readStoredWord(wordId) {
+  return accountUser ? accountWords.get(wordId) ?? {} : readSaved('word:' + wordId, {});
+}
+
 function readWord(wordId) {
-  const saved = accountUser ? accountWords.get(wordId) ?? {} : readSaved('word:' + wordId, {});
+  const saved = readStoredWord(wordId);
   const stage = ['guided', 'recall', 'learned'].includes(saved.stage) ? saved.stage : 'guided';
   const streak = Number.isSafeInteger(saved.streak) && saved.streak >= 0 ? saved.streak : 0;
   return { stage, streak };
@@ -53,7 +61,10 @@ async function saveAttempt(wordId, stage, correct) {
       p_revision: accountWords.get(wordId)?.revision ?? 0,
       p_correct: correct
     });
-    accountWords.set(wordId, result);
+    if (result.accepted && result.stage === 'learned') {
+      result.reviewDueAt = new Date(Date.now() + dayMs).toISOString();
+    }
+    accountWords.set(wordId, { ...readStoredWord(wordId), ...result });
     if (result.accepted) accountTargets = { ...readTargets(), [stage]: result.target };
     return result.accepted ? result : null;
   }
@@ -62,8 +73,50 @@ async function saveAttempt(wordId, stage, correct) {
     const current = readWord(wordId);
     if (current.stage !== stage) return null;
     const updated = advanceWord(current, correct, readTargets());
+    if (updated.stage === 'learned') {
+      updated.reviewDueAt = new Date(Date.now() + dayMs).toISOString();
+    }
     localStorage.setItem(progressKey + 'word:' + wordId, JSON.stringify(updated));
     return updated;
+  }
+
+  return navigator.locks ? navigator.locks.request(progressKey + 'word:' + wordId, write) : write();
+}
+
+function reviewIsDue(word, now) {
+  return word.stage === 'learned' && (!word.reviewDueAt || Date.parse(word.reviewDueAt) <= now);
+}
+
+function collectDueReviews(exercises, now = Date.now()) {
+  const due = new Map();
+  const checked = new Set();
+  for (const question of Object.values(exercises).flat()) {
+    if (!checked.has(question.wordId)) {
+      checked.add(question.wordId);
+      if (reviewIsDue(readStoredWord(question.wordId), now)) due.set(question.wordId, []);
+    }
+    due.get(question.wordId)?.push(question);
+  }
+  return due;
+}
+
+async function saveReview(wordId, correct) {
+  if (accountUser) {
+    const result = await accountRpc('oqaats_save_review', {
+      p_account: accountUser.id, p_word_id: wordId, p_correct: correct
+    });
+    if (result) accountWords.set(wordId, { ...readStoredWord(wordId), ...result });
+    return result;
+  }
+
+  function write() {
+    const word = readStoredWord(wordId);
+    const now = Date.now();
+    if (!reviewIsDue(word, now)) return null;
+    const reviewStep = correct ? Math.min((word.reviewStep ?? 0) + 1, reviewIntervals.length - 1) : 0;
+    const reviewDueAt = new Date(now + dayMs * reviewIntervals[reviewStep]).toISOString();
+    localStorage.setItem(progressKey + 'word:' + wordId, JSON.stringify({ ...word, reviewStep, reviewDueAt }));
+    return { reviewStep, reviewDueAt };
   }
 
   return navigator.locks ? navigator.locks.request(progressKey + 'word:' + wordId, write) : write();

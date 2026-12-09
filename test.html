@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Тест · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=sentence-translation">
+  <link rel="stylesheet" href="./css/site.css?v=review">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js" defer></script>
-  <script src="./js/progress.js" defer></script>
-  <script src="./js/site.js?v=sentence-translation" defer></script>
+  <script src="./js/progress.js?v=review" defer></script>
+  <script src="./js/site.js?v=review" defer></script>
 </head>
 <body class="page-test">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -30,7 +30,7 @@
       <h1 id="test-title">
         <a class="level-tag" id="test-level" href="./index.html" aria-label="Усі рівні">A1</a>
         <span class="chevron" aria-hidden="true"></span>
-        <span>Проходження тесту</span>
+        <span id="exercise-title">Проходження тесту</span>
       </h1>
       <div class="test-progress" id="test-progress" hidden>
         <span id="word-stage"></span>
@@ -40,6 +40,7 @@
     </div>
     <section class="card exercise" aria-labelledby="test-title">
       <p id="loading" role="status">Завантажую завдання…</p>
+      <a id="review-home" href="./index.html" hidden>До рівнів</a>
       <noscript>Для перегляду завдання потрібен JavaScript.</noscript>
       <form id="exercise" hidden>
         <div id="sentence" class="sentence" role="group" aria-label="Німецьке речення з дослівним перекладом"></div>
