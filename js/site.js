@@ -20,31 +20,101 @@ document.addEventListener('keydown', (event) => {
 
 const login = document.querySelector('#login-form');
 if (login) {
-  login.addEventListener('submit', (event) => {
+  login.addEventListener('submit', async event => {
     event.preventDefault();
-    document.querySelector('#login-feedback').textContent =
-      'Вхід буде доступний після підключення авторизації.';
+    const feedback = document.querySelector('#login-feedback');
+    if (!accountConfigured) {
+      feedback.textContent = 'Вхід стане доступним після налаштування сервера.';
+      return;
+    }
+    const buttons = login.querySelectorAll('button[type="submit"]');
+    for (const button of buttons) button.disabled = true;
+    const register = event.submitter?.value === 'register';
+    try {
+      await accountReady;
+      const email = document.querySelector('#email').value.trim();
+      const password = document.querySelector('#password').value;
+      if (register && password.length < 6) {
+        feedback.textContent = 'Для реєстрації пароль має містити щонайменше 6 символів.';
+        return;
+      }
+      changingAccount = true;
+      const { data, error } = register
+        ? await accountClient.auth.signUp({ email, password, options: {
+          emailRedirectTo: new URL('./profile.html', location.href).href
+        }})
+        : await accountClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (data.session) {
+        location.assign('./profile.html');
+      } else {
+        feedback.textContent = 'Перевірте пошту та підтвердьте адресу за посиланням у листі.';
+        document.querySelector('#password').value = '';
+      }
+    } catch (error) {
+      feedback.textContent = error.code === 'invalid_credentials'
+        ? 'Неправильна електронна пошта або пароль.'
+        : error.code === 'email_not_confirmed'
+          ? 'Підтвердьте електронну пошту за посиланням у листі.'
+          : 'Не вдалося виконати запит. Спробуйте ще раз.';
+    } finally {
+      changingAccount = false;
+      for (const button of buttons) button.disabled = false;
+    }
   });
 }
 
 const settings = document.querySelector('#progress-settings');
-if (settings) {
+if (settings) initializeProfile();
+
+async function initializeProfile() {
   const guided = document.querySelector('#guided-target');
   const recall = document.querySelector('#recall-target');
+  const save = settings.querySelector('button');
   const feedback = document.querySelector('#settings-feedback');
-  const targets = readTargets();
-  guided.value = targets.guided;
-  recall.value = targets.recall;
-  settings.addEventListener('submit', event => {
-    event.preventDefault();
+  const status = document.querySelector('#profile-status');
+  const logout = document.querySelector('#profile-logout');
+  save.disabled = true;
+  try {
+    await accountReady;
+    const targets = readTargets();
+    guided.value = targets.guided;
+    recall.value = targets.recall;
+    save.disabled = false;
+  } catch {
+    status.textContent = 'Не вдалося завантажити прогрес облікового запису. Оновіть сторінку.';
+  }
+  if (accountUser) {
+    document.querySelector('#profile-account').textContent = 'Обліковий запис';
+    document.querySelector('#profile-email').textContent = accountUser.email;
+    document.querySelector('#profile-login').hidden = true;
+    logout.hidden = false;
+  }
+  logout.addEventListener('click', async () => {
+    logout.disabled = true;
+    changingAccount = true;
     try {
-      localStorage.setItem(progressKey + 'targets', JSON.stringify({
-        guided: guided.valueAsNumber,
-        recall: recall.valueAsNumber
-      }));
+      const { error } = await accountClient.auth.signOut({ scope: 'local' });
+      if (error) throw error;
+      location.reload();
+    } catch {
+      status.textContent = 'Не вдалося вийти. Спробуйте ще раз.';
+    } finally {
+      changingAccount = false;
+      logout.disabled = false;
+    }
+  });
+  settings.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (save.disabled) return;
+    save.disabled = true;
+    try {
+      await saveTargets({ guided: guided.valueAsNumber, recall: recall.valueAsNumber });
       feedback.textContent = 'Налаштування збережено.';
     } catch {
-      feedback.textContent = 'Браузер заблокував збереження налаштувань.';
+      feedback.textContent = 'Не вдалося зберегти налаштування. Спробуйте ще раз.';
+    } finally {
+      save.disabled = false;
     }
   });
 }
@@ -60,7 +130,7 @@ if (levelCards.length) {
 
 async function updateLevelCards(catalog, cards) {
   try {
-    const exercises = await catalog;
+    const [exercises] = await Promise.all([catalog, accountReady]);
     for (const card of cards) {
       const words = [...new Set(exercises[card.dataset.level].map(question => question.wordId))];
       const learned = words.filter(word => readWord(word).stage === 'learned').length;
@@ -98,10 +168,10 @@ async function loadExercise() {
   document.title = `Тест ${level} · Німецька онлайн`;
 
   try {
-    const exercises = await fetchExercises();
+    const [exercises] = await Promise.all([fetchExercises(), accountReady]);
     startPractice(exercises[level], loading);
   } catch {
-    loading.textContent = 'Не вдалося завантажити завдання. Оновіть сторінку.';
+    loading.textContent = 'Не вдалося завантажити завдання або прогрес. Оновіть сторінку.';
   }
 }
 
@@ -211,7 +281,7 @@ function startPractice(questions, loading) {
     try {
       result = await saveAttempt(question.wordId, stage, correct);
     } catch {
-      feedback.textContent = 'Не вдалося зберегти прогрес. Перевірте доступ браузера до сховища й спробуйте ще раз.';
+      feedback.textContent = 'Не вдалося зберегти прогрес. Спробуйте ще раз.';
       submitted = false;
       checkButton.disabled = false;
       answer.readOnly = false;
@@ -221,7 +291,7 @@ function startPractice(questions, loading) {
     answer.dataset.result = correct ? 'correct' : 'incorrect';
     answer.setAttribute('aria-invalid', String(!correct));
     if (!result) {
-      feedback.textContent = 'Прогрес змінився в іншій вкладці. Перейдіть до наступного завдання.';
+      feedback.textContent = 'Прогрес уже оновлено. Перейдіть до наступного завдання.';
     } else if (!correct) {
       updateStreak(stage, 0);
       feedback.textContent = `Правильна відповідь — ${question.answer}. Серію на цьому етапі скинуто.`;

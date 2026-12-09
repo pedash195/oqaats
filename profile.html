@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Профіль · Німецька онлайн</title>
   <link rel="stylesheet" href="./css/site.css">
+  <script src="./js/supabase-config.js" defer></script>
+  <script src="./js/account.js" defer></script>
   <script src="./js/progress.js" defer></script>
   <script src="./js/site.js" defer></script>
 </head>
@@ -27,17 +29,19 @@
     <section class="card account" aria-labelledby="profile-title">
       <h1 id="profile-title">Профіль</h1>
       <dl class="profile-details">
-        <div><dt>Ім’я</dt><dd>Гість</dd></div>
-        <div><dt>Електронна пошта</dt><dd>Не вказано</dd></div>
+        <div><dt>Тип профілю</dt><dd id="profile-account">Гість</dd></div>
+        <div><dt>Електронна пошта</dt><dd id="profile-email">Не вказано</dd></div>
       </dl>
       <div class="links">
-        <a class="primary" href="./login.html">Увійти</a>
+        <a class="primary" id="profile-login" href="./login.html">Увійти</a>
+        <button class="primary" id="profile-logout" type="button" hidden>Вийти</button>
         <a href="./lessons.html">Мої заняття</a>
       </div>
+      <p id="profile-status" class="feedback" role="status"></p>
     </section>
     <section class="card account progress-settings" aria-labelledby="progress-settings-title">
       <h2 id="progress-settings-title">Налаштування навчання</h2>
-      <p>Пороги діють для незавершених етапів. Прогрес зберігається в цьому браузері.</p>
+      <p>Пороги діють для незавершених етапів. Без входу прогрес зберігається в цьому браузері.</p>
       <form id="progress-settings" class="stack">
         <label for="guided-target">Правильних поспіль із варіантами</label>
         <input id="guided-target" type="number" min="1" max="100" step="1" value="10" required>

@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Вхід · Німецька онлайн</title>
   <link rel="stylesheet" href="./css/site.css">
+  <script src="./js/supabase-config.js" defer></script>
+  <script src="./js/account.js" defer></script>
   <script src="./js/site.js" defer></script>
 </head>
 <body class="page-login">
@@ -25,13 +27,14 @@
   <main id="main" class="shell">
     <section class="card account" aria-labelledby="login-title">
       <h1 id="login-title">Вхід</h1>
-      <p>Демонстраційна форма. Можна відкрити профіль без входу.</p>
+      <p>Увійдіть, щоб зберігати прогрес і продовжувати заняття на різних пристроях.</p>
       <form id="login-form" class="stack">
         <label for="email">Електронна пошта</label>
         <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
         <label for="password">Пароль</label>
         <input id="password" type="password" autocomplete="current-password" required>
-        <button class="primary" type="submit">Увійти</button>
+        <button class="primary" type="submit" value="login">Увійти</button>
+        <button class="primary" type="submit" value="register">Зареєструватися</button>
         <p id="login-feedback" class="feedback" role="status"></p>
       </form>
       <a href="./profile.html">Відкрити профіль</a>
