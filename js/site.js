@@ -25,7 +25,7 @@ if (googleLogin) {
     googleLogin.disabled = true;
     feedback.textContent = 'Відкриваю вхід через Google…';
     try {
-      await accountReady;
+      await authReady;
       const { error } = await accountClient.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: new URL('./profile.html', location.href).href }
@@ -51,7 +51,7 @@ if (login) {
     for (const button of buttons) button.disabled = true;
     const register = event.submitter?.value === 'register';
     try {
-      await accountReady;
+      await authReady;
       const email = document.querySelector('#email').value.trim();
       const password = document.querySelector('#password').value;
       if (register && password.length < 6) {
@@ -94,21 +94,22 @@ async function initializeProfile() {
   const feedback = document.querySelector('#settings-feedback');
   const status = document.querySelector('#profile-status');
   const logout = document.querySelector('#profile-logout');
+  const identity = document.querySelector('#profile-account');
+  const loginLink = document.querySelector('#profile-login');
   save.disabled = true;
   try {
-    await accountReady;
-    const targets = readTargets();
-    guided.value = targets.guided;
-    recall.value = targets.recall;
-    save.disabled = false;
+    await authReady;
+    identity.textContent = accountUser ? 'Обліковий запис' : 'Гість';
+    loginLink.hidden = Boolean(accountUser);
+    if (accountUser) {
+      document.querySelector('#profile-email').textContent = accountUser.email;
+      logout.hidden = false;
+    }
   } catch {
-    status.textContent = 'Не вдалося завантажити прогрес облікового запису. Оновіть сторінку.';
-  }
-  if (accountUser) {
-    document.querySelector('#profile-account').textContent = 'Обліковий запис';
-    document.querySelector('#profile-email').textContent = accountUser.email;
-    document.querySelector('#profile-login').hidden = true;
-    logout.hidden = false;
+    identity.textContent = 'Не вдалося перевірити вхід';
+    loginLink.hidden = false;
+    status.textContent = 'Оновіть сторінку, щоб повторити перевірку сеансу.';
+    return;
   }
   logout.addEventListener('click', async () => {
     logout.disabled = true;
@@ -124,6 +125,15 @@ async function initializeProfile() {
       logout.disabled = false;
     }
   });
+  try {
+    await accountReady;
+    const targets = readTargets();
+    guided.value = targets.guided;
+    recall.value = targets.recall;
+    save.disabled = false;
+  } catch {
+    status.textContent = 'Не вдалося завантажити прогрес облікового запису. Оновіть сторінку.';
+  }
   settings.addEventListener('submit', async event => {
     event.preventDefault();
     if (save.disabled) return;
