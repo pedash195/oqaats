@@ -228,6 +228,52 @@ async function fetchTranslations() {
   return {};
 }
 
+const activeWordLimit = 50;
+
+function createPracticeQueue(questions) {
+  const variants = new Map();
+  for (const question of questions) {
+    if (!variants.has(question.wordId)) variants.set(question.wordId, []);
+    variants.get(question.wordId).push(question);
+  }
+
+  let activeWords = new Set();
+  let pending = [];
+  let previousWord;
+  const previousQuestions = new Map();
+
+  return function nextQuestion() {
+    const currentWords = new Set();
+    for (const wordId of variants.keys()) {
+      if (readWord(wordId).stage !== 'learned') currentWords.add(wordId);
+      if (currentWords.size === activeWordLimit) break;
+    }
+
+    pending = pending.filter(wordId => currentWords.has(wordId));
+    if (!pending.length) {
+      pending = shuffle([...currentWords]);
+    } else {
+      const newcomers = [...currentWords].filter(wordId => !activeWords.has(wordId));
+      if (newcomers.length) pending = shuffle([...pending, ...newcomers]);
+    }
+    activeWords = currentWords;
+
+    if (pending.length > 1 && pending[0] === previousWord) {
+      [pending[0], pending[1]] = [pending[1], pending[0]];
+    }
+    const wordId = pending.shift();
+    if (wordId === undefined) return undefined;
+
+    const previous = previousQuestions.get(wordId);
+    const sentences = variants.get(wordId);
+    const choices = sentences.length > 1 ? sentences.filter(item => item !== previous) : sentences;
+    const question = choices[Math.floor(Math.random() * choices.length)];
+    previousWord = wordId;
+    previousQuestions.set(wordId, question);
+    return question;
+  };
+}
+
 function startPractice(questions, translations, loading, review) {
   const sentence = document.querySelector('#sentence');
   const translation = document.querySelector('#sentence-translation');
@@ -239,8 +285,8 @@ function startPractice(questions, translations, loading, review) {
   const sourceNote = document.querySelector('#exercise-source');
   const sourceLink = sourceNote.querySelector('a');
   const answer = document.querySelector('#answer');
-  let queue = review ? questions : [];
-  let nextIndex = 0;
+  const nextPracticeQuestion = review ? null : createPracticeQueue(questions);
+  let reviewIndex = 0;
   let question;
   let stage;
   let submitted = false;
@@ -248,22 +294,7 @@ function startPractice(questions, translations, loading, review) {
   let reviewCorrect = 0;
 
   function showNext() {
-    while (!review && nextIndex < queue.length && readWord(queue[nextIndex].wordId).stage === 'learned') {
-      nextIndex++;
-    }
-    if (!review && nextIndex === queue.length) {
-      const activeWords = new Set(questions.map(candidate => candidate.wordId));
-      for (const wordId of activeWords) {
-        if (readWord(wordId).stage === 'learned') activeWords.delete(wordId);
-      }
-      queue = shuffle(questions.filter(candidate => activeWords.has(candidate.wordId)));
-      nextIndex = 0;
-      // Avoid showing the same sentence twice at the boundary between rounds.
-      if (queue.length > 1 && queue[0] === question) {
-        [queue[0], queue[1]] = [queue[1], queue[0]];
-      }
-    }
-    question = queue[nextIndex++];
+    question = review ? questions[reviewIndex++] : nextPracticeQuestion();
     if (!question) {
       exercise.hidden = true;
       progress.hidden = true;
@@ -283,9 +314,9 @@ function startPractice(questions, translations, loading, review) {
       const meter = document.querySelector('#test-meter');
       meter.setAttribute('aria-label', 'Прогрес заняття з повторення');
       meter.max = questions.length;
-      meter.value = nextIndex - 1;
+      meter.value = reviewIndex - 1;
       document.querySelector('#word-stage').textContent = 'Повторення без підказок';
-      document.querySelector('#test-streak').textContent = `${nextIndex} з ${questions.length}`;
+      document.querySelector('#test-streak').textContent = `${reviewIndex} з ${questions.length}`;
     } else {
       updateStreak(stage, current.streak);
     }
@@ -313,7 +344,7 @@ function startPractice(questions, translations, loading, review) {
 
     submitted = false;
     feedback.textContent = '';
-    nextButton.textContent = review && nextIndex === questions.length ? 'Завершити повторення' : 'Наступне завдання';
+    nextButton.textContent = review && reviewIndex === questions.length ? 'Завершити повторення' : 'Наступне завдання';
     nextButton.hidden = true;
     checkButton.hidden = false;
     checkButton.disabled = false;
@@ -356,7 +387,7 @@ function startPractice(questions, translations, loading, review) {
     } else if (review) {
       reviewed++;
       if (correct) reviewCorrect++;
-      document.querySelector('#test-meter').value = nextIndex;
+      document.querySelector('#test-meter').value = reviewIndex;
       const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
         .format(new Date(result.reviewDueAt));
       feedback.textContent = correct
