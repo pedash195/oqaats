@@ -47,7 +47,7 @@ const course = (() => {
     const params = new URLSearchParams(location.search);
     const level = params.get('level');
     const step = Number(params.get('step'));
-    if (!levels.includes(level) || !Number.isInteger(step) || step < 1 || step > goals.length * 2) return null;
+    if (!levels.includes(level) || !Number.isInteger(step) || step < 1 || step > (level === 'A1' ? topics.lessons.length : goals.length) * 2) return null;
     if (reading !== (step % 2 === 0) || params.get('review') === '1') return null;
     return { level, step, index: Math.floor((step - 1) / 2) };
   }
@@ -69,23 +69,27 @@ const course = (() => {
     });
   }
 
-  async function finish({ level, step }, value = true, onSaved = () => {}) {
-    const key = stepKey(level, step);
+  function finish(route, value = true, onSaved = () => {}, repeat = false) {
+    return persist(() => route.level === 'A1' ? topics.complete(route, repeat)
+      : save(stepKey(route.level, route.step), value), onSaved);
+  }
+
+  async function persist(write, onSaved) {
     notice('Зберігаю результат…');
     try {
-      await save(key, value);
+      await write();
       notice('');
     } catch {
       notice('Не вдалося зберегти завершення заняття. ');
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.textContent = 'Спробувати ще раз';
-      retry.addEventListener('click', () => finish({ level, step }, value, onSaved), { once: true });
+      retry.addEventListener('click', () => persist(write, onSaved), { once: true });
       status.append(retry);
       return;
     }
     onSaved();
   }
 
-  return { goals, levelNames, notice, load, read, save, refresh, stepKey, currentStep, finish, readingRefs, quizRefs };
+  return { goals, levelNames, notice, load, read, save, refresh, stepKey, currentStep, finish, persist, readingRefs, quizRefs };
 })();

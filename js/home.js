@@ -11,7 +11,7 @@
   let page = 0;
   let answers = [];
   let testing = false;
-  let catalog;
+
 
   function show(screen, focus = true) {
     for (const id of screens) byId(id).hidden = id !== screen;
@@ -137,57 +137,87 @@
   byId('accept').onclick = () => changeLevel(selected);
   picker.onchange = () => changeLevel(picker.value);
 
-  async function showProgress() {
-    try {
-      catalog ??= fetchExercises();
-      const [exercises] = await Promise.all([catalog, accountReady]);
-      const words = new Set(exercises[level].map(item => item.wordId));
-      const known = [...words].filter(id => readWord(id).stage === 'learned').length;
-      const percent = Math.round(100 * known / words.size);
-      byId('percent').textContent = percent + '%';
-      byId('percent').parentElement.style.setProperty('--progress', percent);
-      byId('vocabulary').textContent = 'Вивчено слів і виразів — ' + known + ' з ' + words.size;
-      const count = collectDueReviews(exercises).size;
-      byId('due').textContent = count ? 'Слів у черзі — ' + count : 'На сьогодні повторень немає.';
-      byId('review-link').hidden = count === 0;
-    } catch {
-      byId('vocabulary').textContent = 'Не вдалося завантажити прогрес.';
-      byId('due').textContent = 'Оновіть сторінку, щоб перевірити чергу.';
-    }
+  const topicPicker = byId('topic-picker');
+  let group = 0;
+  let due;
+  let exercises;
+
+  function selectTopic(index) {
+    group = index;
+    dashboard();
   }
+  topicPicker.onchange = () => selectTopic(Number(topicPicker.value));
+  byId('prev-topic').onclick = () => selectTopic(group - 1);
+  byId('next-topic').onclick = () => selectTopic(group + 1);
 
   function dashboard(focus = true) {
     picker.value = level;
+    const a1 = level === 'A1';
+    const blocked = due.count > 0;
     byId('route-title').textContent = levelLabel(level);
-    byId('practice-link').href = './test.html?level=' + level;
+    byId('practice-link').href = blocked ? due.url : './test.html?level=' + level;
+    byId('practice-link').hidden = blocked;
+    byId('review-alert').hidden = !blocked;
+    byId('review-now').href = byId('review-link').href = due.url;
+    byId('review-link').textContent = due.words.size ? 'Повторити слова' : 'Повторити читання';
+    byId('review-link').hidden = !blocked;
+    byId('due').textContent = due.label;
+    const words = new Set(exercises[level].map(item => item.wordId));
+    const known = [...words].filter(id => readWord(id).stage === 'learned').length;
+    const percent = Math.round(100 * known / words.size);
+    byId('percent').textContent = percent + '%';
+    byId('percent').parentElement.style.setProperty('--progress', percent);
+    byId('vocabulary').textContent = 'Вивчено слів і виразів — ' + known + ' з ' + words.size;
+    byId('topic-nav').hidden = byId('topic-pages').hidden = !a1;
+    if (a1) {
+      topicPicker.value = group;
+      const theme = topics.themes[group];
+      const size = theme.lessons.reduce((sum, lesson) => sum + lesson.ids.length, 0);
+      byId('topic-info').textContent = 'Тема ' + (group + 1) + ' з ' + topics.themes.length + ' · Слів і виразів — ' + size;
+      byId('prev-topic').disabled = group === 0;
+      byId('next-topic').disabled = group === topics.themes.length - 1;
+    }
     const steps = byId('steps');
     steps.replaceChildren();
-    const total = course.goals.length * 2;
+    const total = (a1 ? topics.lessons.length : course.goals.length) * 2;
     let completed = 0;
     let current = null;
     for (let step = 1; step <= total; step++) {
       const index = Math.floor((step - 1) / 2);
       const reading = step % 2 === 0;
-      const refs = course.readingRefs(level, reading ? step : step + 1);
-      const done = course.read(course.stepKey(level, step)) === true || (!reading && refs.length > 0);
+      const lesson = a1 && topics.lessons[index];
+      const refs = !a1 && course.readingRefs(level, reading ? step : step + 1);
+      const done = a1 ? topics.done(step) : course.read(course.stepKey(level, step)) === true || (!reading && refs.length > 0);
+      if (done) completed++;
+      if (a1 && lesson.group !== group) continue;
       const item = document.createElement('li');
       const link = document.createElement('a');
-      link.href = './' + (reading ? 'reading' : 'test') + '.html?level=' + level + '&step=' + step;
+      const needsQuiz = a1 && reading && !topics.done(step - 1);
+      link.href = blocked ? due.url : './' + (reading && !needsQuiz ? 'reading' : 'test') +
+        '.html?level=' + level + '&step=' + (needsQuiz ? step - 1 : step);
       const icon = document.createElement('span');
-      icon.className = 'stop ' + (reading ? 'book' : 'pencil');
+      icon.className = 'scene';
       icon.setAttribute('aria-hidden', 'true');
+      const image = document.createElement('img');
+      const scene = a1 ? [0,2,1,3,4,1,5,6,7,2,3,8,4,6,7,0,3][group] : index;
+      image.src = './assets/scenes.svg#' + (reading ? 'read' : 'quiz') + scene;
+      image.alt = '';
+      icon.append(image);
       const label = document.createElement('span');
       const name = document.createElement('strong');
-      name.textContent = reading ? 'Читання вголос' : 'Тест на слова';
+      name.textContent = lesson ? lesson.title : reading ? 'Читання вголос' : 'Тест на слова';
       const subtitle = document.createElement('small');
-      subtitle.textContent = reading
-        ? (refs.length ? 'Слова з тесту · ' + refs.length : 'Після тесту — з вашими словами')
-        : course.goals[index] + ' правильних відповідей';
+      subtitle.textContent = lesson
+        ? (reading ? 'Читання вголос' : 'Тест на слова · ' + lesson.ids.length)
+        : reading ? (refs.length ? 'Слова з тесту · ' + refs.length : 'Після тесту — з вашими словами')
+          : course.goals[index] + ' правильних відповідей';
       label.append(name, subtitle);
       if (done) {
-        completed++;
         item.className = 'done';
         subtitle.append(' · Виконано');
+      } else if (blocked || needsQuiz) {
+        item.className = 'waiting';
+        subtitle.append(blocked ? ' · Після повторення' : ' · Після тесту');
       } else if (!current) {
         current = link;
         item.className = 'current';
@@ -201,14 +231,18 @@
       item.append(link);
       steps.append(item);
     }
-    byId('route-count').textContent = current ? 'Виконано ' + completed + ' з ' + total + ' занять' : 'Маршрут пройдено! Можна повторити будь-яке заняття.';
+    byId('route-count').textContent = completed === total ? 'Маршрут пройдено!' : 'Виконано ' + completed + ' з ' + total + ' занять';
     show('journey', focus);
-    showProgress();
   }
 
   async function init() {
     try {
-      [materials] = await Promise.all([course.load(), course.refresh()]);
+      [materials, exercises] = await Promise.all([course.load(), fetchExercises(), course.refresh(), topics.load(), accountReady]);
+      due = topics.pending(exercises);
+      topics.themes.forEach((theme, i) => topicPicker.add(new Option((i + 1) + '. ' + theme.title, i)));
+      const next = topics.lessons.findIndex((lesson, i) => !topics.done(2 * i + 2));
+      const requested = Number(new URLSearchParams(location.search).get('topic')) - 1;
+      group = topics.themes[requested] ? requested : (topics.lessons[next]?.group ?? 0);
       for (const value of levels) {
         picker.add(new Option(value, value));
         const button = document.createElement('button');

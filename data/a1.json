@@ -1,0 +1,4123 @@
+{
+ "glosses": {
+  "abend": "вечір",
+  "aber": "але",
+  "acht": "вісім",
+  "achtzig": "вісімдесят",
+  "ali": "Алі",
+  "alkohol": "алкоголь",
+  "alle": "усі",
+  "aller": "усього",
+  "alles": "усе",
+  "als": "ніж",
+  "alte": "стара",
+  "am": "у",
+  "an": "біля",
+  "ana": "Ана",
+  "anderen": "інші",
+  "anfang": "початок",
+  "anfangen": "починати",
+  "ankara": "Анкара",
+  "anna": "Анна",
+  "ans": "до",
+  "antworten": "відповідати",
+  "arbeit": "робота",
+  "arbeite": "працюю",
+  "arbeiten": "працювати",
+  "arzt": "лікар",
+  "auch": "також",
+  "auf": "на",
+  "augenblick": "мить",
+  "aus": "з",
+  "automaten": "автомата",
+  "bald": "скоро",
+  "bank": "банк",
+  "baustelle": "будівництво",
+  "beginnt": "починається",
+  "bei": "біля",
+  "beide": "обидва",
+  "bekommen": "отримати",
+  "ben": "Бен",
+  "berlin": "Берлін",
+  "besonders": "особливо",
+  "besser": "краще",
+  "beste": "найкраща",
+  "bestellt": "замовляє",
+  "besuchen": "відвідати",
+  "bietet": "пропонує",
+  "bild": "зображення",
+  "bin": "є",
+  "bis": "до",
+  "bist": "ти є",
+  "bitte": "будь ласка",
+  "blatt": "аркуш",
+  "blau": "синій",
+  "blätter": "листя",
+  "bonn": "Бонн",
+  "brauche": "потребую",
+  "brauchen": "потребуємо",
+  "braucht": "потребує",
+  "breit": "завширшки",
+  "brief": "лист",
+  "bringen": "принести",
+  "bringt": "приносить",
+  "brot": "хліб",
+  "bruder": "брат",
+  "brücke": "міст",
+  "buch": "книга",
+  "bunten": "кольорові",
+  "bus": "автобус",
+  "busse": "автобуси",
+  "bücher": "книжки",
+  "büro": "офіс",
+  "chef": "начальник",
+  "da": "тут",
+  "dafür": "для цього",
+  "dame": "пані",
+  "danach": "потім",
+  "daneben": "поруч",
+  "dankt": "дякує",
+  "dann": "тоді",
+  "darf": "можна",
+  "das": "артикль",
+  "dauert": "триває",
+  "decke": "ковдра",
+  "deinem": "твоєму",
+  "dem": "артикль",
+  "den": "артикль",
+  "der": "артикль",
+  "deutsch": "німецька",
+  "die": "артикль",
+  "dir": "тобі",
+  "doch": "ж",
+  "dorf": "село",
+  "dort": "там",
+  "drauf": "на ньому",
+  "drei": "три",
+  "dritten": "третьому",
+  "du": "ти",
+  "durch": "через",
+  "ein": "артикль",
+  "eine": "артикль",
+  "einem": "артикль",
+  "einen": "артикль",
+  "einer": "артикль",
+  "einfach": "просто",
+  "einmal": "раз",
+  "eins": "один",
+  "elf": "одинадцять",
+  "eltern": "батьки",
+  "ende": "кінець",
+  "entfernt": "на відстані",
+  "er": "він",
+  "erst": "лише",
+  "erste": "перший",
+  "es": "воно",
+  "esse": "їм",
+  "essen": "їсти",
+  "etwas": "щось",
+  "eva": "Єва",
+  "fahren": "їхати",
+  "fallen": "падати",
+  "fast": "майже",
+  "fehlt": "бракує",
+  "feiern": "святкувати",
+  "fenster": "вікно",
+  "fest": "свято",
+  "fieber": "гарячка",
+  "filme": "фільми",
+  "finde": "знаходжу",
+  "findet": "знаходить",
+  "flasche": "пляшка",
+  "flur": "коридор",
+  "formular": "бланк",
+  "foto": "фото",
+  "fotos": "фото",
+  "frage": "запитання",
+  "fragen": "запитувати",
+  "fragt": "запитує",
+  "frau": "пані",
+  "frei": "вільний",
+  "freitag": "п’ятниця",
+  "freunde": "друзі",
+  "freunden": "друзям",
+  "freundschaft": "дружба",
+  "fußball": "футбол",
+  "fährt": "їде",
+  "führt": "веде",
+  "fünf": "п’ять",
+  "fünfhundert": "п’ятсот",
+  "fünfzehn": "п’ятнадцять",
+  "für": "для",
+  "ganzen": "усьому",
+  "garten": "сад",
+  "gebe": "даю",
+  "geboren": "народжений",
+  "gehen": "іти",
+  "geht": "йде",
+  "genannt": "названий",
+  "gern": "охоче",
+  "geschichte": "історія",
+  "geschichten": "історії",
+  "gestern": "учора",
+  "gibt": "дає",
+  "glas": "склянка",
+  "gleich": "зараз",
+  "glück": "удача",
+  "graue": "сіра",
+  "größte": "найбільша",
+  "gut": "добре",
+  "guten": "добрий",
+  "gäste": "гості",
+  "haare": "волосся",
+  "habe": "маю",
+  "haben": "маємо",
+  "halbe": "половина",
+  "hand": "рука",
+  "handy": "телефон",
+  "hat": "має",
+  "hatte": "мав",
+  "haus": "будинок",
+  "hause": "дім",
+  "herzlichen": "щирі",
+  "heute": "сьогодні",
+  "hier": "тут",
+  "hilfe": "допомога",
+  "hin": "туди",
+  "hinten": "ззаду",
+  "hoffe": "сподіваюсь",
+  "hängt": "висить",
+  "hören": "чути",
+  "ich": "я",
+  "ihn": "його",
+  "ihnen": "їм",
+  "ihr": "ви",
+  "ihre": "її",
+  "ihren": "її",
+  "im": "у",
+  "in": "у",
+  "ins": "у",
+  "interessant": "цікавий",
+  "ist": "є",
+  "italien": "Італія",
+  "ja": "так",
+  "jacke": "куртка",
+  "jahr": "рік",
+  "jan": "Ян",
+  "jeder": "кожен",
+  "jetzt": "зараз",
+  "kaffee": "кава",
+  "kalender": "календар",
+  "kalt": "холодно",
+  "kam": "прийшов",
+  "kann": "можу",
+  "kannst": "можеш",
+  "kaputt": "зламаний",
+  "karte": "карта",
+  "kaufe": "купую",
+  "kein": "жодного",
+  "keinen": "жодного",
+  "kenne": "знаю",
+  "kette": "ланцюжок",
+  "kinder": "діти",
+  "kirche": "церква",
+  "klebt": "приклеєний",
+  "kleider": "одяг",
+  "kleine": "маленька",
+  "kleines": "маленьке",
+  "klicken": "натиснути",
+  "koch": "Кох",
+  "kommen": "приходити",
+  "kommt": "приходить",
+  "konnte": "міг",
+  "konnten": "могли",
+  "kontrolle": "перевірка",
+  "kräuter": "трави",
+  "kurs": "курс",
+  "kurz": "коротко",
+  "käse": "сир",
+  "köln": "Кельн",
+  "könig": "Кеніг",
+  "können": "могти",
+  "lachen": "сміятися",
+  "laden": "магазин",
+  "lange": "довго",
+  "lauf": "забіг",
+  "laufen": "бігти",
+  "lea": "Леа",
+  "leben": "жити",
+  "leer": "порожня",
+  "lehrer": "вчитель",
+  "leise": "тихо",
+  "leo": "Лео",
+  "lerne": "вчу",
+  "lese": "читаю",
+  "letzte": "остання",
+  "licht": "світло",
+  "lieblingsfilm": "улюблений фільм",
+  "liebster": "улюблений",
+  "liegt": "лежить",
+  "links": "ліворуч",
+  "los": "рушаймо",
+  "luis": "Луїс",
+  "länger": "довше",
+  "lärm": "шум",
+  "läuft": "біжить",
+  "m": "М",
+  "mache": "роблю",
+  "machen": "робити",
+  "macht": "робить",
+  "mag": "подобається",
+  "mai": "травень",
+  "malen": "малювати",
+  "mama": "мама",
+  "man": "хтось",
+  "mann": "чоловік",
+  "markt": "ринок",
+  "max": "Макс",
+  "meer": "море",
+  "mehr": "більше",
+  "mein": "мій",
+  "meine": "моя",
+  "meinem": "моєму",
+  "meinen": "мого",
+  "meiner": "моєї",
+  "meter": "метр",
+  "mia": "Мія",
+  "mich": "мене",
+  "milch": "молоко",
+  "minuten": "хвилини",
+  "mir": "мені",
+  "mit": "з",
+  "morgen": "завтра",
+  "morgens": "вранці",
+  "musik": "музика",
+  "muss": "мушу",
+  "mutter": "мати",
+  "möchte": "хочу",
+  "möchten": "хочемо",
+  "möchtet": "хочете",
+  "müssen": "мусимо",
+  "nach": "після",
+  "nah": "близько",
+  "namen": "імена",
+  "nase": "ніс",
+  "neben": "біля",
+  "nebenan": "поруч",
+  "nehme": "беру",
+  "nehmen": "брати",
+  "nein": "ні",
+  "neue": "нова",
+  "neues": "нове",
+  "nicht": "не",
+  "niedriger": "нижче",
+  "nimmt": "бере",
+  "nina": "Ніна",
+  "noch": "ще",
+  "null": "нуль",
+  "nur": "лише",
+  "nächste": "наступна",
+  "nächte": "ночі",
+  "oben": "вгорі",
+  "oder": "або",
+  "offen": "відчинено",
+  "oft": "часто",
+  "ohne": "без",
+  "oma": "бабуся",
+  "ordnung": "порядок",
+  "ostern": "Великдень",
+  "papa": "тато",
+  "papier": "папір",
+  "park": "парк",
+  "paul": "Пауль",
+  "pause": "перерва",
+  "per": "через",
+  "personen": "особи",
+  "pfeil": "стрілка",
+  "picknick": "пікнік",
+  "platz": "місце",
+  "pro": "за",
+  "putzen": "чистити",
+  "pünktlich": "вчасно",
+  "rad": "велосипед",
+  "raus": "назовні",
+  "rechne": "рахую",
+  "rechts": "праворуч",
+  "reparatur": "ремонт",
+  "rom": "Рим",
+  "rot": "червоний",
+  "rote": "червона",
+  "roth": "Рот",
+  "ruft": "кличе",
+  "saft": "сік",
+  "sage": "кажу",
+  "sagt": "каже",
+  "sah": "бачив",
+  "salat": "салат",
+  "sammeln": "збирати",
+  "satz": "речення",
+  "schal": "шарф",
+  "schlafe": "сплю",
+  "schloss": "замок",
+  "schnee": "сніг",
+  "schon": "уже",
+  "schreibe": "пишу",
+  "schuhe": "взуття",
+  "schule": "школа",
+  "schwester": "сестра",
+  "schöne": "гарна",
+  "schönen": "гарний",
+  "schöner": "гарніший",
+  "sehr": "дуже",
+  "sein": "бути",
+  "seine": "його",
+  "seinem": "його",
+  "seiten": "сторінки",
+  "sich": "себе",
+  "sie": "вона",
+  "sieben": "сім",
+  "sieht": "бачить",
+  "sind": "є",
+  "singen": "співати",
+  "so": "так",
+  "sofa": "диван",
+  "sofort": "негайно",
+  "soll": "слід",
+  "sonntag": "неділя",
+  "sonst": "інакше",
+  "spiele": "граю",
+  "spielen": "грати",
+  "sprechen": "говорити",
+  "spät": "пізно",
+  "später": "пізніше",
+  "stadt": "місто",
+  "station": "зупинка",
+  "statt": "замість",
+  "stehen": "стояти",
+  "steht": "стоїть",
+  "stift": "ручка",
+  "stimmt": "правильно",
+  "stufe": "сходинка",
+  "stufen": "сходинки",
+  "stunde": "година",
+  "suche": "шукаю",
+  "suchen": "шукати",
+  "süß": "солодкий",
+  "tag": "день",
+  "tage": "дні",
+  "tankstelle": "заправка",
+  "tasche": "сумка",
+  "team": "команда",
+  "tee": "чай",
+  "teile": "частини",
+  "teilen": "ділити",
+  "telefon": "телефон",
+  "tim": "Тім",
+  "tims": "Тіма",
+  "tisch": "стіл",
+  "tom": "Том",
+  "trainieren": "тренуватися",
+  "treffen": "зустріти",
+  "trinke": "п’ю",
+  "trinken": "пити",
+  "trinkt": "п’є",
+  "tun": "робити",
+  "turm": "вежа",
+  "tür": "двері",
+  "ukraine": "Україна",
+  "um": "о",
+  "und": "і",
+  "uns": "нас",
+  "unser": "наш",
+  "unsere": "наша",
+  "unseren": "наших",
+  "unter": "під",
+  "vater": "батько",
+  "verletzt": "травмований",
+  "verspätung": "запізнення",
+  "viel": "багато",
+  "viele": "багато",
+  "vielen": "багатьом",
+  "vier": "чотири",
+  "voll": "повний",
+  "vom": "від",
+  "von": "від",
+  "vor": "перед",
+  "vorbei": "повз",
+  "vögel": "птахи",
+  "wald": "ліс",
+  "wann": "коли",
+  "war": "був",
+  "warte": "чекаю",
+  "warten": "чекати",
+  "wartet": "чекає",
+  "was": "що",
+  "wasser": "вода",
+  "weg": "шлях",
+  "weh": "боляче",
+  "weihnachten": "Різдво",
+  "weiter": "далі",
+  "welche": "яка",
+  "welcher": "який",
+  "wem": "кому",
+  "werden": "ставати",
+  "wie": "як",
+  "wieder": "знову",
+  "wien": "Відень",
+  "will": "хоче",
+  "willkommen": "ласкаво просимо",
+  "wir": "ми",
+  "wird": "стане",
+  "wo": "де",
+  "wohnt": "живе",
+  "wohnung": "квартира",
+  "wolf": "Вольф",
+  "wollen": "хочемо",
+  "wort": "слово",
+  "wächst": "росте",
+  "wähle": "обираю",
+  "zahl": "число",
+  "zahlen": "числа",
+  "zehn": "десять",
+  "zeigen": "показати",
+  "zeigt": "показує",
+  "zeit": "час",
+  "zentrum": "центр",
+  "zimmer": "кімната",
+  "zu": "до",
+  "zug": "поїзд",
+  "zum": "до",
+  "zur": "до",
+  "zusammen": "разом",
+  "zwanzig": "двадцять",
+  "zwei": "два",
+  "zweite": "друга",
+  "zwölf": "дванадцять",
+  "äpfel": "яблука",
+  "öl": "олія",
+  "über": "над",
+  "ersten": "першій",
+  "früh": "рано",
+  "genau": "рівно",
+  "nacht": "ніч",
+  "nun": "тепер",
+  "punkte": "очки",
+  "zuerst": "спочатку",
+  "lang": "завдовжки",
+  "halb": "наполовину",
+  "tore": "голи"
+ },
+ "themes": [
+  {
+   "title": "Знайомство та спілкування",
+   "lessons": [
+    {
+     "title": "На першому занятті",
+     "ids": [
+      "hallo",
+      "ich-heisse",
+      "woher-kommst-du",
+      "ich-komme-aus",
+      "wie-geht-es-dir"
+     ],
+     "lines": [
+      [
+       "— [Hallo]! [Ich heiße] Anna.",
+       "— Привіт! Мене звати Анна."
+      ],
+      [
+       "Wie heißt du?",
+       "А тебе?"
+      ],
+      [
+       "— Ich bin Max.",
+       "— Я Макс."
+      ],
+      [
+       "[Woher kommst du]?",
+       "Звідки ти?"
+      ],
+      [
+       "— [Ich komme aus] der Ukraine.",
+       "— Я з України."
+      ],
+      [
+       "[Wie geht es dir]?",
+       "Як у тебе справи?"
+      ],
+      [
+       "— Gut, danke!",
+       "— Добре, дякую!"
+      ]
+     ]
+    },
+    {
+     "title": "Від ранку до вечора",
+     "ids": [
+      "morgen-nomen",
+      "guten-morgen",
+      "guten-tag",
+      "auf-wiedersehen",
+      "tschuess",
+      "bis-morgen",
+      "abend",
+      "guten-abend",
+      "nacht",
+      "gute-nacht"
+     ],
+     "lines": [
+      [
+       "Am [Morgen] ist Mia zu Hause.",
+       "Уранці Мія вдома."
+      ],
+      [
+       "Sie sagt „[Guten Morgen]!“",
+       "Вона каже «Доброго ранку!»"
+      ],
+      [
+       "Im Büro sagt sie „[Guten Tag]!“",
+       "В офісі вона каже «Добрий день!»"
+      ],
+      [
+       "Nach der Arbeit sagt sie zum Chef „[Auf Wiedersehen]!“",
+       "Після роботи вона каже начальнику «До побачення!»"
+      ],
+      [
+       "Zu Ben sagt sie „[Tschüs]! [Bis morgen]!“",
+       "Бену вона каже «Бувай! До завтра!»"
+      ],
+      [
+       "Am [Abend] ruft Oma an.",
+       "Увечері телефонує бабуся."
+      ],
+      [
+       "„[Guten Abend], Mia!“",
+       "«Добрий вечір, Міє!»"
+      ],
+      [
+       "Es ist schon [Nacht].",
+       "Уже ніч."
+      ],
+      [
+       "Mia sagt leise „[Gute Nacht], Oma!“",
+       "Мія тихо каже «На добраніч, бабусю!»"
+      ]
+     ]
+    },
+    {
+     "title": "Ввічливе прохання",
+     "ids": [
+      "entschuldigung",
+      "sie-formell",
+      "bitte",
+      "helfen",
+      "ja",
+      "bitte-nomen",
+      "bitten",
+      "hilfe",
+      "nein",
+      "danke"
+     ],
+     "lines": [
+      [
+       "— [Entschuldigung], können [Sie] mir [bitte] [helfen]?",
+       "— Перепрошую, допоможіть мені, будь ласка."
+      ],
+      [
+       "— [Ja], gern.",
+       "— Так, охоче."
+      ],
+      [
+       "— Ich habe eine [Bitte].",
+       "— У мене є прохання."
+      ],
+      [
+       "Darf ich Sie um einen Stift [bitten]?",
+       "Можна попросити у вас ручку?"
+      ],
+      [
+       "— Hier, bitte.",
+       "— Ось, будь ласка."
+      ],
+      [
+       "Brauchen Sie noch [Hilfe]?",
+       "Вам ще потрібна допомога?"
+      ],
+      [
+       "— [Nein], [danke]!",
+       "— Ні, дякую!"
+      ]
+     ]
+    },
+    {
+     "title": "Як тебе звати?",
+     "ids": [
+      "frau",
+      "herr",
+      "fragen",
+      "wie",
+      "heissen",
+      "name",
+      "vorname",
+      "familienname",
+      "buchstabieren",
+      "buchstabe",
+      "frei"
+     ],
+     "lines": [
+      [
+       "[Frau] Koch und [Herr] Wolf [fragen] uns nach dem Namen.",
+       "Пані Кох і пан Вольф запитують наші імена."
+      ],
+      [
+       "„[Wie] [heißen] Sie?“",
+       "«Як вас звати?»"
+      ],
+      [
+       "— „Mein [Name] ist Leo Mai.“",
+       "— «Мене звати Лео Май»."
+      ],
+      [
+       "— „[Vorname] Leo, [Familienname] Mai.",
+       "— «Ім’я Лео, прізвище Май."
+      ],
+      [
+       "Können Sie das [buchstabieren]?“",
+       "Можете продиктувати по літерах?»"
+      ],
+      [
+       "— „Ja.",
+       "— «Так."
+      ],
+      [
+       "Der erste [Buchstabe] ist M.",
+       "Перша літера М."
+      ],
+      [
+       "Ist der Platz hier [frei]?“",
+       "Це місце вільне?»"
+      ]
+     ]
+    },
+    {
+     "title": "Хто тут новенький?",
+     "ids": [
+      "willkommen",
+      "wer",
+      "hier",
+      "neu",
+      "freund",
+      "vorstellen",
+      "kennenlernen",
+      "sprache",
+      "lernen",
+      "sprechen",
+      "kennen"
+     ],
+     "lines": [
+      [
+       "— [Willkommen]!",
+       "— Ласкаво просимо!"
+      ],
+      [
+       "[Wer] ist [hier] [neu]?",
+       "Хто тут новенький?"
+      ],
+      [
+       "— Mein [Freund] Tom und ich.",
+       "— Мій друг Том і я."
+      ],
+      [
+       "Wir möchten uns [vorstellen] und alle [kennenlernen].",
+       "Ми хочемо представитися й з усіма познайомитися."
+      ],
+      [
+       "— Welche [Sprache] möchtet ihr [lernen]?",
+       "— Яку мову хочете вивчати?"
+      ],
+      [
+       "— Wir möchten Deutsch [sprechen] und die Stadt besser [kennen].",
+       "— Хочемо розмовляти німецькою та краще знати місто."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Країни та мови",
+   "lessons": [
+    {
+     "title": "Звідки ми",
+     "ids": [
+      "europa",
+      "land",
+      "deutschland",
+      "deutscher",
+      "europaeer",
+      "deutsche",
+      "europaeisch",
+      "bewohner",
+      "deutsch",
+      "deutsch-adjektiv",
+      "nationalitaet"
+     ],
+     "lines": [
+      [
+       "Im Kurs sprechen wir über [Europa].",
+       "На курсі ми говоримо про Європу."
+      ],
+      [
+       "„Mein [Land] ist [Deutschland].",
+       "«Моя країна — Німеччина."
+      ],
+      [
+       "Ich bin [Deutscher] und [Europäer]“, sagt Jan.",
+       "Я німець і європеєць», — каже Ян."
+      ],
+      [
+       "Seine Frau ist [Deutsche].",
+       "Його дружина німкеня."
+      ],
+      [
+       "„Unsere Stadt ist sehr [europäisch].",
+       "«Наше місто дуже європейське."
+      ],
+      [
+       "Viele [Bewohner] sprechen [Deutsch].",
+       "Багато жителів розмовляють німецькою."
+      ],
+      [
+       "Unser Lieblingsfilm ist auch [deutsch].“",
+       "Наш улюблений фільм теж німецький»."
+      ],
+      [
+       "Auf dem Formular steht die Frage nach der [Nationalität].",
+       "В анкеті є питання про громадянство."
+      ]
+     ]
+    },
+    {
+     "title": "Гості з Анкари",
+     "ids": [
+      "woher",
+      "aus",
+      "tuerkei",
+      "tuerkin",
+      "tuerke",
+      "wohnen",
+      "heimat",
+      "dorther",
+      "tuerkisch"
+     ],
+     "lines": [
+      [
+       "— [Woher] kommt ihr?",
+       "— Звідки ви?"
+      ],
+      [
+       "— [Aus] der [Türkei].",
+       "— З Туреччини."
+      ],
+      [
+       "Ich bin [Türkin] und Ali ist [Türke].",
+       "Я туркеня, а Алі турок."
+      ],
+      [
+       "Wir [wohnen] jetzt in Bonn.",
+       "Тепер ми живемо в Бонні."
+      ],
+      [
+       "Unsere [Heimat] ist Ankara.",
+       "Наша батьківщина — Анкара."
+      ],
+      [
+       "Meine Oma kommt auch [dorther].",
+       "Моя бабуся теж звідти."
+      ],
+      [
+       "Mit ihr sprechen wir [Türkisch].",
+       "З нею ми говоримо турецькою."
+      ]
+     ]
+    },
+    {
+     "title": "Друзі на півночі",
+     "ids": [
+      "finnland",
+      "norden",
+      "finne",
+      "sueden",
+      "finnin",
+      "finnisch",
+      "ort",
+      "westen",
+      "osten"
+     ],
+     "lines": [
+      [
+       "Wir suchen [Finnland] auf der Karte.",
+       "Ми шукаємо Фінляндію на карті."
+      ],
+      [
+       "Im [Norden] wohnt ein [Finne], im [Süden] eine [Finnin].",
+       "На півночі живе фін, на півдні — фінка."
+      ],
+      [
+       "Beide sprechen [Finnisch].",
+       "Обоє говорять фінською."
+      ],
+      [
+       "Unser [Ort] liegt im [Westen].",
+       "Наше містечко на заході."
+      ],
+      [
+       "Morgen fahren wir zu Freunden im [Osten].",
+       "Завтра ми їдемо до друзів на схід."
+      ]
+     ]
+    },
+    {
+     "title": "Вечір культур",
+     "ids": [
+      "international",
+      "welt",
+      "mexikaner",
+      "mexikanerin",
+      "mexiko",
+      "mexikanisch",
+      "ausland",
+      "auslaender",
+      "auslaendisch",
+      "kulturell"
+     ],
+     "lines": [
+      [
+       "Unser Fest ist [international].",
+       "Наше свято міжнародне."
+      ],
+      [
+       "Gäste aus aller [Welt] sind da.",
+       "Тут гості з усього світу."
+      ],
+      [
+       "Luis ist [Mexikaner], Ana ist [Mexikanerin].",
+       "Луїс — мексиканець, Ана — мексиканка."
+      ],
+      [
+       "Sie zeigen Fotos aus [Mexiko].",
+       "Вони показують фото з Мексики."
+      ],
+      [
+       "Das Essen ist [mexikanisch].",
+       "Їжа мексиканська."
+      ],
+      [
+       "Viele Gäste leben im [Ausland].",
+       "Багато гостей живуть за кордоном."
+      ],
+      [
+       "Wir sprechen über das Wort „[Ausländer]“.",
+       "Ми говоримо про слово «іноземець»."
+      ],
+      [
+       "Welche Filme sind für uns [ausländisch]?",
+       "Які фільми для нас іноземні?"
+      ],
+      [
+       "Der Abend ist [kulturell] sehr interessant.",
+       "Вечір дуже цікавий у культурному плані."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Родина та друзі",
+   "lessons": [
+    {
+     "title": "Сімейне фото",
+     "ids": [
+      "foto",
+      "familie",
+      "mutter",
+      "vater",
+      "junge",
+      "maedchen",
+      "geschwister",
+      "bruder",
+      "schwester",
+      "beide",
+      "kind",
+      "baby"
+     ],
+     "lines": [
+      [
+       "Auf dem [Foto] sieht man meine [Familie].",
+       "На фото моя родина."
+      ],
+      [
+       "Links stehen [Mutter] und [Vater].",
+       "Ліворуч стоять мама й тато."
+      ],
+      [
+       "Der [Junge] und das [Mädchen] sind meine [Geschwister].",
+       "Хлопчик і дівчинка — мої брат і сестра."
+      ],
+      [
+       "Mein [Bruder] und meine [Schwester] lachen [beide].",
+       "Мій брат і моя сестра обоє сміються."
+      ],
+      [
+       "Und das kleine [Kind]?",
+       "А маленька дитина?"
+      ],
+      [
+       "Das bin ich als [Baby]!",
+       "Це я ще немовлям!"
+      ]
+     ]
+    },
+    {
+     "title": "Три покоління",
+     "ids": [
+      "leute",
+      "grosseltern",
+      "grossmutter",
+      "sohn",
+      "tochter",
+      "grossvater",
+      "alter",
+      "alt",
+      "opa",
+      "jung",
+      "oma",
+      "verwandte"
+     ],
+     "lines": [
+      [
+       "Heute kommen viele [Leute] zu uns.",
+       "Сьогодні до нас приходить багато людей."
+      ],
+      [
+       "Meine [Großeltern] sind da.",
+       "Приїхали мої дідусь і бабуся."
+      ],
+      [
+       "Meine [Großmutter] hat einen [Sohn] und eine [Tochter].",
+       "У бабусі є син і донька."
+      ],
+      [
+       "Ich frage meinen [Großvater] nach seinem [Alter].",
+       "Я запитую дідуся про його вік."
+      ],
+      [
+       "„Wie [alt] bist du, [Opa]?“",
+       "«Скільки тобі років, дідусю?»"
+      ],
+      [
+       "— „So [jung] wie [Oma]!“",
+       "— «Я такий же молодий, як і бабуся!»"
+      ],
+      [
+       "Viele [Verwandte] lachen.",
+       "Усі родичі сміються."
+      ]
+     ]
+    },
+    {
+     "title": "Весілля",
+     "ids": [
+      "familienstand",
+      "ledig",
+      "heiraten",
+      "hochzeit",
+      "verheiratet",
+      "partner",
+      "ehemann",
+      "ehefrau",
+      "partnerin",
+      "mann",
+      "lieben"
+     ],
+     "lines": [
+      [
+       "Auf dem Formular steht „[Familienstand]“.",
+       "В анкеті є графа «Сімейний стан»."
+      ],
+      [
+       "Noch sind wir [ledig].",
+       "Поки ми неодружені."
+      ],
+      [
+       "Morgen wollen wir [heiraten].",
+       "Завтра хочемо одружитися."
+      ],
+      [
+       "Nach der [Hochzeit] sind wir [verheiratet].",
+       "Після весілля ми будемо подружжям."
+      ],
+      [
+       "Mein [Partner] ist dann mein [Ehemann] und ich bin seine [Ehefrau].",
+       "Мій партнер стане моїм чоловіком, а я його дружиною."
+      ],
+      [
+       "„Du bist meine beste [Partnerin]“, sagt mein [Mann].",
+       "«Ти моя найкраща партнерка», — каже мій чоловік."
+      ],
+      [
+       "Wir [lieben] uns.",
+       "Ми кохаємо одне одного."
+      ]
+     ]
+    },
+    {
+     "title": "Свято в саду",
+     "ids": [
+      "geburtstag",
+      "herzlich",
+      "party",
+      "einladen",
+      "einladung",
+      "gast",
+      "geschenk",
+      "feier",
+      "gratulieren",
+      "glueckwunsch",
+      "freuen",
+      "feiern"
+     ],
+     "lines": [
+      [
+       "Leo hat [Geburtstag].",
+       "У Лео день народження."
+      ],
+      [
+       "Wir wollen ihn [herzlich] zu einer [Party] im Garten [einladen].",
+       "Ми хочемо щиро запросити його на вечірку в саду."
+      ],
+      [
+       "Die [Einladung] ist ein Foto.",
+       "Запрошення — це фото."
+      ],
+      [
+       "Jeder [Gast] bringt ein kleines [Geschenk] zur [Feier] mit.",
+       "Кожен гість приносить на свято маленький подарунок."
+      ],
+      [
+       "Wir [gratulieren] Leo und singen „Herzlichen [Glückwunsch]!“",
+       "Ми вітаємо Лео й співаємо «Щиро вітаємо!»."
+      ],
+      [
+       "Alle [freuen] sich und [feiern] zusammen.",
+       "Усі радіють і святкують разом."
+      ]
+     ]
+    },
+    {
+     "title": "Спогади про Макса",
+     "ids": [
+      "frueher",
+      "fremd",
+      "hund",
+      "bekannt",
+      "bekannte",
+      "mensch",
+      "tot",
+      "gestorben",
+      "erzaehlen",
+      "leben-nomen",
+      "leben"
+     ],
+     "lines": [
+      [
+       "[Früher] war mir hier alles [fremd].",
+       "Раніше тут мені все було чуже."
+      ],
+      [
+       "Dann kam Max, ein [Hund].",
+       "Потім з’явився пес Макс."
+      ],
+      [
+       "Bald war er im ganzen Dorf [bekannt].",
+       "Невдовзі його знало все село."
+      ],
+      [
+       "Eine [Bekannte] sagt, er konnte wie ein [Mensch] lachen.",
+       "Одна знайома каже, що він умів сміятися, як людина."
+      ],
+      [
+       "Jetzt ist Max [tot].",
+       "Тепер Макса немає."
+      ],
+      [
+       "Er ist im Mai [gestorben].",
+       "Він помер у травні."
+      ],
+      [
+       "Wir [erzählen] oft von seinem [Leben].",
+       "Ми часто розповідаємо про його життя."
+      ],
+      [
+       "In unseren Geschichten kann er wieder [leben].",
+       "У наших історіях він може знову жити."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Дні та пори року",
+   "lessons": [
+    {
+     "title": "Розклад тижня",
+     "ids": [
+      "woche",
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "wochentag",
+      "wochenende",
+      "samstag",
+      "sonnabend",
+      "sonntag"
+     ],
+     "lines": [
+      [
+       "Meine [Woche] ist voll.",
+       "Мій тиждень насичений."
+      ],
+      [
+       "Am [Montag] und [Dienstag] arbeite ich.",
+       "У понеділок і вівторок я працюю."
+      ],
+      [
+       "Am [Mittwoch] lerne ich Deutsch, am [Donnerstag] spiele ich Fußball.",
+       "У середу вчу німецьку, у четвер граю у футбол."
+      ],
+      [
+       "[Freitag] ist mein liebster [Wochentag].",
+       "П’ятниця — мій улюблений будній день."
+      ],
+      [
+       "Dann kommt das [Wochenende].",
+       "Потім вихідні."
+      ],
+      [
+       "Am [Samstag], auch [Sonnabend] genannt, schlafe ich lange.",
+       "У суботу, яку ще називають Sonnabend, я довго сплю."
+      ],
+      [
+       "Am [Sonntag] bin ich bei Oma.",
+       "У неділю я в бабусі."
+      ]
+     ]
+    },
+    {
+     "title": "Весняний календар",
+     "ids": [
+      "januar",
+      "februar",
+      "fruehjahr",
+      "erster-maerz",
+      "maerz",
+      "april",
+      "zwoelfter-april",
+      "monat",
+      "mai",
+      "juni",
+      "fruehling"
+     ],
+     "lines": [
+      [
+       "Im [Januar] und [Februar] liegt Schnee.",
+       "У січні й лютому лежить сніг."
+      ],
+      [
+       "Dann kommt das [Frühjahr].",
+       "Потім приходить весна."
+      ],
+      [
+       "Heute ist [der erste März].",
+       "Сьогодні перше березня."
+      ],
+      [
+       "Im [März] singen die Vögel.",
+       "У березні співають птахи."
+      ],
+      [
+       "Im [April] feiern wir Ostern.",
+       "У квітні святкуємо Великдень."
+      ],
+      [
+       "Im Kalender steht „Sonntag, [zwölfter April]“.",
+       "У календарі написано «Неділя, дванадцяте квітня»."
+      ],
+      [
+       "Mein liebster [Monat] ist der [Mai].",
+       "Мій улюблений місяць — травень."
+      ],
+      [
+       "Im [Juni] ist der [Frühling] fast vorbei.",
+       "У червні весна майже скінчилася."
+      ]
+     ]
+    },
+    {
+     "title": "Друга половина року",
+     "ids": [
+      "juli",
+      "august",
+      "sommer",
+      "september",
+      "herbst",
+      "oktober",
+      "november",
+      "dezember",
+      "winter",
+      "feiertag",
+      "jahr"
+     ],
+     "lines": [
+      [
+       "Im [Juli] und [August] ist [Sommer].",
+       "У липні й серпні літо."
+      ],
+      [
+       "Wir sind am See.",
+       "Ми на озері."
+      ],
+      [
+       "Im [September] beginnt die Schule.",
+       "У вересні починається школа."
+      ],
+      [
+       "Im [Herbst] sammeln wir Blätter.",
+       "Восени збираємо листя."
+      ],
+      [
+       "Im [Oktober] sind sie rot, im [November] fallen sie.",
+       "У жовтні воно червоне, а в листопаді опадає."
+      ],
+      [
+       "Im [Dezember] kommt der [Winter].",
+       "У грудні настає зима."
+      ],
+      [
+       "Weihnachten ist ein schöner [Feiertag].",
+       "Різдво — чудове свято."
+      ],
+      [
+       "Bald beginnt ein neues [Jahr].",
+       "Скоро почнеться новий рік."
+      ]
+     ]
+    },
+    {
+     "title": "Дати в альбомі",
+     "ids": [
+      "geboren",
+      "geburtsort",
+      "geburtsjahr",
+      "neunzehnhundertneunundneunzig",
+      "datum",
+      "zweitausendzwei",
+      "seit",
+      "zweitausendvierzehn"
+     ],
+     "lines": [
+      [
+       "„Wo bist du [geboren]?“",
+       "«Де ти народилася?»"
+      ],
+      [
+       "— „Mein [Geburtsort] ist Köln.",
+       "— «Місце мого народження — Кельн."
+      ],
+      [
+       "Mein [Geburtsjahr] ist [neunzehnhundertneunundneunzig].",
+       "Рік народження — 1999."
+      ],
+      [
+       "Hier ist ein Foto von meinem Bruder.",
+       "Ось фото мого брата."
+      ],
+      [
+       "Das [Datum] steht hinten.",
+       "Дата на звороті."
+      ],
+      [
+       "Er ist [zweitausendzwei] geboren.",
+       "Він народився 2002 року."
+      ],
+      [
+       "[Seit] dem Jahr [zweitausendvierzehn] leben wir in Berlin.“",
+       "З 2014 року ми живемо в Берліні»."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Числа, час і вимірювання",
+   "lessons": [
+    {
+     "title": "Рахуємо голи",
+     "ids": [
+      "fussball",
+      "null",
+      "zwei",
+      "eins",
+      "vier",
+      "fuenf",
+      "sechs",
+      "sieben",
+      "acht",
+      "neun",
+      "zehn",
+      "gewinnen",
+      "drei"
+     ],
+     "lines": [
+      [
+       "Wir spielen [Fußball].",
+       "Ми граємо у футбол."
+      ],
+      [
+       "Am Anfang haben wir [null] Tore.",
+       "Спочатку в нас нуль голів."
+      ],
+      [
+       "Dann führt unser Team [zwei] zu [eins].",
+       "Потім наша команда веде два один."
+      ],
+      [
+       "Drei Minuten später steht es [vier] zu zwei.",
+       "За три хвилини рахунок чотири два."
+      ],
+      [
+       "Die Kinder zählen die Tore beider Teams zusammen.",
+       "Діти разом рахують голи обох команд."
+      ],
+      [
+       "„[Fünf], [sechs], [sieben], [acht], [neun], [zehn]!“",
+       "«П’ять, шість, сім, вісім, дев’ять, десять!»"
+      ],
+      [
+       "Wir [gewinnen] sieben zu [drei].",
+       "Ми виграємо сім три."
+      ]
+     ]
+    },
+    {
+     "title": "Місця в кіно",
+     "ids": [
+      "elf",
+      "kino",
+      "zwoelf",
+      "dreizehn",
+      "vierzehn",
+      "fuenfzehn",
+      "sechzehn",
+      "siebzehn",
+      "achtzehn",
+      "neunzehn",
+      "zwanzig",
+      "einundzwanzig"
+     ],
+     "lines": [
+      [
+       "Wir sind [elf] Freunde im [Kino].",
+       "Нас одинадцятеро друзів у кіно."
+      ],
+      [
+       "Wir sitzen alle in einer Reihe.",
+       "Сидимо в одному ряду."
+      ],
+      [
+       "Lea hat Platz elf, ich habe Platz [zwölf].",
+       "У Леї місце одинадцять, у мене дванадцять."
+      ],
+      [
+       "Ich lese die anderen Nummern vor.",
+       "Я читаю решту номерів уголос."
+      ],
+      [
+       "„[Dreizehn], [vierzehn], [fünfzehn], [sechzehn], [siebzehn], [achtzehn], [neunzehn], [zwanzig] und [einundzwanzig].“",
+       "«Тринадцять, чотирнадцять, п’ятнадцять, шістнадцять, сімнадцять, вісімнадцять, дев’ятнадцять, двадцять і двадцять один»."
+      ],
+      [
+       "Alle sind da!",
+       "Усі на місці!"
+      ]
+     ]
+    },
+    {
+     "title": "Сходи до вежі",
+     "ids": [
+      "treppe",
+      "zweihundert",
+      "dreissig",
+      "vierzig",
+      "fuenfzig",
+      "sechzig",
+      "siebzig",
+      "achtzig",
+      "neunzig",
+      "hundert",
+      "hunderteins",
+      "oben"
+     ],
+     "lines": [
+      [
+       "Die [Treppe] im Turm hat [zweihundert] Stufen.",
+       "У вежі двісті сходинок."
+      ],
+      [
+       "Wir zählen laut in Zehnerschritten.",
+       "Ми рахуємо вголос десятками."
+      ],
+      [
+       "„[Dreißig], [vierzig], [fünfzig], [sechzig], [siebzig], [achtzig], [neunzig], [hundert]!“",
+       "«Тридцять, сорок, п’ятдесят, шістдесят, сімдесят, вісімдесят, дев’яносто, сто!»"
+      ],
+      [
+       "Bei Stufe [hunderteins] machen wir eine Pause.",
+       "На сто першій сходинці робимо перерву."
+      ],
+      [
+       "Erst eine halbe Stunde später sind wir [oben].",
+       "Лише за пів години ми нагорі."
+      ]
+     ]
+    },
+    {
+     "title": "Великі числа",
+     "ids": [
+      "schreiben",
+      "papier",
+      "erste",
+      "zweite",
+      "tausend",
+      "dritte",
+      "eine-million",
+      "vierte",
+      "eine-milliarde"
+     ],
+     "lines": [
+      [
+       "Wir [schreiben] vier Zahlen auf ein Blatt [Papier].",
+       "Пишемо чотири числа на аркуші паперу."
+      ],
+      [
+       "Die [erste] Zahl ist eins.",
+       "Перше число — один."
+      ],
+      [
+       "Die [zweite] ist [tausend], die [dritte] [eine Million] und die [vierte] [eine Milliarde].",
+       "Друге — тисяча, третє — мільйон, а четверте — мільярд."
+      ],
+      [
+       "Wie viele Nullen hat die letzte Zahl?",
+       "Скільки нулів у останньому числі?"
+      ],
+      [
+       "Neun!",
+       "Дев’ять!"
+      ]
+     ]
+    },
+    {
+     "title": "На циферблаті",
+     "ids": [
+      "uhr",
+      "fuenf-minuten-vor-eins",
+      "minute",
+      "ein-uhr",
+      "fuenf-minuten-nach-eins",
+      "sekunde",
+      "ein-viertel",
+      "viertel-vor-zwei",
+      "viertel-nach-zwei",
+      "halb-drei",
+      "halb"
+     ],
+     "lines": [
+      [
+       "Die neue [Uhr] zeigt [fünf Minuten vor eins].",
+       "Новий годинник показує за п’ять першу."
+      ],
+      [
+       "Eine [Minute] später ist es fast [ein Uhr].",
+       "За хвилину вже майже перша."
+      ],
+      [
+       "Um [fünf Minuten nach eins] kommt Papa.",
+       "О п’ять по першій приходить тато."
+      ],
+      [
+       "Er zeigt mir die Zeiger.",
+       "Він показує мені стрілки."
+      ],
+      [
+       "„Eine [Sekunde] dauert nur einen Augenblick.",
+       "«Секунда триває лише мить."
+      ],
+      [
+       "Fünfzehn Minuten sind [ein Viertel] einer Stunde.“",
+       "П’ятнадцять хвилин — чверть години»."
+      ],
+      [
+       "Um [Viertel vor zwei] gehen wir los.",
+       "За чверть друга виходимо."
+      ],
+      [
+       "Um [Viertel nach zwei] sind wir im Park.",
+       "О чверть по другій ми вже в парку."
+      ],
+      [
+       "Es ist schon [halb drei].",
+       "Вже пів на третю."
+      ],
+      [
+       "Die Flasche ist [halb] leer.",
+       "Пляшка наполовину порожня."
+      ]
+     ]
+    },
+    {
+     "title": "Нічний розклад",
+     "ids": [
+      "sieben-uhr-fuenfzehn",
+      "puenktlich",
+      "vormittag",
+      "mittag",
+      "stunde",
+      "dreizehn-uhr-siebzehn",
+      "nachmittag",
+      "spaeter",
+      "vierundzwanzig-uhr",
+      "null-uhr-drei"
+     ],
+     "lines": [
+      [
+       "Unser Bus kommt um [sieben Uhr fünfzehn] [pünktlich] an.",
+       "Наш автобус прибуває вчасно о 7:15."
+      ],
+      [
+       "Am [Vormittag] arbeiten wir.",
+       "До обіду ми працюємо."
+      ],
+      [
+       "Am [Mittag] haben wir eine [Stunde] Pause.",
+       "Опівдні маємо годину перерви."
+      ],
+      [
+       "Um [dreizehn Uhr siebzehn] geht es weiter.",
+       "О 13:17 продовжуємо."
+      ],
+      [
+       "Am [Nachmittag] und [später] am Abend fahren viele Busse.",
+       "Після обіду й пізніше ввечері їздить багато автобусів."
+      ],
+      [
+       "Der letzte Bus fährt um [vierundzwanzig Uhr].",
+       "Останній вирушає опівночі."
+      ],
+      [
+       "Jetzt ist es [null Uhr drei].",
+       "Зараз 00:03."
+      ],
+      [
+       "Zu spät!",
+       "Запізнилися!"
+      ]
+     ]
+    },
+    {
+     "title": "Вимірюємо кімнату",
+     "ids": [
+      "kilometer",
+      "meter",
+      "lang",
+      "breit",
+      "quadratmeter",
+      "circa",
+      "zentimeter",
+      "hoch",
+      "preis",
+      "prozent"
+     ],
+     "lines": [
+      [
+       "Der Laden ist nur einen [Kilometer] entfernt.",
+       "Магазин усього за кілометр."
+      ],
+      [
+       "Wir suchen einen Teppich.",
+       "Ми шукаємо килим."
+      ],
+      [
+       "Unser Zimmer ist vier [Meter] [lang].",
+       "Наша кімната має чотири метри завдовжки."
+      ],
+      [
+       "Es ist drei Meter [breit].",
+       "Вона три метри завширшки."
+      ],
+      [
+       "Das sind zwölf [Quadratmeter].",
+       "Це дванадцять квадратних метрів."
+      ],
+      [
+       "Die Tür ist [circa] achtzig [Zentimeter] breit und zwei Meter [hoch].",
+       "Двері приблизно вісімдесят сантиметрів завширшки й два метри заввишки."
+      ],
+      [
+       "Heute ist der [Preis] zwanzig [Prozent] niedriger.",
+       "Сьогодні ціна на двадцять відсотків нижча."
+      ]
+     ]
+    },
+    {
+     "title": "Покупки на вагу",
+     "ids": [
+      "wie-viel",
+      "kosten",
+      "euro",
+      "cent",
+      "kilo",
+      "kilogramm",
+      "pfund",
+      "gramm",
+      "gewicht",
+      "liter"
+     ],
+     "lines": [
+      [
+       "— [Wie viel] [kosten] die Äpfel?",
+       "— Скільки коштують яблука?"
+      ],
+      [
+       "— Zwei [Euro] und zehn [Cent] pro [Kilo].",
+       "— Два євро й десять центів за кіло."
+      ],
+      [
+       "— Ich nehme ein [Kilogramm].",
+       "— Візьму кілограм."
+      ],
+      [
+       "Und ein [Pfund] Käse, bitte.",
+       "І пів кілограма сиру, будь ласка."
+      ],
+      [
+       "— Das sind fünfhundert [Gramm].",
+       "— Це п’ятсот грамів."
+      ],
+      [
+       "Stimmt das [Gewicht]?",
+       "Вага правильна?"
+      ],
+      [
+       "— Ja, danke.",
+       "— Так, дякую."
+      ],
+      [
+       "Ich brauche noch einen [Liter] Milch.",
+       "Мені ще потрібен літр молока."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Мій дім",
+   "lessons": [
+    {
+     "title": "Шукаємо житло",
+     "ids": [
+      "umziehen",
+      "wohnung",
+      "mieten",
+      "suchen",
+      "zimmer",
+      "anzeige",
+      "apartment",
+      "haus",
+      "vermieten",
+      "miete",
+      "guenstig",
+      "vermieter"
+     ],
+     "lines": [
+      [
+       "Wir wollen [umziehen] und eine [Wohnung] [mieten].",
+       "Ми хочемо переїхати й орендувати квартиру."
+      ],
+      [
+       "Wir [suchen] ein [Zimmer] für zwei Personen.",
+       "Шукаємо кімнату на двох."
+      ],
+      [
+       "In der [Anzeige] steht „[Apartment] im [Haus] am Park zu [vermieten]“.",
+       "В оголошенні написано «Здається квартира в будинку біля парку»."
+      ],
+      [
+       "Die [Miete] ist [günstig].",
+       "Оренда недорога."
+      ],
+      [
+       "Der [Vermieter] zeigt uns das Haus.",
+       "Власник показує нам будинок."
+      ]
+     ]
+    },
+    {
+     "title": "Огляд квартири",
+     "ids": [
+      "besichtigen",
+      "unten",
+      "eingang",
+      "aufzug",
+      "stock",
+      "bad",
+      "hinten",
+      "toilette",
+      "hell",
+      "balkon",
+      "blick",
+      "ausgang"
+     ],
+     "lines": [
+      [
+       "Wir möchten die Wohnung [besichtigen].",
+       "Хочемо оглянути квартиру."
+      ],
+      [
+       "[Unten] am [Eingang] ist der [Aufzug].",
+       "Унизу біля входу є ліфт."
+      ],
+      [
+       "Wir fahren in den dritten [Stock].",
+       "Піднімаємося на третій поверх."
+      ],
+      [
+       "Das [Bad] ist [hinten], die [Toilette] gleich daneben.",
+       "Ванна кімната в глибині квартири, поруч туалет."
+      ],
+      [
+       "Die Zimmer sind [hell].",
+       "Кімнати світлі."
+      ],
+      [
+       "Vom [Balkon] haben wir einen schönen [Blick] auf den Park.",
+       "З балкона гарний краєвид на парк."
+      ],
+      [
+       "Wo ist der [Ausgang] zum Garten?",
+       "Де вихід у сад?"
+      ]
+     ]
+    },
+    {
+     "title": "Розставляємо меблі",
+     "ids": [
+      "moebel",
+      "stellen",
+      "sofa",
+      "mitte",
+      "daneben",
+      "tisch",
+      "stehen",
+      "liegen",
+      "unter",
+      "bett",
+      "legen",
+      "schrank",
+      "ueber"
+     ],
+     "lines": [
+      [
+       "Die [Möbel] sind da!",
+       "Меблі приїхали!"
+      ],
+      [
+       "Wir [stellen] das [Sofa] in die [Mitte].",
+       "Ставимо диван посередині."
+      ],
+      [
+       "[Daneben] soll der [Tisch] [stehen].",
+       "Поруч стоятиме стіл."
+      ],
+      [
+       "Die Bücher [liegen] noch [unter] dem [Bett].",
+       "Книги ще лежать під ліжком."
+      ],
+      [
+       "Wir [legen] sie in den [Schrank].",
+       "Кладемо їх у шафу."
+      ],
+      [
+       "[Über] dem Sofa hängt ein Bild.",
+       "Над диваном висить картина."
+      ]
+     ]
+    },
+    {
+     "title": "Перед виходом",
+     "ids": [
+      "auf-sein",
+      "zu-sein",
+      "schliessen",
+      "herd",
+      "aus-sein",
+      "licht",
+      "an-sein",
+      "ausmachen",
+      "anmachen",
+      "schluessel",
+      "oeffnen"
+     ],
+     "lines": [
+      [
+       "— Ist das Fenster noch [auf]?",
+       "— Вікно ще відчинене?"
+      ],
+      [
+       "— Nein, es ist [zu].",
+       "— Ні, зачинене."
+      ],
+      [
+       "Soll ich die Tür auch [schließen]?",
+       "Двері теж зачинити?"
+      ],
+      [
+       "— Ja.",
+       "— Так."
+      ],
+      [
+       "Ist der [Herd] [aus]?",
+       "Плита вимкнена?"
+      ],
+      [
+       "— Ja, aber das [Licht] ist noch [an].",
+       "— Так, але світло ще горить."
+      ],
+      [
+       "Kannst du es [ausmachen]?",
+       "Можеш його вимкнути?"
+      ],
+      [
+       "— Klar.",
+       "— Звісно."
+      ],
+      [
+       "Im Flur muss ich das Licht kurz [anmachen].",
+       "У коридорі мені треба ненадовго ввімкнути світло."
+      ],
+      [
+       "Ohne [Schlüssel] kann ich die Tür nicht [öffnen].",
+       "Без ключа я не відкрию двері."
+      ]
+     ]
+    },
+    {
+     "title": "Ранкові справи",
+     "ids": [
+      "muede",
+      "aufstehen",
+      "duschen",
+      "baden",
+      "dusche",
+      "waschen",
+      "anziehen",
+      "kleidung",
+      "schuh",
+      "jacke",
+      "ausziehen"
+     ],
+     "lines": [
+      [
+       "Ich bin noch [müde] und muss [aufstehen].",
+       "Я ще сонна, а вже треба вставати."
+      ],
+      [
+       "Heute will ich [duschen], nicht [baden].",
+       "Сьогодні хочу прийняти душ замість ванни."
+      ],
+      [
+       "Unter der [Dusche] muss ich meine Haare [waschen].",
+       "У душі треба помити волосся."
+      ],
+      [
+       "Danach will ich mich [anziehen].",
+       "Потім хочу одягнутися."
+      ],
+      [
+       "Wo ist meine [Kleidung]?",
+       "Де мій одяг?"
+      ],
+      [
+       "Ein [Schuh] fehlt!",
+       "Бракує одного черевика!"
+      ],
+      [
+       "Jetzt ist es warm.",
+       "Тепер тепло."
+      ],
+      [
+       "Ich kann die [Jacke] wieder [ausziehen].",
+       "Можна знову зняти куртку."
+      ]
+     ]
+    },
+    {
+     "title": "Сусіди",
+     "ids": [
+      "eltern",
+      "hausfrau",
+      "hausmann",
+      "kindergarten",
+      "abholen",
+      "allein",
+      "gehen",
+      "kuemmern",
+      "sitzen",
+      "an",
+      "holen"
+     ],
+     "lines": [
+      [
+       "Tims [Eltern] teilen die Arbeit.",
+       "Батьки Тіма ділять обов’язки."
+      ],
+      [
+       "Seine Mutter war lange [Hausfrau], jetzt ist sein Vater [Hausmann].",
+       "Мама довго була домогосподаркою, тепер тато веде господарство."
+      ],
+      [
+       "Er kann Tim vom [Kindergarten] [abholen].",
+       "Він може забирати Тіма із садочка."
+      ],
+      [
+       "Heute muss er [allein] zum Arzt [gehen].",
+       "Сьогодні йому треба самому піти до лікаря."
+      ],
+      [
+       "Wir [kümmern] uns um Tim.",
+       "Ми доглядаємо за Тімом."
+      ],
+      [
+       "Wir [sitzen] [an] einem Tisch und malen, bis die Eltern ihn [holen].",
+       "Сидимо за столом і малюємо, поки батьки його не заберуть."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Їжа та напої",
+   "lessons": [
+    {
+     "title": "Сніданок",
+     "ids": [
+      "fruehstuecken",
+      "fruehstueck",
+      "brot",
+      "broetchen",
+      "baeckerei",
+      "butter",
+      "ei",
+      "kaffee",
+      "milch",
+      "lieber",
+      "tee",
+      "wasser"
+     ],
+     "lines": [
+      [
+       "Wir [frühstücken] am Fenster.",
+       "Ми снідаємо біля вікна."
+      ],
+      [
+       "Zum [Frühstück] gibt es [Brot] und ein [Brötchen] aus der [Bäckerei].",
+       "На сніданок є хліб і булочка з пекарні."
+      ],
+      [
+       "Ich nehme [Butter] und ein [Ei].",
+       "Я беру масло та яйце."
+      ],
+      [
+       "Papa trinkt [Kaffee] mit [Milch].",
+       "Тато п’є каву з молоком."
+      ],
+      [
+       "Ich trinke [lieber] [Tee] und ein Glas [Wasser].",
+       "Я віддаю перевагу чаю і склянці води."
+      ]
+     ]
+    },
+    {
+     "title": "Фруктовий салат",
+     "ids": [
+      "lebensmittel",
+      "einkaufen",
+      "kuehlschrank",
+      "gemuese",
+      "tomate",
+      "kartoffel",
+      "brauchen",
+      "obst",
+      "kaufen",
+      "banane",
+      "birne",
+      "apfel"
+     ],
+     "lines": [
+      [
+       "Wir müssen [Lebensmittel] [einkaufen].",
+       "Нам треба купити продукти."
+      ],
+      [
+       "Im [Kühlschrank] ist noch [Gemüse].",
+       "У холодильнику ще є овочі."
+      ],
+      [
+       "Eine [Tomate] und eine [Kartoffel] sind auch da.",
+       "Є також помідор і картоплина."
+      ],
+      [
+       "Für den Salat [brauchen] wir [Obst].",
+       "Для салату нам потрібні фрукти."
+      ],
+      [
+       "Wir [kaufen] eine [Banane], eine [Birne] und einen [Apfel].",
+       "Купуємо банан, грушу й яблуко."
+      ]
+     ]
+    },
+    {
+     "title": "Готуємо разом",
+     "ids": [
+      "kueche",
+      "kochen",
+      "lieblingsessen",
+      "fisch",
+      "reis",
+      "salat",
+      "oel",
+      "salz",
+      "fleisch",
+      "haehnchen",
+      "riechen",
+      "schmecken"
+     ],
+     "lines": [
+      [
+       "In der [Küche] [kochen] wir mein [Lieblingsessen].",
+       "На кухні готуємо мою улюблену страву."
+      ],
+      [
+       "Heute gibt es [Fisch] mit [Reis] und [Salat].",
+       "Сьогодні риба з рисом і салатом."
+      ],
+      [
+       "Wir brauchen [Öl] und [Salz].",
+       "Треба олію й сіль."
+      ],
+      [
+       "Meine Schwester mag kein [Fleisch], auch kein [Hähnchen].",
+       "Сестра не любить м’яса, навіть курятини."
+      ],
+      [
+       "„Die Kräuter [riechen] gut!",
+       "«Трави добре пахнуть!"
+      ],
+      [
+       "Darf ich probieren?“",
+       "Можна спробувати?»"
+      ],
+      [
+       "— „Ja!",
+       "— «Так!"
+      ],
+      [
+       "Wie [schmecken] sie?“",
+       "Як вони на смак?»"
+      ]
+     ]
+    },
+    {
+     "title": "У ресторані",
+     "ids": [
+      "restaurant",
+      "speisekarte",
+      "hunger",
+      "empfehlen",
+      "schinken",
+      "pommes-frites",
+      "essen",
+      "bestellen",
+      "appetit",
+      "essen-mahlzeit",
+      "zahlen",
+      "rechnung"
+     ],
+     "lines": [
+      [
+       "— Willkommen im [Restaurant]!",
+       "— Ласкаво просимо до ресторану!"
+      ],
+      [
+       "Hier ist die [Speisekarte].",
+       "Ось меню."
+      ],
+      [
+       "— Wir haben [Hunger].",
+       "— Ми голодні."
+      ],
+      [
+       "Was können Sie [empfehlen]?",
+       "Що порадите?"
+      ],
+      [
+       "— Möchten Sie [Schinken] mit [Pommes frites] [essen]?",
+       "— Хочете шинку з картоплею фрі?"
+      ],
+      [
+       "— Ja, das möchten wir [bestellen].",
+       "— Так, хочемо це замовити."
+      ],
+      [
+       "— Guten [Appetit]!",
+       "— Смачного!"
+      ],
+      [
+       "— Das [Essen] war sehr gut.",
+       "— Їжа була дуже смачна."
+      ],
+      [
+       "Wir möchten [zahlen].",
+       "Хочемо розрахуватися."
+      ],
+      [
+       "Die [Rechnung], bitte!",
+       "Рахунок, будь ласка!"
+      ]
+     ]
+    },
+    {
+     "title": "У кав’ярні",
+     "ids": [
+      "caf",
+      "durst",
+      "trinken",
+      "flasche",
+      "bier",
+      "wein",
+      "getraenk",
+      "ohne",
+      "glas",
+      "saft",
+      "bitter",
+      "kuchen"
+     ],
+     "lines": [
+      [
+       "Im [Café] haben wir [Durst].",
+       "У кав’ярні нам хочеться пити."
+      ],
+      [
+       "Was wollen wir [trinken]?",
+       "Що питимемо?"
+      ],
+      [
+       "Papa nimmt eine [Flasche] [Bier].",
+       "Тато бере пляшку пива."
+      ],
+      [
+       "Mama mag keinen [Wein].",
+       "Мама не любить вина."
+      ],
+      [
+       "Sie bestellt ein [Getränk] [ohne] Alkohol.",
+       "Вона замовляє безалкогольний напій."
+      ],
+      [
+       "Ich nehme ein [Glas] [Saft].",
+       "Я беру склянку соку."
+      ],
+      [
+       "Der Saft ist etwas [bitter], aber der [Kuchen] ist süß.",
+       "Сік трохи гіркий, зате тістечко солодке."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Покупки та послуги",
+   "lessons": [
+    {
+     "title": "Кольори вітрини",
+     "ids": [
+      "farbe",
+      "tasche",
+      "braun",
+      "grau",
+      "schwarz",
+      "weiss",
+      "gelb",
+      "rot",
+      "gruen",
+      "blau",
+      "lieblingsfarbe"
+     ],
+     "lines": [
+      [
+       "— Welche [Farbe] hat die [Tasche]?",
+       "— Якого кольору сумка?"
+      ],
+      [
+       "— Sie ist [braun].",
+       "— Коричнева."
+      ],
+      [
+       "Der Schal ist [grau] und die Schuhe sind [schwarz].",
+       "Шарф сірий, а туфлі чорні."
+      ],
+      [
+       "— Und die Tücher?",
+       "— А хустки?"
+      ],
+      [
+       "— Eins ist [weiß], eins ist [gelb].",
+       "— Одна біла, одна жовта."
+      ],
+      [
+       "Die anderen sind [rot], [grün] und [blau].",
+       "Інші червона, зелена й синя."
+      ],
+      [
+       "Blau ist meine [Lieblingsfarbe].",
+       "Синій — мій улюблений колір."
+      ]
+     ]
+    },
+    {
+     "title": "Примірочна",
+     "ids": [
+      "kunde",
+      "verkaeufer",
+      "welcher",
+      "groesse",
+      "klein",
+      "aber",
+      "andere",
+      "gross",
+      "aussehen",
+      "teuer",
+      "billig"
+     ],
+     "lines": [
+      [
+       "Ein [Kunde] fragt den [Verkäufer] nach einer Jacke.",
+       "Покупець запитує продавця про куртку."
+      ],
+      [
+       "„[Welche] [Größe] haben Sie?“",
+       "«Який у вас розмір?»"
+      ],
+      [
+       "— „Die hier ist zu [klein], [aber] die [andere] ist zu [groß].",
+       "— «Ця замала, а інша завелика."
+      ],
+      [
+       "Haben Sie noch eine?",
+       "Є ще якась?"
+      ],
+      [
+       "Ich möchte gut [aussehen].“",
+       "Хочу мати гарний вигляд»."
+      ],
+      [
+       "Die schöne Jacke ist [teuer].",
+       "Красива куртка дорога."
+      ],
+      [
+       "Nur die graue ist [billig].",
+       "Тільки сіра дешева."
+      ]
+     ]
+    },
+    {
+     "title": "Акція в магазині",
+     "ids": [
+      "geschaeft",
+      "geoeffnet",
+      "laden",
+      "geschlossen",
+      "verkaufen",
+      "angebot",
+      "anbieten",
+      "kasse",
+      "karte",
+      "bezahlen",
+      "kreditkarte",
+      "bar"
+     ],
+     "lines": [
+      [
+       "Unser [Geschäft] hat heute länger [geöffnet].",
+       "Наш магазин сьогодні відчинений довше."
+      ],
+      [
+       "Der [Laden] nebenan ist schon [geschlossen].",
+       "Крамниця поруч уже зачинена."
+      ],
+      [
+       "Wir [verkaufen] Schuhe im [Angebot].",
+       "Ми продаємо взуття зі знижкою."
+      ],
+      [
+       "„Kann ich Ihnen noch eine Tasche [anbieten]?“",
+       "«Запропонувати вам ще сумку?»"
+      ],
+      [
+       "— „Nein, danke.",
+       "— «Ні, дякую."
+      ],
+      [
+       "Kann ich an der [Kasse] mit [Karte] [bezahlen]?“",
+       "Можна на касі заплатити карткою?»"
+      ],
+      [
+       "— „Ja, wir nehmen Ihre [Kreditkarte].",
+       "— «Так, ми приймаємо вашу кредитну картку."
+      ],
+      [
+       "Sie können auch [bar] zahlen.“",
+       "Можна й готівкою»."
+      ]
+     ]
+    },
+    {
+     "title": "У банку",
+     "ids": [
+      "geld",
+      "konto",
+      "ueberweisen",
+      "benutzen",
+      "automat",
+      "automatisch",
+      "druecken",
+      "moment",
+      "geben",
+      "dank",
+      "bank"
+     ],
+     "lines": [
+      [
+       "— Ich möchte [Geld] von meinem [Konto] [überweisen].",
+       "— Хочу переказати гроші зі свого рахунку."
+      ],
+      [
+       "Kann ich den Automaten [benutzen]?",
+       "Можу скористатися терміналом?"
+      ],
+      [
+       "— Ja.",
+       "— Так."
+      ],
+      [
+       "Der [Automat] zeigt [automatisch] Ihren Namen.",
+       "Термінал автоматично покаже ваше ім’я."
+      ],
+      [
+       "Jetzt bitte hier [drücken].",
+       "Тепер натисніть сюди."
+      ],
+      [
+       "— Einen [Moment].",
+       "— Хвилинку."
+      ],
+      [
+       "Können Sie mir einen Stift [geben]?",
+       "Можете дати ручку?"
+      ],
+      [
+       "— Hier, bitte.",
+       "— Ось, будь ласка."
+      ],
+      [
+       "— Vielen [Dank] für Ihre Hilfe bei der [Bank]!",
+       "— Дуже дякую за допомогу в банку!"
+      ]
+     ]
+    },
+    {
+     "title": "Ремонт велосипеда",
+     "ids": [
+      "rad-fahren",
+      "fahrrad",
+      "kaputt",
+      "reparieren",
+      "problem",
+      "reparatur",
+      "einfach",
+      "dann",
+      "leicht",
+      "zufrieden"
+     ],
+     "lines": [
+      [
+       "Ich möchte [Rad fahren], aber mein [Fahrrad] ist [kaputt].",
+       "Хочу покататися, але велосипед зламався."
+      ],
+      [
+       "Kann Ben es [reparieren]?",
+       "Чи може Бен його полагодити?"
+      ],
+      [
+       "„Kein [Problem].",
+       "«Без проблем."
+      ],
+      [
+       "Die [Reparatur] ist [einfach].",
+       "Ремонт простий."
+      ],
+      [
+       "Erst putzen wir die Kette, [dann] kommt Öl drauf.“",
+       "Спочатку почистимо ланцюг, потім змастимо»."
+      ],
+      [
+       "Jetzt fährt das Rad wieder [leicht].",
+       "Тепер велосипед знову легко їде."
+      ],
+      [
+       "Ich bin [zufrieden].",
+       "Я задоволена."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Місто й транспорт",
+   "lessons": [
+    {
+     "title": "Дорога до центру",
+     "ids": [
+      "wo",
+      "stadt",
+      "weit",
+      "dorthin",
+      "durch",
+      "dorf",
+      "geradeaus",
+      "ecke",
+      "links",
+      "strasse",
+      "weiter",
+      "dort",
+      "rechts"
+     ],
+     "lines": [
+      [
+       "— [Wo] ist die [Stadt]?",
+       "— Де місто?"
+      ],
+      [
+       "Ist es [weit] bis [dorthin]?",
+       "Чи далеко туди?"
+      ],
+      [
+       "— Nein.",
+       "— Ні."
+      ],
+      [
+       "Gehen Sie [durch] das [Dorf] und dann [geradeaus].",
+       "Пройдіть через село й далі прямо."
+      ],
+      [
+       "An der [Ecke] [links] in die kleine [Straße], dann [weiter] bis zur Kirche.",
+       "На розі ліворуч на маленьку вулицю, потім далі до церкви."
+      ],
+      [
+       "[Dort] geht es [rechts] ins Zentrum.",
+       "Там праворуч до центру."
+      ]
+     ]
+    },
+    {
+     "title": "Автобус до ринку",
+     "ids": [
+      "ab",
+      "fahren",
+      "bus",
+      "strassenbahn",
+      "s-bahn",
+      "halten",
+      "haltestelle",
+      "einsteigen",
+      "fahrer",
+      "bis",
+      "naechste",
+      "aussteigen"
+     ],
+     "lines": [
+      [
+       "[Ab] hier [fahren] wir mit dem [Bus].",
+       "Звідси їдемо автобусом."
+      ],
+      [
+       "Die [Straßenbahn] und die [S-Bahn] [halten] heute nicht am Markt.",
+       "Трамвай і міська електричка сьогодні не зупиняються біля ринку."
+      ],
+      [
+       "Wir warten an der [Haltestelle].",
+       "Чекаємо на зупинці."
+      ],
+      [
+       "„Bitte [einsteigen]!“, ruft der [Fahrer].",
+       "«Заходьте, будь ласка!» — гукає водій."
+      ],
+      [
+       "Wir fahren [bis] zur Brücke.",
+       "Їдемо до мосту."
+      ],
+      [
+       "„[Nächste] Station Markt.",
+       "«Наступна зупинка — ринок."
+      ],
+      [
+       "Hier müssen wir [aussteigen]!“",
+       "Нам тут виходити!»"
+      ]
+     ]
+    },
+    {
+     "title": "На вокзалі",
+     "ids": [
+      "bahnhof",
+      "durchsage",
+      "achtung",
+      "zug",
+      "abfahrt",
+      "gleis",
+      "warten",
+      "bahnsteig",
+      "abfahren",
+      "ankommen",
+      "ankunft",
+      "bahn",
+      "anschluss"
+     ],
+     "lines": [
+      [
+       "Am [Bahnhof] hören wir eine [Durchsage].",
+       "На вокзалі чуємо оголошення."
+      ],
+      [
+       "„[Achtung]!",
+       "«Увага!"
+      ],
+      [
+       "Der [Zug] nach Köln hat Verspätung.",
+       "Поїзд до Кельна запізнюється."
+      ],
+      [
+       "[Abfahrt] von [Gleis] drei.“",
+       "Відправлення з третьої колії»."
+      ],
+      [
+       "Wir [warten] am [Bahnsteig].",
+       "Чекаємо на платформі."
+      ],
+      [
+       "Wann können wir [abfahren]?",
+       "Коли поїдемо?"
+      ],
+      [
+       "Und wann werden wir [ankommen]?",
+       "Коли прибудемо?"
+      ],
+      [
+       "Bei der [Ankunft] in Köln haben wir Glück.",
+       "Після прибуття до Кельна нам щастить."
+      ],
+      [
+       "Die [Bahn] wartet und wir bekommen den [Anschluss].",
+       "Поїзд чекає, і ми встигаємо на пересадку."
+      ]
+     ]
+    },
+    {
+     "title": "Квиткова каса",
+     "ids": [
+      "eilig",
+      "schalter",
+      "besetzt",
+      "information",
+      "auskunft",
+      "fahrkarte",
+      "gueltig",
+      "bald",
+      "nehmen",
+      "platz",
+      "ticket",
+      "zurueck"
+     ],
+     "lines": [
+      [
+       "Ich habe es [eilig].",
+       "Я поспішаю."
+      ],
+      [
+       "Der [Schalter] ist [besetzt].",
+       "Каса зайнята."
+      ],
+      [
+       "Eine Dame an der [Information] gibt mir [Auskunft].",
+       "Пані в довідковому бюро мені допомагає."
+      ],
+      [
+       "„Ist meine [Fahrkarte] auch morgen [gültig]?“",
+       "«Мій квиток дійсний і завтра?»"
+      ],
+      [
+       "— „Ja.",
+       "— «Так."
+      ],
+      [
+       "Sie können [bald] den Zug [nehmen].",
+       "Ви скоро зможете сісти на потяг."
+      ],
+      [
+       "Ein [Platz] ist noch frei.“",
+       "Є ще одне вільне місце»."
+      ],
+      [
+       "Ich kaufe auch ein [Ticket] [zurück].",
+       "Купую також зворотний квиток."
+      ]
+     ]
+    },
+    {
+     "title": "На дорозі",
+     "ids": [
+      "auto",
+      "autobahn",
+      "lkw",
+      "langsam",
+      "vorsicht",
+      "schild",
+      "polizei",
+      "zigarette",
+      "rauchen",
+      "verboten",
+      "schnell"
+     ],
+     "lines": [
+      [
+       "Wir fahren mit dem [Auto] auf der [Autobahn].",
+       "Їдемо машиною автобаном."
+      ],
+      [
+       "Vor uns fährt ein [Lkw] sehr [langsam].",
+       "Попереду дуже повільно рухається вантажівка."
+      ],
+      [
+       "„[Vorsicht]!“, sagt Papa.",
+       "«Обережно!» — каже тато."
+      ],
+      [
+       "Auf dem [Schild] steht „Baustelle“.",
+       "На знаку написано «Ремонт»."
+      ],
+      [
+       "Die [Polizei] zeigt uns den Weg.",
+       "Поліція показує дорогу."
+      ],
+      [
+       "An der Tankstelle will ein Mann eine [Zigarette] [rauchen].",
+       "На заправці чоловік хоче закурити сигарету."
+      ],
+      [
+       "Das ist hier [verboten].",
+       "Тут це заборонено."
+      ],
+      [
+       "Wir fahren [schnell] weiter.",
+       "Ми швидко їдемо далі."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Подорожі та готель",
+   "lessons": [
+    {
+     "title": "Плани на відпустку",
+     "ids": [
+      "wohin",
+      "wollen",
+      "urlaub",
+      "reisen",
+      "vielleicht",
+      "meer",
+      "reisebuero",
+      "prospekt",
+      "plan",
+      "reise",
+      "nach",
+      "reisefuehrer"
+     ],
+     "lines": [
+      [
+       "— [Wohin] [wollen] wir im [Urlaub] [reisen]?",
+       "— Куди хочемо поїхати у відпустку?"
+      ],
+      [
+       "— [Vielleicht] ans [Meer]?",
+       "— Може, на море?"
+      ],
+      [
+       "— Im [Reisebüro] gibt es einen [Prospekt] über Italien.",
+       "— У турагенції є буклет про Італію."
+      ],
+      [
+       "— Gute Idee!",
+       "— Чудова ідея!"
+      ],
+      [
+       "Unser [Plan] ist eine [Reise] [nach] Rom und dann ans Meer.",
+       "Плануємо подорож до Рима, а потім на море."
+      ],
+      [
+       "Ich kaufe einen [Reiseführer].",
+       "Куплю путівник."
+      ]
+     ]
+    },
+    {
+     "title": "В аеропорту",
+     "ids": [
+      "fliegen",
+      "taxi",
+      "flughafen",
+      "gepaeck",
+      "abgeben",
+      "koffer",
+      "pass",
+      "papiere",
+      "abflug",
+      "flugzeug",
+      "abfliegen",
+      "zoll"
+     ],
+     "lines": [
+      [
+       "Wir [fliegen] nach Berlin.",
+       "Летимо до Берліна."
+      ],
+      [
+       "Das [Taxi] bringt uns zum [Flughafen].",
+       "Таксі везе нас в аеропорт."
+      ],
+      [
+       "Wo können wir das [Gepäck] [abgeben]?",
+       "Де здати багаж?"
+      ],
+      [
+       "Im [Koffer] sind nur Kleider.",
+       "У валізі тільки одяг."
+      ],
+      [
+       "[Pass] und [Papiere] habe ich in der Hand.",
+       "Паспорт і документи тримаю в руці."
+      ],
+      [
+       "Bald ist der [Abflug].",
+       "Скоро виліт."
+      ],
+      [
+       "Unser [Flugzeug] kann pünktlich [abfliegen].",
+       "Літак може вилетіти вчасно."
+      ],
+      [
+       "In Berlin gehen wir durch den [Zoll].",
+       "У Берліні проходимо митницю."
+      ]
+     ]
+    },
+    {
+     "title": "Бронювання номера",
+     "ids": [
+      "rezeption",
+      "hotel",
+      "doppelzimmer",
+      "lange",
+      "moechten",
+      "bleiben",
+      "uebernachten",
+      "halbpension",
+      "moeglich",
+      "einzelzimmer",
+      "ruhig",
+      "schlafen"
+     ],
+     "lines": [
+      [
+       "An der [Rezeption] im [Hotel] fragen wir nach einem [Doppelzimmer].",
+       "На рецепції готелю запитуємо про двомісний номер."
+      ],
+      [
+       "„Wie [lange] [möchten] Sie [bleiben]?“",
+       "«На скільки бажаєте залишитись?»"
+      ],
+      [
+       "— „Wir wollen zwei Nächte hier [übernachten].",
+       "— «Хочемо переночувати тут дві ночі."
+      ],
+      [
+       "Ist [Halbpension] [möglich]?“",
+       "Чи можна замовити напівпансіон?»"
+      ],
+      [
+       "— „Ja, aber wir haben nur zwei [Einzelzimmer].",
+       "— «Так, але маємо лише два одномісні номери."
+      ],
+      [
+       "Beide sind [ruhig].“",
+       "Обидва тихі»."
+      ],
+      [
+       "— „Gut, dann können wir [schlafen]!“",
+       "— «Добре, тоді зможемо виспатися!»"
+      ]
+     ]
+    },
+    {
+     "title": "Музейна екскурсія",
+     "ids": [
+      "gruppe",
+      "ausflug",
+      "besuchen",
+      "sehenswuerdigkeit",
+      "erwachsene",
+      "eintritt",
+      "jugendliche",
+      "fuehrung",
+      "halle",
+      "sehen",
+      "bild",
+      "gefallen"
+     ],
+     "lines": [
+      [
+       "Unsere [Gruppe] macht einen [Ausflug].",
+       "Наша група їде на екскурсію."
+      ],
+      [
+       "Wir [besuchen] das Schloss.",
+       "Відвідуємо замок."
+      ],
+      [
+       "Es ist die größte [Sehenswürdigkeit] hier.",
+       "Це найбільша місцева пам’ятка."
+      ],
+      [
+       "[Erwachsene] zahlen [Eintritt], [Jugendliche] nicht.",
+       "Дорослі платять за вхід, підлітки заходять безкоштовно."
+      ],
+      [
+       "Die [Führung] beginnt in der [Halle].",
+       "Екскурсія починається в залі."
+      ],
+      [
+       "Wir [sehen] ein [Bild] vom König.",
+       "Бачимо портрет короля."
+      ],
+      [
+       "Die bunten Fenster [gefallen] mir besonders.",
+       "Мені особливо подобаються кольорові вікна."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Погода та відпочинок",
+   "lessons": [
+    {
+     "title": "Прогноз погоди",
+     "ids": [
+      "wetter",
+      "heute",
+      "draussen",
+      "grad",
+      "wind",
+      "regen",
+      "regnen",
+      "schlecht",
+      "morgen",
+      "besser",
+      "sonne",
+      "scheinen"
+     ],
+     "lines": [
+      [
+       "Wie wird das [Wetter]?",
+       "Яка буде погода?"
+      ],
+      [
+       "[Heute] ist es [draußen] kalt.",
+       "Сьогодні надворі холодно."
+      ],
+      [
+       "Nur fünf [Grad], viel [Wind] und [Regen].",
+       "Лише п’ять градусів, сильний вітер і дощ."
+      ],
+      [
+       "Es soll bis zum Abend [regnen].",
+       "Дощитиме до вечора."
+      ],
+      [
+       "Das ist [schlecht] für unser Picknick.",
+       "Це погано для нашого пікніка."
+      ],
+      [
+       "[Morgen] wird es [besser].",
+       "Завтра буде краще."
+      ],
+      [
+       "Dann soll die [Sonne] [scheinen].",
+       "Має світити сонце."
+      ]
+     ]
+    },
+    {
+     "title": "На озері",
+     "ids": [
+      "schoen",
+      "schwimmbad",
+      "see",
+      "wandern",
+      "laufen",
+      "schwimmen",
+      "baum",
+      "blume",
+      "grillen",
+      "garten",
+      "wunderbar"
+     ],
+     "lines": [
+      [
+       "Heute ist es [schön].",
+       "Сьогодні гарна погода."
+      ],
+      [
+       "Statt ins [Schwimmbad] gehen wir an den [See].",
+       "Замість басейну йдемо на озеро."
+      ],
+      [
+       "Wir [wandern] durch den Wald und [laufen] zum Wasser.",
+       "Мандруємо лісом і біжимо до води."
+      ],
+      [
+       "Dort [schwimmen] wir.",
+       "Там плаваємо."
+      ],
+      [
+       "Unter einem [Baum] wächst eine rote [Blume].",
+       "Під деревом росте червона квітка."
+      ],
+      [
+       "Am Abend [grillen] wir im [Garten].",
+       "Увечері смажимо їжу на грилі в саду."
+      ],
+      [
+       "Der Tag war [wunderbar]!",
+       "День був чудовий!"
+      ]
+     ]
+    },
+    {
+     "title": "Спортивний клуб",
+     "ids": [
+      "hobby",
+      "sport",
+      "freizeit",
+      "oft",
+      "verein",
+      "treffen",
+      "spielen",
+      "gern",
+      "zusammen",
+      "zum-beispiel",
+      "gegen",
+      "mitmachen"
+     ],
+     "lines": [
+      [
+       "Mein [Hobby] ist [Sport].",
+       "Моє хобі — спорт."
+      ],
+      [
+       "In der [Freizeit] bin ich [oft] im [Verein].",
+       "У вільний час я часто буваю в клубі."
+      ],
+      [
+       "Wir [treffen] uns am Freitag.",
+       "Зустрічаємось у п’ятницю."
+      ],
+      [
+       "Wir [spielen] [gern] [zusammen], [zum Beispiel] [gegen] die Lehrer.",
+       "Любимо грати разом, наприклад проти вчителів."
+      ],
+      [
+       "Heute fragt mein Bruder „Darf ich auch [mitmachen]?“",
+       "Сьогодні брат запитує «Можна мені теж долучитися?»"
+      ]
+     ]
+    },
+    {
+     "title": "Вечір із друзями",
+     "ids": [
+      "lokal",
+      "tanzen",
+      "disco",
+      "laut",
+      "hoeren",
+      "leise",
+      "cd",
+      "lied",
+      "lustig",
+      "lachen",
+      "fernsehen",
+      "film"
+     ],
+     "lines": [
+      [
+       "Nach dem Essen im [Lokal] möchten wir [tanzen].",
+       "Після вечері в закладі хочемо танцювати."
+      ],
+      [
+       "Die Musik in der [Disco] ist zu [laut].",
+       "Музика на дискотеці занадто гучна."
+      ],
+      [
+       "Zu Hause [hören] wir [leise] eine alte [CD].",
+       "Удома тихенько слухаємо старий диск."
+      ],
+      [
+       "Das letzte [Lied] ist [lustig].",
+       "Остання пісня кумедна."
+      ],
+      [
+       "Wir [lachen].",
+       "Ми сміємося."
+      ],
+      [
+       "Dann wollen alle [fernsehen].",
+       "Потім усі хочуть дивитися телевізор."
+      ],
+      [
+       "Welcher [Film] läuft heute?",
+       "Який сьогодні фільм?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Здоров’я",
+   "lessons": [
+    {
+     "title": "Після падіння",
+     "ids": [
+      "arm",
+      "bein",
+      "fuss",
+      "hand",
+      "kopf",
+      "weh-tun",
+      "auge",
+      "mund",
+      "bauch",
+      "haar"
+     ],
+     "lines": [
+      [
+       "Ich falle vom Rad.",
+       "Я падаю з велосипеда."
+      ],
+      [
+       "Mein [Arm] und mein [Bein] tun weh.",
+       "Болять рука й нога."
+      ],
+      [
+       "Auch der [Fuß] und die [Hand] sind rot.",
+       "Стопа й кисть також червоні."
+      ],
+      [
+       "Kann der [Kopf] morgen noch [weh tun]?",
+       "Чи може завтра ще боліти голова?"
+      ],
+      [
+       "Zum Glück sind [Auge], [Mund] und [Bauch] in Ordnung.",
+       "На щастя, з оком, ротом і животом усе гаразд."
+      ],
+      [
+       "Nur ein [Haar] klebt an meiner Nase.",
+       "Лише одна волосина прилипла до носа."
+      ]
+     ]
+    },
+    {
+     "title": "На прийомі",
+     "ids": [
+      "praxis",
+      "doktor",
+      "krank",
+      "fieber",
+      "tun",
+      "muessen",
+      "sofort",
+      "arzt",
+      "termin",
+      "dauern",
+      "normal",
+      "sollen"
+     ],
+     "lines": [
+      [
+       "— [Praxis] [Doktor] Roth, guten Tag!",
+       "— Кабінет лікаря Рота, добрий день!"
+      ],
+      [
+       "— Ich bin [krank] und habe [Fieber].",
+       "— Я захворіла, у мене гарячка."
+      ],
+      [
+       "Was soll ich [tun]?",
+       "Що робити?"
+      ],
+      [
+       "— Sie [müssen] [sofort] zum [Arzt].",
+       "— Треба негайно до лікаря."
+      ],
+      [
+       "Wir haben einen [Termin] um zehn.",
+       "Є вільний час о десятій."
+      ],
+      [
+       "— Wie lange kann das Fieber [dauern]?",
+       "— Як довго може тривати гарячка?"
+      ],
+      [
+       "— Zwei Tage sind [normal].",
+       "— Два дні — це звично."
+      ],
+      [
+       "Sie [sollen] viel trinken.",
+       "Вам слід багато пити."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Освіта й навчання",
+   "lessons": [
+    {
+     "title": "Перший шкільний день",
+     "ids": [
+      "alle",
+      "schueler",
+      "kommen",
+      "schule",
+      "anfang",
+      "lehrer",
+      "raum",
+      "klasse",
+      "anfangen",
+      "beginnen",
+      "unterricht",
+      "pause"
+     ],
+     "lines": [
+      [
+       "[Alle] [Schüler] [kommen] heute in die [Schule].",
+       "Усі учні сьогодні йдуть до школи."
+      ],
+      [
+       "Am [Anfang] zeigt uns der [Lehrer] den [Raum] für unsere [Klasse].",
+       "Спочатку вчитель показує нам приміщення для нашого класу."
+      ],
+      [
+       "„Wann können wir [anfangen]?“",
+       "«Коли можемо почати?»"
+      ],
+      [
+       "— „Wir [beginnen] um acht.",
+       "— «Починаємо о восьмій."
+      ],
+      [
+       "Nach dem [Unterricht] machen wir eine [Pause].“",
+       "Після заняття зробимо перерву»."
+      ]
+     ]
+    },
+    {
+     "title": "У бібліотеці",
+     "ids": [
+      "lieblingsbuch",
+      "lesen",
+      "buch",
+      "thema",
+      "teil",
+      "auch",
+      "text",
+      "ende",
+      "enden",
+      "moegen",
+      "schluss"
+     ],
+     "lines": [
+      [
+       "Ich will mein [Lieblingsbuch] noch einmal [lesen].",
+       "Хочу ще раз прочитати улюблену книгу."
+      ],
+      [
+       "Das [Buch] hat zwei Teile.",
+       "У ній дві частини."
+      ],
+      [
+       "Das [Thema] ist Freundschaft.",
+       "Тема — дружба."
+      ],
+      [
+       "Der erste [Teil] ist kurz und [auch] der zweite [Text] hat nur fünf Seiten.",
+       "Перша частина коротка, і в другому тексті лише п’ять сторінок."
+      ],
+      [
+       "Ich lese bis zum [Ende].",
+       "Читаю до кінця."
+      ],
+      [
+       "Wie wird die Geschichte [enden]?",
+       "Як закінчиться історія?"
+      ],
+      [
+       "Meine Freunde [mögen] den [Schluss] sehr.",
+       "Моїм друзям дуже подобається фінал."
+      ]
+     ]
+    },
+    {
+     "title": "Незнайоме слово",
+     "ids": [
+      "frage",
+      "wort",
+      "bedeuten",
+      "beispiel",
+      "satz",
+      "einmal",
+      "sagen",
+      "erklaeren",
+      "bisschen",
+      "verstehen",
+      "wiederholen"
+     ],
+     "lines": [
+      [
+       "— Ich habe eine [Frage].",
+       "— Маю запитання."
+      ],
+      [
+       "Was kann das [Wort] „Schloss“ [bedeuten]?",
+       "Що може означати слово «Schloss»?"
+      ],
+      [
+       "— Ich gebe dir ein [Beispiel].",
+       "— Наведу приклад."
+      ],
+      [
+       "Kannst du den [Satz] noch [einmal] [sagen]?",
+       "Можеш ще раз сказати речення?"
+      ],
+      [
+       "— „Das Schloss ist kaputt.“",
+       "— «Замок зламався»."
+      ],
+      [
+       "— Ich kann das [erklären].",
+       "— Поясню."
+      ],
+      [
+       "Das ist hier ein Teil der Tür.",
+       "Тут це частина дверей."
+      ],
+      [
+       "— Jetzt kann ich ein [bisschen] mehr [verstehen].",
+       "— Тепер я розумію трохи більше."
+      ],
+      [
+       "Darf ich den Satz [wiederholen]?",
+       "Можна повторити речення?"
+      ]
+     ]
+    },
+    {
+     "title": "Контрольна робота",
+     "ids": [
+      "pruefung",
+      "machen",
+      "test",
+      "aufgabe",
+      "schwer",
+      "loesung",
+      "hausaufgabe",
+      "ergebnis",
+      "richtig",
+      "falsch",
+      "fehlen",
+      "fehler"
+     ],
+     "lines": [
+      [
+       "Zur [Prüfung] [machen] wir einen [Test].",
+       "Для підготовки до іспиту виконуємо тест."
+      ],
+      [
+       "Die erste [Aufgabe] ist [schwer].",
+       "Перше завдання складне."
+      ],
+      [
+       "Zum Glück kenne ich die [Lösung] aus der [Hausaufgabe].",
+       "На щастя, я знаю розв’язок із домашньої роботи."
+      ],
+      [
+       "Ist das [Ergebnis] [richtig] oder [falsch]?",
+       "Результат правильний чи ні?"
+      ],
+      [
+       "Zwei Zahlen [fehlen].",
+       "Бракує двох чисел."
+      ],
+      [
+       "Ich finde den [Fehler] und rechne noch einmal.",
+       "Знаходжу помилку й рахую знову."
+      ]
+     ]
+    },
+    {
+     "title": "Студентське життя",
+     "ids": [
+      "werden",
+      "zurzeit",
+      "student",
+      "studium",
+      "praktikum",
+      "studieren",
+      "kurs",
+      "wichtig",
+      "zeit",
+      "anmeldung",
+      "anmelden"
+     ],
+     "lines": [
+      [
+       "Ich möchte Lehrer [werden].",
+       "Хочу стати вчителем."
+      ],
+      [
+       "[Zurzeit] bin ich [Student].",
+       "Зараз я студент."
+      ],
+      [
+       "Neben dem [Studium] mache ich ein [Praktikum].",
+       "Паралельно з навчанням проходжу практику."
+      ],
+      [
+       "Ich will auch in Wien [studieren].",
+       "Хочу також навчатися у Відні."
+      ],
+      [
+       "Dafür ist der [Kurs] [wichtig].",
+       "Для цього важливий курс."
+      ],
+      [
+       "Habe ich noch [Zeit] für die [Anmeldung]?",
+       "Чи ще є час на реєстрацію?"
+      ],
+      [
+       "Ich möchte mich gleich [anmelden].",
+       "Хочу записатися відразу."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Документи та зв’язок",
+   "lessons": [
+    {
+     "title": "Заповнюємо анкету",
+     "ids": [
+      "beamte",
+      "bogen",
+      "formular",
+      "ausfuellen",
+      "maennlich",
+      "weiblich",
+      "ankreuzen",
+      "unterschrift",
+      "bleistift",
+      "unterschreiben",
+      "kugelschreiber",
+      "ausweis"
+     ],
+     "lines": [
+      [
+       "Der [Beamte] gibt mir einen [Bogen] Papier.",
+       "Службовець дає мені аркуш паперу."
+      ],
+      [
+       "„Bitte das [Formular] [ausfüllen] und [männlich] oder [weiblich] [ankreuzen].",
+       "«Заповніть анкету й позначте чоловічу або жіночу стать."
+      ],
+      [
+       "Hier fehlt noch Ihre [Unterschrift].“",
+       "Тут бракує вашого підпису»."
+      ],
+      [
+       "— „Kann ich mit [Bleistift] [unterschreiben]?“",
+       "— «Можна підписатися олівцем?»"
+      ],
+      [
+       "— „Bitte nehmen Sie den [Kugelschreiber].",
+       "— «Візьміть кулькову ручку."
+      ],
+      [
+       "Und zeigen Sie mir Ihren [Ausweis].“",
+       "І покажіть ваше посвідчення»."
+      ]
+     ]
+    },
+    {
+     "title": "Лист до подруги",
+     "ids": [
+      "brief",
+      "schicken",
+      "anrede",
+      "liebe",
+      "gruss",
+      "absender",
+      "adresse",
+      "empfaenger",
+      "postleitzahl",
+      "post",
+      "briefmarke"
+     ],
+     "lines": [
+      [
+       "Ich möchte einen [Brief] an Eva [schicken].",
+       "Хочу надіслати листа Єві."
+      ],
+      [
+       "Als [Anrede] schreibe ich „Meine [liebe] Eva!“",
+       "Як звертання пишу «Моя люба Єво!»."
+      ],
+      [
+       "Am Ende steht ein [Gruß] aus Berlin.",
+       "Наприкінці — вітання з Берліна."
+      ],
+      [
+       "Links oben steht der [Absender].",
+       "Ліворуч угорі вказано відправника."
+      ],
+      [
+       "Rechts ist die [Adresse] für den [Empfänger] mit der [Postleitzahl].",
+       "Праворуч — адреса одержувача з поштовим індексом."
+      ],
+      [
+       "Auf der [Post] kaufe ich eine [Briefmarke].",
+       "На пошті купую марку."
+      ]
+     ]
+    },
+    {
+     "title": "Телефонний дзвінок",
+     "ids": [
+      "handy",
+      "telefon",
+      "kurz",
+      "telefonieren",
+      "anrufen",
+      "nummer",
+      "vorwahl",
+      "anrufbeantworter",
+      "ansage",
+      "anruf",
+      "auf-wiederhoeren"
+     ],
+     "lines": [
+      [
+       "Mein [Handy] ist leer.",
+       "Мій мобільний розрядився."
+      ],
+      [
+       "Kann ich mit deinem [Telefon] [kurz] [telefonieren]?",
+       "Можна коротко поговорити з твого телефону?"
+      ],
+      [
+       "Ich muss in Köln [anrufen].",
+       "Маю зателефонувати до Кельна."
+      ],
+      [
+       "Vor der [Nummer] wähle ich die [Vorwahl].",
+       "Перед номером набираю код міста."
+      ],
+      [
+       "Der [Anrufbeantworter] geht an.",
+       "Вмикається автовідповідач."
+      ],
+      [
+       "Nach der [Ansage] sage ich „Hier ist Tom.",
+       "Після повідомлення кажу «Це Том."
+      ],
+      [
+       "Ich warte auf Ihren [Anruf].",
+       "Чекаю на ваш дзвінок."
+      ],
+      [
+       "[Auf Wiederhören]!“",
+       "До побачення!»"
+      ]
+     ]
+    },
+    {
+     "title": "Електронна пошта",
+     "ids": [
+      "e-mail",
+      "bekommen",
+      "antwort",
+      "computer",
+      "anklicken",
+      "jetzt",
+      "internet",
+      "drucker",
+      "drucken",
+      "fax",
+      "antworten"
+     ],
+     "lines": [
+      [
+       "Gestern habe ich eine [E-Mail] [bekommen].",
+       "Учора я отримала електронного листа."
+      ],
+      [
+       "Die [Antwort] muss heute noch raus.",
+       "Відповідь треба надіслати сьогодні."
+      ],
+      [
+       "Am [Computer] kann ich einfach auf „Antworten“ klicken.",
+       "На комп’ютері досить натиснути «Відповісти»."
+      ],
+      [
+       "Ich muss nur den Pfeil [anklicken].",
+       "Треба лише клацнути стрілку."
+      ],
+      [
+       "Aber [jetzt] geht das [Internet] nicht.",
+       "Але зараз немає інтернету."
+      ],
+      [
+       "Zum Glück kann ich den Brief mit dem [Drucker] [drucken] und per [Fax] [antworten].",
+       "На щастя, можна надрукувати лист на принтері й відповісти факсом."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Робота та справи",
+   "lessons": [
+    {
+     "title": "Пошук роботи",
+     "ids": [
+      "arbeitslos",
+      "arbeit",
+      "kiosk",
+      "zeitung",
+      "firma",
+      "stelle",
+      "arbeitsplatz",
+      "beruf",
+      "selbststaendig",
+      "arbeiten",
+      "verdienen",
+      "job",
+      "finden"
+     ],
+     "lines": [
+      [
+       "Ich bin [arbeitslos] und suche [Arbeit].",
+       "Я без роботи й шукаю її."
+      ],
+      [
+       "Am [Kiosk] kaufe ich eine [Zeitung].",
+       "У кіоску купую газету."
+      ],
+      [
+       "Eine [Firma] bietet eine [Stelle] an.",
+       "Компанія пропонує вакансію."
+      ],
+      [
+       "Der [Arbeitsplatz] ist nah.",
+       "Робоче місце близько."
+      ],
+      [
+       "In meinem [Beruf] kann ich auch [selbstständig] [arbeiten].",
+       "За моєю професією можна працювати і самостійно."
+      ],
+      [
+       "Wo kann ich mehr [verdienen]?",
+       "Де я зможу заробляти більше?"
+      ],
+      [
+       "Ich hoffe, bald einen [Job] zu [finden].",
+       "Сподіваюся скоро знайти роботу."
+      ]
+     ]
+    },
+    {
+     "title": "Зміна на фабриці",
+     "ids": [
+      "gestern",
+      "maschine",
+      "kollege",
+      "feuer",
+      "aufhoeren",
+      "fertig",
+      "vor",
+      "chef",
+      "duerfen",
+      "erlauben",
+      "feierabend"
+     ],
+     "lines": [
+      [
+       "[Gestern] war die [Maschine] kaputt.",
+       "Учора машина зламалася."
+      ],
+      [
+       "Mein [Kollege] sah [Feuer].",
+       "Колега побачив вогонь."
+      ],
+      [
+       "Zum Glück konnten wir sofort [aufhören].",
+       "На щастя, ми змогли відразу зупинитися."
+      ],
+      [
+       "Heute ist die Reparatur [fertig].",
+       "Сьогодні ремонт закінчено."
+      ],
+      [
+       "[Vor] der Arbeit fragen wir den [Chef] „[Dürfen] wir wieder anfangen?“",
+       "Перед роботою питаємо керівника «Можна знову починати?»."
+      ],
+      [
+       "Er kann es erst nach der Kontrolle [erlauben].",
+       "Дозволити він може лише після перевірки."
+      ],
+      [
+       "Dann ist schon [Feierabend].",
+       "А тоді вже кінець зміни."
+      ]
+     ]
+    },
+    {
+     "title": "Непорозуміння в офісі",
+     "ids": [
+      "gespraech",
+      "boese",
+      "aussage",
+      "klar",
+      "leider",
+      "glauben",
+      "gleich",
+      "entschuldigen",
+      "ordnung",
+      "danken"
+     ],
+     "lines": [
+      [
+       "Nach dem [Gespräch] ist Nina [böse].",
+       "Після розмови Ніна сердиться."
+      ],
+      [
+       "„Meine [Aussage] war doch [klar]!“",
+       "«Я ж висловилася зрозуміло!»"
+      ],
+      [
+       "— „[Leider] konnte ich das nicht [glauben].",
+       "— «На жаль, мені було важко в це повірити."
+      ],
+      [
+       "Ich möchte mich [gleich] bei dir [entschuldigen].“",
+       "Хочу одразу вибачитися перед тобою»."
+      ],
+      [
+       "— „Schon in [Ordnung]!",
+       "— «Усе гаразд!"
+      ],
+      [
+       "Du hast den Fehler gefunden.",
+       "Ти знайшов помилку."
+      ],
+      [
+       "Dafür möchte ich dir [danken].“",
+       "Хочу подякувати тобі за це»."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Запитання та плани",
+   "lessons": [
+    {
+     "title": "Що сталося?",
+     "ids": [
+      "was",
+      "denn",
+      "was-fuer-ein",
+      "warum",
+      "da",
+      "gerade",
+      "weg",
+      "wann",
+      "wissen",
+      "spaet"
+     ],
+     "lines": [
+      [
+       "— [Was] ist [denn] hier los?",
+       "— Що ж тут діється?"
+      ],
+      [
+       "[Was für ein] Lärm!",
+       "Який шум!"
+      ],
+      [
+       "[Warum] sind alle noch [da]?",
+       "Чому всі ще тут?"
+      ],
+      [
+       "— Der Bus ist [gerade] [weg].",
+       "— Автобус щойно поїхав."
+      ],
+      [
+       "— [Wann] kommt der nächste?",
+       "— Коли прийде наступний?"
+      ],
+      [
+       "— Das möchte ich auch [wissen].",
+       "— Я теж хочу це знати."
+      ],
+      [
+       "Jetzt kommen wir zu [spät]!",
+       "Тепер ми запізнимося!"
+      ]
+     ]
+    },
+    {
+     "title": "Збираємося на пікнік",
+     "ids": [
+      "haben",
+      "bei",
+      "mitkommen",
+      "und",
+      "mitbringen",
+      "koennen",
+      "zu",
+      "bringen",
+      "mit",
+      "mitnehmen"
+     ],
+     "lines": [
+      [
+       "— Wir [haben] heute ein Picknick [bei] Paul.",
+       "— Сьогодні в нас пікнік у Пауля."
+      ],
+      [
+       "Kannst du [mitkommen] [und] Brot [mitbringen]?",
+       "Можеш піти з нами й принести хліб?"
+      ],
+      [
+       "— Ja!",
+       "— Так!"
+      ],
+      [
+       "Was [können] wir noch [zu] Paul [bringen]?",
+       "Що ще можемо принести Паулю?"
+      ],
+      [
+       "— Wir fahren [mit] dem Rad.",
+       "— Їдемо велосипедом."
+      ],
+      [
+       "Wir können auch die Decke [mitnehmen].",
+       "Можемо взяти ще й ковдру."
+      ]
+     ]
+    },
+    {
+     "title": "Загублені речі",
+     "ids": [
+      "dame",
+      "ein",
+      "gehoeren",
+      "dein",
+      "mein",
+      "dieser",
+      "fuer",
+      "euer",
+      "bestimmter-artikel",
+      "unser"
+     ],
+     "lines": [
+      [
+       "Eine [Dame] findet [ein] Handy.",
+       "Пані знаходить мобільний."
+      ],
+      [
+       "„Wem kann das [gehören]?",
+       "«Чий він може бути?"
+      ],
+      [
+       "Ist das [dein] Handy?“",
+       "Це твій телефон?»"
+      ],
+      [
+       "— „Nein, [mein] Handy ist hier.“",
+       "— «Ні, мій тут»."
+      ],
+      [
+       "— „[Dieses] hier ist [für] Kinder.",
+       "— «Цей дитячий."
+      ],
+      [
+       "Ist das [euer] Handy?“",
+       "Це ваш мобільний?»"
+      ],
+      [
+       "— „Ja!",
+       "— «Так!"
+      ],
+      [
+       "[Das] ist [unser] Telefon.",
+       "Це наш телефон."
+      ],
+      [
+       "Vielen Dank!“",
+       "Дуже дякуємо!»"
+      ]
+     ]
+    },
+    {
+     "title": "Друзі допомагають",
+     "ids": [
+      "sich",
+      "er",
+      "ich",
+      "ihn",
+      "wir",
+      "ihm",
+      "es",
+      "dir",
+      "dich",
+      "sie",
+      "ihr"
+     ],
+     "lines": [
+      [
+       "Paul hat [sich] verletzt.",
+       "Пауль травмувався."
+      ],
+      [
+       "[Er] braucht Hilfe.",
+       "Йому потрібна допомога."
+      ],
+      [
+       "Mia und [ich] besuchen [ihn].",
+       "Ми з Мією відвідуємо його."
+      ],
+      [
+       "[Wir] bringen [ihm] Tee.",
+       "Приносимо йому чай."
+      ],
+      [
+       "Mia fragt „Wie geht [es] [dir]?",
+       "Мія питає «Як ти?"
+      ],
+      [
+       "Ich habe etwas für [dich]!“",
+       "У мене дещо є для тебе!»."
+      ],
+      [
+       "[Sie] gibt Paul ein Buch.",
+       "Вона дає Паулю книжку."
+      ],
+      [
+       "Er dankt [ihr].",
+       "Він дякує їй."
+      ],
+      [
+       "Es ist sein Lieblingsbuch.",
+       "Це його улюблена книжка."
+      ]
+     ]
+    },
+    {
+     "title": "Де зустрінемося",
+     "ids": [
+      "in",
+      "oder",
+      "auf",
+      "zwischen",
+      "von",
+      "also",
+      "gut",
+      "um",
+      "sein",
+      "so"
+     ],
+     "lines": [
+      [
+       "— Treffen wir uns [in] der Stadt [oder] [auf] dem Markt?",
+       "— Зустрінемося в місті чи на ринку?"
+      ],
+      [
+       "— Auf dem Markt, [zwischen] der Kirche und der Bank.",
+       "— На ринку, між церквою й банком."
+      ],
+      [
+       "[Von] hier brauche ich zehn Minuten.",
+       "Звідси мені потрібно десять хвилин."
+      ],
+      [
+       "— [Also] [gut], ich kann [um] drei da [sein].",
+       "— Ну добре, можу бути там о третій."
+      ],
+      [
+       "— [So] machen wir das!",
+       "— Так і домовимося!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Звички й маленькі перемоги",
+   "lessons": [
+    {
+     "title": "Ранок без кави",
+     "ids": [
+      "immer",
+      "nie",
+      "kein",
+      "schon",
+      "noch",
+      "nicht",
+      "man",
+      "nur",
+      "nichts"
+     ],
+     "lines": [
+      [
+       "Morgens trinke ich [immer] Kaffee und esse fast [nie] etwas.",
+       "Вранці я завжди п’ю каву й майже ніколи нічого не їм."
+      ],
+      [
+       "Heute ist [kein] Kaffee mehr da.",
+       "Сьогодні кави більше немає."
+      ],
+      [
+       "Ist der Laden [schon] offen?",
+       "Магазин уже відчинений?"
+      ],
+      [
+       "Nein, [noch] [nicht].",
+       "Ні, ще ні."
+      ],
+      [
+       "Was kann [man] machen?",
+       "Що ж робити?"
+      ],
+      [
+       "Ich habe [nur] Tee und sonst [nichts].",
+       "У мене є тільки чай і більше нічого."
+      ]
+     ]
+    },
+    {
+     "title": "Останній забіг",
+     "ids": [
+      "jeder",
+      "meist",
+      "sehr",
+      "viel",
+      "wenig",
+      "letzte",
+      "mehr",
+      "glueck",
+      "kriegen",
+      "beste",
+      "gluecklich"
+     ],
+     "lines": [
+      [
+       "[Jedes] Jahr laufen wir im Park.",
+       "Щороку ми бігаємо в парку."
+      ],
+      [
+       "Die [meisten] Freunde trainieren [sehr] [viel].",
+       "Більшість друзів багато тренуються."
+      ],
+      [
+       "Ich hatte [wenig] Zeit.",
+       "У мене було мало часу."
+      ],
+      [
+       "Heute ist der [letzte] Lauf.",
+       "Сьогодні останній забіг."
+      ],
+      [
+       "Ich hoffe auf [mehr] [Glück].",
+       "Сподіваюся, що пощастить більше."
+      ],
+      [
+       "„Wir [kriegen] das hin!“, sagt Ben.",
+       "«Ми впораємося!» — каже Бен."
+      ],
+      [
+       "Das ist meine [beste] Zeit!",
+       "Це мій найкращий час!"
+      ],
+      [
+       "Ich bin [glücklich].",
+       "Я щаслива."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

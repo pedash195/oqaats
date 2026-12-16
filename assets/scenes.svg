@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ace4ed"/><stop offset="1" stop-color="#eef6cf"/></linearGradient>
+ <g id="tree"><path d="M0 0v-30" stroke="#25594b" stroke-width="3"/><ellipse cy="-21" rx="8" ry="15" fill="#309968"/><path d="M0-6v-20m0 9 4-5m-4 9-5-6" stroke="#1b6d50" stroke-width="1.8"/></g>
+ <g id="base">
+  <path d="M10 83V56a50 50 0 1 1 100 0v27" fill="url(#sky)"/>
+  <circle cx="87" cy="30" r="13" fill="#ffcc47"/>
+  <path d="M62 43q0-5 7-5 5-12 13-4 10-2 12 9M12 52q4-6 10-5 5-12 14-4 8-1 10 9" fill="#fffdf2"/>
+  <path d="M10 79V63h7V51h10v12h8V42h11v14h17V46h8v8h14V43h10v15h15v23" fill="#90cdc0"/>
+  <path d="M7 86q5-19 19-11 5-13 22-4h39q20-10 26 15" fill="#218359"/>
+  <path d="M7 86h106l-5 6H13" fill="#194e48"/><path d="M20 95h80m-68 5h31m6 0h13" stroke="#72bdab" stroke-width="3"/>
+  <use href="#tree" x="101" y="84"/><use href="#tree" x="17" y="85"/>
+  <path d="m105 9 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm8 18 1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#f3a322"/>
+  <path d="M59 21q4 0 6 4 1-5 6-5" stroke="#27505a" stroke-width="1.8"/>
+ </g>
+ <g id="home"><path d="M29 56v29h62V56L60 32z" fill="#ffdfae"/><path d="M61 35v50h30V56" fill="#f2bc84"/><path d="M23 58 60 30l37 28" stroke="#cf6447" stroke-width="7"/><path d="M37 62h11v13H37zm35 0h11v13H72z" fill="#33636a"/><path d="M54 85V68a6 6 0 0 1 12 0v17" fill="#287c67"/><circle cx="63" cy="76" r="1" fill="#fcca55"/><circle cx="60" cy="49" r="6" fill="#fff6da"/></g>
+ <g id="shop"><path fill="#ffdd9e" d="M25 51h70v34H25z"/><path fill="#295363" d="M33 59h30v20H33zm36 0h18v26H69z"/><path d="m35 72 9-11m2 15 11-14m15 9 8-10" stroke="#61949a" stroke-width="3"/><path d="M20 49 29 35h62l9 14v4q-5 9-11 0-6 9-12 0-6 9-12 0-6 9-12 0-6 9-12 0-5 9-11 0-5 9-10 0" fill="#df6144"/><path d="m30 49 7-14h9l-5 14v4q-5 9-11 0zm23 0 2-14h10v18q-6 9-12 0zm24 0-3-14h10l5 14v4q-6 9-12 0" fill="#fff8d8"/></g>
+ <g id="bus"><rect x="17" y="51" width="86" height="31" rx="7" fill="#ffbc27"/><path d="M25 51h60m-54-1 9-9 12 9" stroke="#37585c" stroke-width="3"/><path d="M17 74h86" stroke="#e88419" stroke-width="4"/><path d="M26 56v11m13-11v11m13-11v11m13-11v11m15-11v21m13-21v11" stroke="#244858" stroke-width="9" stroke-linecap="butt"/><circle cx="34" cy="81" r="5" fill="#263e46"/><circle cx="87" cy="81" r="5" fill="#263e46"/><path d="M98 73h3" stroke="#fff4c2" stroke-width="3"/></g>
+ <g id="person"><path d="M-17 0q1-22 17-22T17 0" fill="currentColor"/><rect x="-4" y="-29" width="8" height="13" rx="4" fill="#e69f70"/><circle cy="-33" r="12" fill="#ffc996"/><path d="M-12-30q-5-18 12-18 11 0 13 13-11-1-14-6-4 7-11 11" fill="#473f3c"/><path d="M-5-32v1m10-1v1" stroke="#264446" stroke-width="2.3"/><path d="M-3-27q3 3 6 0" stroke="#a35143" stroke-width="1.5"/></g>
+ <g id="pair"><use href="#person" x="41" y="85" color="#e56845"/><use href="#person" x="78" y="85" color="#167367"/></g>
+ <g id="clock"><circle cx="60" cy="58" r="27" fill="#fff8da" stroke="#24665b" stroke-width="5"/><path d="M60 36v4m0 36v4M38 58h4m36 0h4" stroke="#e3a73e" stroke-width="3"/><path d="M60 43v15l12 6" stroke="#254650" stroke-width="4"/><circle cx="60" cy="58" r="3" fill="#d55c43"/></g>
+ <g id="cup"><path d="M76 53q27-5 16 11-3 6-17 6" stroke="#fff6dc" stroke-width="6"/><path d="M33 49h48q-1 33-24 33T33 49" fill="#fff3cd"/><ellipse cx="57" cy="49" rx="24" ry="6" fill="#e3b889"/><ellipse cx="57" cy="50" rx="20" ry="4" fill="#884934"/><path d="M49 40q-6-5 0-10m11 10q5-5 0-10" stroke="#fff" stroke-width="3"/><path d="M27 81h62l-8 5H35" fill="#dd6a42"/></g>
+ <g id="park"><path d="M10 76 48 32l18 25 12-13 32 32v10H10z" fill="#358776"/><path d="m35 47 13-15 12 17-13-6" fill="#fff8df"/><path d="M10 75q32-20 100 1v10H10" fill="#81bf64"/><path d="M51 85q3-13 26-17-12 5-11 17" fill="#fff0b4"/><use href="#tree" x="28" y="84"/></g>
+ <g id="case"><rect x="49" y="36" width="22" height="14" rx="4" stroke="#284653" stroke-width="5"/><rect x="29" y="44" width="62" height="39" rx="6" fill="#da6849"/><rect x="29" y="44" width="62" height="18" rx="4" fill="#ffb332"/><path d="M40 46v35m40-35v35" stroke="#a84732" stroke-width="5"/><rect x="56" y="57" rx="2" width="8" height="9" fill="#fff1ce"/></g>
+ <g id="plane"><path d="m24 59 8-3 10 5 12-6-13-17 8-3 21 13 16-6q17-4 13 6L74 60 63 81l-8 2 3-18-20 6z" fill="#fffdf5" stroke="#327983" stroke-width="2.2"/><path d="m26 78-11 4m15-8-12 3" stroke="#fff" stroke-width="2.5"/></g>
+ <g id="book"><path d="M23 48h74v36H23" fill="#dc633f"/><path d="M26 43q16-5 34 6 17-11 34-6v35q-18-5-34 5-16-10-34-5" fill="#fff9dd"/><path d="M60 49v33" stroke="#e4bc83" stroke-width="3"/><path d="m33 52 19 3m-19 6 19 3m-19 6 19 3m16-18 19-3m-19 12 19-3m-19 12 19-3" stroke="#5d958d" stroke-width="3"/></g>
+ <g id="med"><use href="#home"/><circle cx="60" cy="55" r="15" fill="#fff9e4"/><path d="M60 47v16m-8-8h16" stroke="#de553a" stroke-width="6"/></g>
+ <g id="bag"><path d="M43 58Q42 11 62 42t15 16" stroke="#724a38" stroke-width="4"/><path d="M33 49h53l6 36H27" fill="#e86443"/><path d="M40 51h39l5 32H35" fill="#ffbc36"/><circle cx="59" cy="65" r="9" fill="#fff9da"/><path d="m55 65 3 3 6-7" stroke="#197658" stroke-width="3"/></g>
+ <g id="ball"><circle cx="60" cy="59" r="26" fill="#fff9e6" stroke="#247667" stroke-width="3"/><path d="m59 48 11 7-4 13H53l-4-13zm-6-14h14l-7 7zm-18 15 7 3-6 11zm48 0-7 3 8 11zm-40 29 4-6 7 12zm33 0-4-6-7 12z" fill="#264750"/><path d="M60 37v17m-21-1 15 5m26-5-15 5M46 76l10-12m17 12-10-12" stroke="#264750" stroke-width="2"/></g>
+</defs>
+<view id="quiz0" viewBox="0 0 120 108"/>
+<g transform="translate(0 0)"><use href="#base"/><use href="#pair"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Hallo!</text></g></g>
+<view id="quiz1" viewBox="120 0 120 108"/>
+<g transform="translate(120 0)"><use href="#base"/><use href="#home"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Haus</text></g></g>
+<view id="quiz2" viewBox="240 0 120 108"/>
+<g transform="translate(240 0)"><use href="#base"/><use href="#plane"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Reise</text></g></g>
+<view id="quiz3" viewBox="360 0 120 108"/>
+<g transform="translate(360 0)"><use href="#base"/><use href="#clock"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Zeit</text></g></g>
+<view id="quiz4" viewBox="480 0 120 108"/>
+<g transform="translate(480 0)"><use href="#base"/><use href="#book"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Kurs</text></g></g>
+<view id="quiz5" viewBox="600 0 120 108"/>
+<g transform="translate(600 0)"><use href="#base"/><use href="#cup"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Café</text></g></g>
+<view id="quiz6" viewBox="720 0 120 108"/>
+<g transform="translate(720 0)"><use href="#base"/><use href="#bag"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Markt</text></g></g>
+<view id="quiz7" viewBox="840 0 120 108"/>
+<g transform="translate(840 0)"><use href="#base"/><use href="#bus"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Bus</text></g></g>
+<view id="quiz8" viewBox="960 0 120 108"/>
+<g transform="translate(960 0)"><use href="#base"/><use href="#med"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#155345"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Fit!</text></g></g>
+<view id="read0" viewBox="1080 0 120 108"/>
+<g transform="translate(1080 0)"><use href="#base"/><use href="#cup"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read1" viewBox="1200 0 120 108"/>
+<g transform="translate(1200 0)"><use href="#base"/><use href="#pair"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read2" viewBox="1320 0 120 108"/>
+<g transform="translate(1320 0)"><use href="#base"/><use href="#case"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read3" viewBox="1440 0 120 108"/>
+<g transform="translate(1440 0)"><use href="#base"/><use href="#park"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read4" viewBox="1560 0 120 108"/>
+<g transform="translate(1560 0)"><use href="#base"/><use href="#clock"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read5" viewBox="1680 0 120 108"/>
+<g transform="translate(1680 0)"><use href="#base"/><use href="#shop"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read6" viewBox="1800 0 120 108"/>
+<g transform="translate(1800 0)"><use href="#base"/><use href="#shop"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read7" viewBox="1920 0 120 108"/>
+<g transform="translate(1920 0)"><use href="#base"/><use href="#plane"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+<view id="read8" viewBox="2040 0 120 108"/>
+<g transform="translate(2040 0)"><use href="#base"/><use href="#ball"/>
+<g transform="translate(4 8) rotate(-8 25 14)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#275468"/><text x="25" y="17" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="700" font-size="13">Lies!</text></g></g>
+</svg>

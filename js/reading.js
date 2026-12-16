@@ -1,12 +1,25 @@
 'use strict';
 
+const spokenNumbers = {
+  ...'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig einundzwanzig'.split(' '),
+  24: 'vierundzwanzig', 30: 'dreißig', 40: 'vierzig', 50: 'fünfzig', 60: 'sechzig',
+  70: 'siebzig', 80: 'achtzig', 90: 'neunzig', 100: 'hundert', 101: 'hunderteins',
+  200: 'zweihundert', 500: 'fünfhundert', 1000: 'tausend', 1999: 'neunzehnhundertneunundneunzig',
+  2002: 'zweitausendzwei', 2014: 'zweitausendvierzehn'
+};
+
 function speechWords(text) {
-  const clean = text.normalize('NFC').toLowerCase().replaceAll('ß', 'ss');
+  const clean = text.normalize('NFC').toLowerCase()
+    .replace(/\b(\d{1,2}):(\d{2})\b(?:\s*uhr)?/g, (_, hour, minute) =>
+      Number(hour) + ' uhr' + (Number(minute) ? ' ' + Number(minute) : ''))
+    .replace(/\b1(?=\s*uhr\b)/g, 'ein')
+    .replace(/\d+/g, n => spokenNumbers[Number(n)] || n)
+    .replaceAll('ß', 'ss');
   return clean.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
 }
 
 async function readingLesson(step) {
-  await course.refresh();
+  if (step.level === 'A1') return topics.passage(step.index);
   const refs = course.readingRefs(step.level, step.step);
   if (!refs.length) {
     const data = await course.load();
@@ -70,26 +83,31 @@ function alignReading(expected, heard) {
 
 (async () => {
   const byId = id => document.getElementById(id);
-  const step = course.currentStep(true);
+  let step, exercises, repeat;
   const state = byId('mic-state');
   const mic = byId('mic');
   const restart = byId('restart');
   const help = byId('mic-help');
   const passage = byId('passage');
   const meter = byId('read-progress');
-  if (!step) {
-    state.textContent = 'Виберіть текст на сторінці маршруту.';
-    mic.hidden = help.hidden = true;
-    return;
-  }
   let lesson;
   try {
+    [exercises] = await Promise.all([fetchExercises(), topics.load(), accountReady, course.refresh()]);
+    step = course.currentStep(true);
+    if (!step) return location.replace('./index.html');
+    const due = topics.pending(exercises);
+    repeat = !due.words.size && step.level === 'A1' && due.readings.includes(step.index);
+    if (due.count && !repeat) return location.replace(due.url);
+    if (step.level === 'A1') {
+      if (!topics.done(step.step - 1)) return location.replace('./test.html?level=A1&step=' + (step.step - 1));
+      byId('back-route').href = './index.html?topic=' + (topics.lessons[step.index].group + 1);
+    }
     lesson = await readingLesson(step);
   } catch {
     state.textContent = 'Не вдалося завантажити заняття. Оновіть сторінку.';
     return;
   }
-  byId('reader-level').textContent = 'Рівень ' + step.level;
+  byId('reader-level').textContent = (repeat ? 'Повторення · ' : 'Рівень ') + step.level;
   byId('reading-title').textContent = lesson.title;
   byId('translation').hidden = !lesson.uk;
   byId('translation').querySelector('p').textContent = lesson.uk;
@@ -111,7 +129,7 @@ function alignReading(expected, heard) {
   const tokens = [];
   const expected = [];
   for (const { de, target } of lesson.parts) {
-    if (tokens.length) passage.append(' ');
+    if (tokens.length && step.level !== 'A1') passage.append(' ');
     for (const piece of de.normalize('NFC').split(/([\p{L}\p{M}\p{N}]+)/u)) {
       if (!piece) continue;
       const [word] = speechWords(piece);
@@ -158,6 +176,7 @@ function alignReading(expected, heard) {
     return alignment;
   }
 
+  if (repeat) hideTargets.click();
   paint([]);
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition || !window.isSecureContext) {
@@ -197,12 +216,18 @@ function alignReading(expected, heard) {
         ? 'Усі слова збіглися з текстом.'
         : 'Червоним підкреслено слова, які варто повторити.';
       if (lesson.personal) {
-        help.textContent += rounds === 1 && !recall
+        help.textContent += rounds === 1 && !recall && !repeat
           ? ' Спробуйте ще раз із прихованими словами. Згадайте їх і вимовте вголос.'
-          : ' Завтра поверніться до цього читання й спробуйте згадати слова без підказок.';
+          : repeat ? ' Повторення зараховано.' : ' Завтра поверніться до цього читання й спробуйте згадати слова без підказок.';
       }
       mic.hidden = true;
-      course.finish(step, true, () => { byId('finished').hidden = false; });
+      course.finish(step, true, () => {
+        const due = topics.pending(exercises);
+        const link = byId('finished').querySelector('a');
+        link.href = due.count ? due.url : byId('back-route').href;
+        link.textContent = due.count ? 'Продовжити повторення' : 'До маршруту';
+        byId('finished').hidden = false;
+      }, repeat);
     } else if (atEnd) {
       state.textContent = 'Спробуйте прочитати текст ще раз.';
       help.textContent = 'Підкреслені слова не збіглися. Для завершення потрібно щонайменше 80% збігів.';
