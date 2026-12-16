@@ -304,4 +304,5 @@ dd { margin: 0; }
 .review-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; max-width: 40rem; margin: 0 auto 1.5rem; }
 .review-card h2 { font-size: 1.15rem; }
 .review-card p { color: var(--muted); margin-top: .2rem; }
-#review-home { display: inline-block; margin-top: .5rem; }
+#review-home { display: block; width: fit-content; margin-top: .75rem; }
+#next-reading { margin-top: .75rem; text-align: center; }

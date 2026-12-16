@@ -52,21 +52,40 @@ const course = (() => {
     return { level, step, index: Math.floor((step - 1) / 2) };
   }
 
-  async function finish({ level, step }) {
+  // Completed quizzes used to store just true. Keep each word and its sentence
+  // variant together in the same write as completion, without saving user input.
+  function readingRefs(level, step) {
+    const saved = read(stepKey(level, step - 1));
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(ref => typeof ref === 'string' && /^[a-z0-9_-]+:\d+$/i.test(ref))
+      .slice(0, goals[step / 2 - 1]);
+  }
+
+  function quizRefs(questions, accepted) {
+    const distinct = new Map(accepted.map(question => [question.wordId, question]));
+    return Array.from(distinct, ([id, question]) => {
+      const variants = questions.filter(item => item.wordId === id);
+      return id + ':' + variants.indexOf(question);
+    });
+  }
+
+  async function finish({ level, step }, value = true, onSaved = () => {}) {
     const key = stepKey(level, step);
     notice('Зберігаю результат…');
     try {
-      await save(key, true);
+      await save(key, value);
       notice('');
     } catch {
       notice('Не вдалося зберегти завершення заняття. ');
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.textContent = 'Спробувати ще раз';
-      retry.addEventListener('click', () => finish({ level, step }), { once: true });
+      retry.addEventListener('click', () => finish({ level, step }, value, onSaved), { once: true });
       status.append(retry);
+      return;
     }
+    onSaved();
   }
 
-  return { goals, levelNames, notice, load, read, save, refresh, stepKey, currentStep, finish };
+  return { goals, levelNames, notice, load, read, save, refresh, stepKey, currentStep, finish, readingRefs, quizRefs };
 })();

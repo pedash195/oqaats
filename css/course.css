@@ -178,6 +178,14 @@
 .reader h1 { margin-top: 1rem; }
 #passage { font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.65; letter-spacing: -.02em; font-weight: 520; margin: 1.6rem 0 1rem; overflow-wrap: anywhere; }
 #passage span { border-radius: .18em; }
+#recall-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; }
+#recall-tools:not([hidden]) + #passage { margin-top: .5rem; }
+#rounds, #sample-info, #credits { font-size: .9rem; color: var(--muted); }
+#sample-info, #credits { margin-top: 1.2rem; }
+#credits ul { padding-left: 1.2rem; overflow-wrap: anywhere; }
+#passage [data-target] { font-weight: 720; border-bottom: .09em solid #88c4aa; }
+#passage.recall [data-target]:not(.heard):not(.missed) { color: transparent; border-color: var(--green); user-select: none; }
+#passage .upcoming { scroll-margin-block: 4rem; }
 .heard { color: #087343; background: #dcf7e3; }
 .missed { color: #9c3d29; text-decoration: underline; text-underline-offset: .16em; }
 .upcoming { background: #fff0b6; }

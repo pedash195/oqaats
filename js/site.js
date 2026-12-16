@@ -300,7 +300,7 @@ function startPractice(questions, translations, loading, review) {
   const routeStep = typeof course === 'undefined' ? null : course.currentStep(false);
   const stepCount = document.querySelector('#step-count');
   const goal = routeStep && course.goals[routeStep.index];
-  let accepted = 0;
+  const accepted = [];
   if (routeStep) {
     stepCount.hidden = false;
     stepCount.textContent = `Правильних відповідей — 0 з ${goal}`;
@@ -330,7 +330,7 @@ function startPractice(questions, translations, loading, review) {
   let reviewCorrect = 0;
 
   function showNext(previousFeedback = '') {
-    const finished = routeStep && accepted >= goal;
+    const finished = routeStep && accepted.length >= goal;
     if (review) question = questions[reviewIndex++];
     else question = finished ? null : nextPracticeQuestion();
     if (!question) {
@@ -341,8 +341,15 @@ function startPractice(questions, translations, loading, review) {
         : 'Усі слова цього рівня вивчено.';
       if (routeStep) {
         stepCount.hidden = true;
-        if (finished) loading.textContent = `Заняття завершено! Правильних відповідей — ${accepted}.`;
-        course.finish(routeStep).then(() => { document.querySelector('#review-home').hidden = false; });
+        if (finished) loading.textContent = `Заняття завершено! Правильних відповідей — ${accepted.length}.`;
+        const { level, step } = routeStep;
+        const refs = accepted.length ? course.quizRefs(questions, accepted) : course.readingRefs(level, step + 1);
+        course.finish(routeStep, refs.length ? refs : true, () => {
+          const next = document.querySelector('#next-reading');
+          next.href = './reading.html?level=' + level + '&step=' + (step + 1);
+          next.hidden = false;
+          document.querySelector('#review-home').hidden = false;
+        });
       }
       if (review) document.querySelector('#review-home').hidden = false;
       loading.hidden = false;
@@ -449,9 +456,9 @@ function startPractice(questions, translations, loading, review) {
 
     if (correct) {
       if (routeStep && result) {
-        accepted++;
-        stepCount.textContent = `Правильних відповідей — ${accepted} з ${goal}`;
-        if (accepted === goal) nextButton.textContent = 'Завершити заняття';
+        accepted.push(question);
+        stepCount.textContent = `Правильних відповідей — ${accepted.length} з ${goal}`;
+        if (accepted.length === goal) nextButton.textContent = 'Завершити заняття';
       }
       let detail = '';
       if (!result) {

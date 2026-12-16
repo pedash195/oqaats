@@ -5,6 +5,34 @@ function speechWords(text) {
   return clean.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
 }
 
+async function readingLesson(step) {
+  await course.refresh();
+  const refs = course.readingRefs(step.level, step.step);
+  if (!refs.length) {
+    const data = await course.load();
+    const sample = data.readings[step.level][step.index];
+    return { ...sample, parts: [{ de: sample.text }], sources: [] };
+  }
+  const [catalog, translations] = await Promise.all([fetchExercises(), fetchTranslations()]);
+  const parts = [];
+  const sources = [];
+  const uk = [];
+  for (const [index, ref] of refs.entries()) {
+    const [id, variant] = ref.split(':');
+    const variants = catalog[step.level].filter(item => item.wordId === id);
+    const question = variants[Number(variant)] || variants[0];
+    if (!question) throw new Error('Missing exercise');
+    const sentence = question.words.map(word => ({
+      de: word.de || question.answer + (word.after || ''),
+      target: !word.de
+    }));
+    parts.push(...sentence);
+    uk.push(translations[sentence.map(word => word.de).join(' ')]);
+    if (question.source) sources.push({ ...question.source, number: index + 1 });
+  }
+  return { title: 'Слова з вашого тесту', personal: true, parts, sources, uk: uk.every(Boolean) ? uk.join(' ') : '' };
+}
+
 // Align speech with a prefix. A skipped or repeated word should not shift the rest of the text.
 function alignReading(expected, heard) {
   const rows = [Array.from({ length: expected.length + 1 }, (_, index) => index)];
@@ -56,23 +84,60 @@ function alignReading(expected, heard) {
   }
   let lesson;
   try {
-    const [data] = await Promise.all([course.load(), authReady]);
-    lesson = data.readings[step.level][step.index];
+    lesson = await readingLesson(step);
   } catch {
     state.textContent = 'Не вдалося завантажити заняття. Оновіть сторінку.';
     return;
   }
   byId('reader-level').textContent = 'Рівень ' + step.level;
   byId('reading-title').textContent = lesson.title;
-  byId('translation').hidden = false;
+  byId('translation').hidden = !lesson.uk;
   byId('translation').querySelector('p').textContent = lesson.uk;
-  const expected = speechWords(lesson.text);
-  const tokens = lesson.text.split(/\s+/).map(word => {
-    const token = document.createElement('span');
-    token.textContent = word;
-    passage.append(token, ' ');
-    return token;
-  });
+  if (!lesson.personal) {
+    byId('take-quiz').href = './test.html?level=' + step.level + '&step=' + (step.step - 1);
+    byId('sample-info').hidden = false;
+  }
+  const credits = byId('credits');
+  for (const { number, author, sentenceId } of lesson.sources) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.textContent = 'Речення ' + number + ' · ' + author;
+    link.href = 'https://tatoeba.org/sentences/show/' + encodeURIComponent(sentenceId);
+    item.append(link);
+    credits.querySelector('ul').append(item);
+    credits.hidden = false;
+  }
+  // Use one span per speech token, keeping punctuation outside (e.g. E-Mail).
+  const tokens = [];
+  const expected = [];
+  for (const { de, target } of lesson.parts) {
+    if (tokens.length) passage.append(' ');
+    for (const piece of de.normalize('NFC').split(/([\p{L}\p{M}\p{N}]+)/u)) {
+      if (!piece) continue;
+      const [word] = speechWords(piece);
+      if (!word) {
+        passage.append(piece);
+        continue;
+      }
+      const token = document.createElement('span');
+      token.textContent = piece;
+      if (target) token.dataset.target = '';
+      passage.append(token);
+      tokens.push(token);
+      expected.push(word);
+    }
+  }
+  const hideTargets = byId('hide-targets');
+  byId('recall-tools').hidden = !lesson.personal;
+  let recall = false;
+  let rounds = 0;
+  hideTargets.onclick = () => {
+    recall = !recall;
+    passage.classList.toggle('recall', recall);
+    hideTargets.setAttribute('aria-pressed', String(recall));
+    hideTargets.textContent = recall ? 'Показати слова з тесту' : 'Приховати слова з тесту';
+    if (completed) resetReading();
+  };
   meter.max = expected.length;
   let recognition = null;
   let committed = [];
@@ -125,12 +190,19 @@ function alignReading(expected, heard) {
     restart.hidden = !committed.length;
     if (atEnd && result.count / expected.length >= 0.8) {
       completed = true;
+      rounds++;
+      byId('rounds').textContent = 'Успішних читань — ' + rounds;
       state.textContent = 'Заняття завершено!';
       help.textContent = result.count === expected.length
         ? 'Усі слова збіглися з текстом.'
         : 'Червоним підкреслено слова, які варто повторити.';
+      if (lesson.personal) {
+        help.textContent += rounds === 1 && !recall
+          ? ' Спробуйте ще раз із прихованими словами. Згадайте їх і вимовте вголос.'
+          : ' Завтра поверніться до цього читання й спробуйте згадати слова без підказок.';
+      }
       mic.hidden = true;
-      course.finish(step).then(() => { byId('finished').hidden = false; });
+      course.finish(step, true, () => { byId('finished').hidden = false; });
     } else if (atEnd) {
       state.textContent = 'Спробуйте прочитати текст ще раз.';
       help.textContent = 'Підкреслені слова не збіглися. Для завершення потрібно щонайменше 80% збігів.';
@@ -166,6 +238,7 @@ function alignReading(expected, heard) {
         if (recognition !== session || stopping) return;
         state.textContent = 'Слухаю…';
         button('Зупинити', true);
+        passage.querySelector('.upcoming')?.scrollIntoView?.({ block: 'nearest' });
       };
       session.onresult = event => {
         if (recognition !== session) return;
@@ -179,6 +252,7 @@ function alignReading(expected, heard) {
         }
         committed = previous.concat(final);
         const live = paint(committed.concat(partial));
+        if (live.end < expected.length) tokens[live.end].scrollIntoView?.({ block: 'nearest' });
         if (live.end === expected.length && !partial.length && live.matches.at(-1)) stop();
       };
       session.onerror = event => {
@@ -204,13 +278,15 @@ function alignReading(expected, heard) {
     session.abort();
   }
   const instruction = help.textContent;
-  restart.onclick = () => {
+  function resetReading() {
     committed = [];
     completed = false;
     mic.hidden = false;
-    byId('finished').hidden = true;
     help.textContent = instruction;
-    paint([]);
+    endSession();
+  }
+  restart.onclick = () => {
+    resetReading();
     start();
   };
   mic.onclick = () => {

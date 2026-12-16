@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#ffffff">
   <title>Читання вголос · Німецька онлайн</title>
   <link rel="stylesheet" href="./css/site.css?v=profile-name">
-  <link rel="stylesheet" href="./css/course.css?v=journey1">
+  <link rel="stylesheet" href="./css/course.css?v=reading2">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
   <script src="./js/progress.js?v=spelling" defer></script>
-  <script src="./js/site.js?v=journey1" defer></script>
-  <script src="./js/course.js?v=journey1" defer></script>
-  <script src="./js/reading.js?v=journey1" defer></script>
+  <script src="./js/site.js?v=reading2" defer></script>
+  <script src="./js/course.js?v=reading2" defer></script>
+  <script src="./js/reading.js?v=reading2" defer></script>
 </head>
 <body class="page-reading">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -32,6 +32,11 @@
     <section class="panel reader">
       <div class="bar"><a href="./index.html" class="quiet-link">‹ До маршруту</a><span id="reader-level"></span></div>
       <h1 id="reading-title">Читання вголос</h1>
+      <p id="sample-info" hidden>Це приклад для тренування. <a id="take-quiz">Пройдіть тест на слова</a>, щоб прочитати свої речення.</p>
+      <div id="recall-tools" hidden>
+        <button type="button" class="text-button" id="hide-targets" aria-pressed="false" aria-controls="passage">Приховати слова з тесту</button>
+        <span id="rounds" role="status"></span>
+      </div>
       <p id="passage" lang="de"></p>
       <details hidden id="translation"><summary>Показати переклад</summary><p></p></details>
       <div class="bar"><span id="mic-state" role="status">Завантажую текст…</span><strong id="read-count"></strong></div>
@@ -47,6 +52,11 @@
       <p class="mic-info">Браузер може передавати голос службі розпізнавання мовлення. Сайт зберігає лише результат заняття. <a href="./privacy.html">Докладніше</a></p>
       <p id="course-status" role="status"></p>
       <div id="finished" hidden><a class="primary" href="./index.html">До маршруту</a></div>
+      <details id="credits" hidden>
+        <summary>Джерела речень</summary>
+        <p>Tatoeba · <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a></p>
+        <ul></ul>
+      </details>
     </section>
   </main>
   <footer class="site-footer">

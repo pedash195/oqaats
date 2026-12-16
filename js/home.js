@@ -168,7 +168,8 @@
     for (let step = 1; step <= total; step++) {
       const index = Math.floor((step - 1) / 2);
       const reading = step % 2 === 0;
-      const done = course.read(course.stepKey(level, step)) === true;
+      const refs = course.readingRefs(level, reading ? step : step + 1);
+      const done = course.read(course.stepKey(level, step)) === true || (!reading && refs.length > 0);
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = './' + (reading ? 'reading' : 'test') + '.html?level=' + level + '&step=' + step;
@@ -179,7 +180,9 @@
       const name = document.createElement('strong');
       name.textContent = reading ? 'Читання вголос' : 'Тест на слова';
       const subtitle = document.createElement('small');
-      subtitle.textContent = reading ? materials.readings[level][index].title : course.goals[index] + ' правильних відповідей';
+      subtitle.textContent = reading
+        ? (refs.length ? 'Слова з тесту · ' + refs.length : 'Після тесту — з вашими словами')
+        : course.goals[index] + ' правильних відповідей';
       label.append(name, subtitle);
       if (done) {
         completed++;
