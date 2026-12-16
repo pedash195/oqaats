@@ -138,17 +138,22 @@
 #steps li { position: relative; margin-left: 2rem; }
 #steps li:nth-child(4n+2), #steps li:nth-child(4n+4) { margin-left: 5rem; }
 #steps li:nth-child(4n+3) { margin-left: 8rem; }
+#steps { --scene-center: 3rem; --step-offset: 3rem; }
 #steps li:not(:last-child)::after {
   content: '';
   position: absolute;
-  height: 3rem;
-  width: .44rem;
-  top: calc(50% + 1.7rem);
-  left: 3.75rem;
+  pointer-events: none;
+  top: 76%;
+  height: 48%;
+  left: calc(var(--scene-center) + var(--step-offset) * .26 - .2rem);
+  width: calc(var(--step-offset) * .48 + .4rem);
   background: #dfece4;
-  transform: skewX(31deg);
+  clip-path: polygon(0 0, .4rem 0, 100% 100%, calc(100% - .4rem) 100%);
 }
-#steps li:nth-child(4n+2)::after, #steps li:nth-child(4n+3)::after { left: .75rem; transform: skewX(-31deg); }
+#steps li:nth-child(4n+3)::after, #steps li:nth-child(4n+4)::after {
+  left: calc(var(--scene-center) - var(--step-offset) * .74 - .2rem);
+  transform: scaleX(-1);
+}
 #steps li.done::after { background: #80c4a0; }
 #steps a { display: flex; align-items: center; gap: 1.2rem; text-decoration: none; color: inherit; min-height: 7.3rem; width: fit-content; padding-right: .4rem; border-radius: 1.2rem; }
 #steps strong, #steps small { display: block; }
@@ -211,8 +216,7 @@
   #steps li { margin-left: 1.35rem; }
   #steps li:nth-child(4n+2), #steps li:nth-child(4n+4) { margin-left: 3rem; }
   #steps li:nth-child(4n+3) { margin-left: 4.65rem; }
-  #steps li:not(:last-child)::after { left: 2.6rem; top: calc(50% + 1.5rem); transform: skewX(20deg); }
-  #steps li:nth-child(4n+2)::after, #steps li:nth-child(4n+3)::after { left: .98rem; transform: skewX(-20deg); }
+  #steps { --scene-center: 2.25rem; --step-offset: 1.65rem; }
   #steps a { gap: 1rem; min-height: 6.4rem; }
   .scene { width: 4.5rem; height: 4.05rem; flex-basis: 4.5rem; }
   #steps strong { font-size: 1rem; }
