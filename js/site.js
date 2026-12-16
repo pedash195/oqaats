@@ -297,6 +297,14 @@ function createPracticeQueue(questions) {
 }
 
 function startPractice(questions, translations, loading, review) {
+  const routeStep = typeof course === 'undefined' ? null : course.currentStep(false);
+  const stepCount = document.querySelector('#step-count');
+  const goal = routeStep && course.goals[routeStep.index];
+  let accepted = 0;
+  if (routeStep) {
+    stepCount.hidden = false;
+    stepCount.textContent = `Правильних відповідей — 0 з ${goal}`;
+  }
   const sentence = document.querySelector('#sentence');
   const translation = document.querySelector('#sentence-translation');
   const hintList = document.querySelector('#hints');
@@ -322,13 +330,20 @@ function startPractice(questions, translations, loading, review) {
   let reviewCorrect = 0;
 
   function showNext(previousFeedback = '') {
-    question = review ? questions[reviewIndex++] : nextPracticeQuestion();
+    const finished = routeStep && accepted >= goal;
+    if (review) question = questions[reviewIndex++];
+    else question = finished ? null : nextPracticeQuestion();
     if (!question) {
       exercise.hidden = true;
       progress.hidden = true;
       loading.textContent = review
         ? (questions.length ? `Повторення завершено. Правильно: ${reviewCorrect} з ${reviewed}.` : 'Зараз немає слів до повторення.')
         : 'Усі слова цього рівня вивчено.';
+      if (routeStep) {
+        stepCount.hidden = true;
+        if (finished) loading.textContent = `Заняття завершено! Правильних відповідей — ${accepted}.`;
+        course.finish(routeStep).then(() => { document.querySelector('#review-home').hidden = false; });
+      }
       if (review) document.querySelector('#review-home').hidden = false;
       loading.hidden = false;
       loading.tabIndex = -1;
@@ -433,6 +448,11 @@ function startPractice(questions, translations, loading, review) {
     }
 
     if (correct) {
+      if (routeStep && result) {
+        accepted++;
+        stepCount.textContent = `Правильних відповідей — ${accepted} з ${goal}`;
+        if (accepted === goal) nextButton.textContent = 'Завершити заняття';
+      }
       let detail = '';
       if (!result) {
         detail = 'Прогрес уже оновлено.';

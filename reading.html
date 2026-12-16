@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <title>Читання вголос · Німецька онлайн</title>
+  <link rel="stylesheet" href="./css/site.css?v=profile-name">
+  <link rel="stylesheet" href="./css/course.css?v=journey1">
+  <script src="./js/supabase-config.js" defer></script>
+  <script src="./js/account.js?v=restore-session" defer></script>
+  <script src="./js/progress.js?v=spelling" defer></script>
+  <script src="./js/site.js?v=journey1" defer></script>
+  <script src="./js/course.js?v=journey1" defer></script>
+  <script src="./js/reading.js?v=journey1" defer></script>
+</head>
+<body class="page-reading">
+  <a href="#main" class="skip">До основного вмісту</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html"><span class="flag" aria-hidden="true"></span>Німецька онлайн</a>
+      <button type="button" class="menu-toggle" aria-label="Меню" aria-controls="site-nav" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Головна навігація">
+        <a href="./index.html">Головна</a>
+        <a href="./lessons.html">Мої заняття</a>
+        <a href="./profile.html"><span class="profile-label">Профіль</span> <span class="person-icon" aria-hidden="true"></span></a>
+        <a class="login-link" href="./login.html">Вхід</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="course-shell">
+    <section class="panel reader">
+      <div class="bar"><a href="./index.html" class="quiet-link">‹ До маршруту</a><span id="reader-level"></span></div>
+      <h1 id="reading-title">Читання вголос</h1>
+      <p id="passage" lang="de"></p>
+      <details hidden id="translation"><summary>Показати переклад</summary><p></p></details>
+      <div class="bar"><span id="mic-state" role="status">Завантажую текст…</span><strong id="read-count"></strong></div>
+      <progress id="read-progress" aria-label="Розпізнано слів" value="0" max="1"></progress>
+      <div class="read-buttons">
+        <button id="mic" class="primary" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+          <span>Увімкнути мікрофон</span>
+        </button>
+        <button id="restart" class="text-button" hidden>Прочитати заново</button>
+      </div>
+      <p id="mic-help">Читайте текст німецькою. Збіги підсвітяться зеленим. Для завершення прочитайте до кінця зі збігом щонайменше 80% слів.</p>
+      <p class="mic-info">Браузер може передавати голос службі розпізнавання мовлення. Сайт зберігає лише результат заняття. <a href="./privacy.html">Докладніше</a></p>
+      <p id="course-status" role="status"></p>
+      <div id="finished" hidden><a class="primary" href="./index.html">До маршруту</a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a href="./privacy.html">Політика приватності</a>
+    <a href="./terms.html">Умови користування</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,226 @@
+'use strict';
+
+function speechWords(text) {
+  const clean = text.normalize('NFC').toLowerCase().replaceAll('ß', 'ss');
+  return clean.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
+}
+
+// Align speech with a prefix. A skipped or repeated word should not shift the rest of the text.
+function alignReading(expected, heard) {
+  const rows = [Array.from({ length: expected.length + 1 }, (_, index) => index)];
+  for (let i = 1; i <= heard.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= expected.length; j++) {
+      const cost = Number(heard[i - 1] !== expected[j - 1]);
+      row.push(Math.min(rows[i - 1][j - 1] + cost, rows[i - 1][j] + 1, row[j - 1] + 1));
+    }
+    rows.push(row);
+  }
+
+  let i = heard.length;
+  const last = rows[i];
+  const end = last.lastIndexOf(Math.min(...last));
+  const matches = Array(expected.length).fill(false);
+  let j = end;
+  while (i && j) {
+    const same = heard[i - 1] === expected[j - 1];
+    if (same && rows[i][j] === rows[i - 1][j - 1]) {
+      matches[j - 1] = true;
+      i--;
+      j--;
+    } else if (rows[i][j] === rows[i - 1][j] + 1) {
+      i--;
+    } else if (rows[i][j] === rows[i][j - 1] + 1) {
+      j--;
+    } else {
+      i--;
+      j--;
+    }
+  }
+  return { matches, end, count: matches.filter(Boolean).length };
+}
+
+(async () => {
+  const byId = id => document.getElementById(id);
+  const step = course.currentStep(true);
+  const state = byId('mic-state');
+  const mic = byId('mic');
+  const restart = byId('restart');
+  const help = byId('mic-help');
+  const passage = byId('passage');
+  const meter = byId('read-progress');
+  if (!step) {
+    state.textContent = 'Виберіть текст на сторінці маршруту.';
+    mic.hidden = help.hidden = true;
+    return;
+  }
+  let lesson;
+  try {
+    const [data] = await Promise.all([course.load(), authReady]);
+    lesson = data.readings[step.level][step.index];
+  } catch {
+    state.textContent = 'Не вдалося завантажити заняття. Оновіть сторінку.';
+    return;
+  }
+  byId('reader-level').textContent = 'Рівень ' + step.level;
+  byId('reading-title').textContent = lesson.title;
+  byId('translation').hidden = false;
+  byId('translation').querySelector('p').textContent = lesson.uk;
+  const expected = speechWords(lesson.text);
+  const tokens = lesson.text.split(/\s+/).map(word => {
+    const token = document.createElement('span');
+    token.textContent = word;
+    passage.append(token, ' ');
+    return token;
+  });
+  meter.max = expected.length;
+  let recognition = null;
+  let committed = [];
+  let completed = false;
+  let stopping = false;
+
+  function paint(words) {
+    const alignment = alignReading(expected, words);
+    for (const [index, token] of tokens.entries()) {
+      let style = '';
+      if (alignment.matches[index]) style = 'heard';
+      else if (index < alignment.end) style = 'missed';
+      else if (index === alignment.end) style = 'upcoming';
+      token.className = style;
+    }
+    meter.value = alignment.count;
+    byId('read-count').textContent = alignment.count + ' / ' + expected.length;
+    return alignment;
+  }
+
+  paint([]);
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition || !window.isSecureContext) {
+    mic.hidden = true;
+    state.textContent = 'Перевірка голосу тут недоступна.';
+    help.textContent = 'Відкрийте сайт через HTTPS у браузері з підтримкою розпізнавання мовлення, наприклад Chrome. Можна прочитати текст самостійно або повернутися до тестів.';
+    return;
+  }
+
+  const errors = {
+    'not-allowed': 'Дозвольте сайту доступ до мікрофона в налаштуваннях браузера та спробуйте ще раз.',
+    'service-not-allowed': 'Браузер заборонив розпізнавання мовлення. Перевірте дозволи або змініть браузер.',
+    'audio-capture': 'Мікрофон недоступний. Перевірте підключення й дозволи.',
+    'no-speech': 'Не вдалося почути слова. Спробуйте ще раз.',
+    'language-not-supported': 'Цей браузер не підтримує розпізнавання німецької.',
+    network: 'Немає зв’язку зі службою розпізнавання. Перевірте підключення.'
+  };
+
+  function button(label, active = false) {
+    mic.querySelector('span').textContent = label;
+    mic.classList.toggle('listening', active);
+    mic.disabled = false;
+  }
+
+  function endSession(message) {
+    recognition = null;
+    stopping = false;
+    const result = paint(committed);
+    const atEnd = result.end === expected.length;
+    restart.hidden = !committed.length;
+    if (atEnd && result.count / expected.length >= 0.8) {
+      completed = true;
+      state.textContent = 'Заняття завершено!';
+      help.textContent = result.count === expected.length
+        ? 'Усі слова збіглися з текстом.'
+        : 'Червоним підкреслено слова, які варто повторити.';
+      mic.hidden = true;
+      course.finish(step).then(() => { byId('finished').hidden = false; });
+    } else if (atEnd) {
+      state.textContent = 'Спробуйте прочитати текст ще раз.';
+      help.textContent = 'Підкреслені слова не збіглися. Для завершення потрібно щонайменше 80% збігів.';
+      mic.hidden = true;
+    } else {
+      state.textContent = message || (committed.length ? 'Пауза. Продовжуйте з виділеного слова.' : 'Увімкніть мікрофон і почніть читати.');
+      button(committed.length ? 'Продовжити читання' : 'Увімкнути мікрофон');
+    }
+  }
+
+  function stop() {
+    if (!recognition || stopping) return;
+    stopping = true;
+    mic.disabled = true;
+    state.textContent = 'Завершую перевірку…';
+    try {
+      recognition.stop();
+    } catch {
+      endSession();
+    }
+  }
+
+  function start() {
+    let session;
+    const previous = committed;
+    try {
+      session = new Recognition();
+      recognition = session;
+      session.lang = 'de-DE';
+      session.interimResults = true;
+      session.continuous = true;
+      session.onstart = () => {
+        if (recognition !== session || stopping) return;
+        state.textContent = 'Слухаю…';
+        button('Зупинити', true);
+      };
+      session.onresult = event => {
+        if (recognition !== session) return;
+        // Interim results can be rewritten or removed. Rebuild them from this session.
+        const final = [];
+        const partial = [];
+        for (const result of Array.from(event.results)) {
+          const words = speechWords(result[0].transcript);
+          if (result.isFinal) final.push(...words);
+          else partial.push(...words);
+        }
+        committed = previous.concat(final);
+        const live = paint(committed.concat(partial));
+        if (live.end === expected.length && !partial.length && live.matches.at(-1)) stop();
+      };
+      session.onerror = event => {
+        if (recognition !== session) return;
+        endSession(errors[event.error] || 'Перевірка перервалася. Спробуйте ще раз.');
+      };
+      session.onend = () => {
+        if (recognition === session) endSession();
+      };
+      restart.hidden = true;
+      state.textContent = 'Очікую на мікрофон…';
+      button('Скасувати', true);
+      session.start();
+    } catch {
+      endSession('Не вдалося ввімкнути мікрофон. Перевірте доступ і повторіть спробу.');
+    }
+  }
+
+  function cancel() {
+    const session = recognition;
+    if (!session) return;
+    endSession('Прослуховування зупинено.');
+    session.abort();
+  }
+  const instruction = help.textContent;
+  restart.onclick = () => {
+    committed = [];
+    completed = false;
+    mic.hidden = false;
+    byId('finished').hidden = true;
+    help.textContent = instruction;
+    paint([]);
+    start();
+  };
+  mic.onclick = () => {
+    if (completed) return;
+    if (recognition) stop();
+    else start();
+  };
+  window.addEventListener('pagehide', cancel);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancel();
+  });
+  endSession();
+})();

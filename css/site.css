@@ -154,6 +154,7 @@ progress { accent-color: var(--green); width: 100%; }
 .test-progress progress::-moz-progress-bar { background: #5a9a62; border-radius: 2rem; }
 .exercise { --field-height: 3rem; --field-gap: 1.6rem; padding: clamp(.9rem, 4vw, 2rem) clamp(.8rem, 5vw, 3.5rem) 1.5rem; }
 .exercise > p:first-child { margin-top: 0; }
+#step-count { margin: 0 0 1rem; text-align: center; color: var(--green); font-weight: 600; }
 .sentence {
   position: relative;
   display: flex;

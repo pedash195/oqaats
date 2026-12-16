@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Тест · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=spelling">
+  <link rel="stylesheet" href="./css/site.css?v=journey1">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
   <script src="./js/progress.js?v=spelling" defer></script>
-  <script src="./js/site.js?v=spelling" defer></script>
+  <script src="./js/course.js?v=journey1" defer></script>
+  <script src="./js/site.js?v=journey1" defer></script>
 </head>
 <body class="page-test">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -26,6 +27,7 @@
     </div>
   </header>
   <main id="main" class="shell">
+    <p id="course-status" role="status" hidden></p>
     <div class="exercise-heading">
       <h1 id="test-title">
         <a class="level-tag" id="test-level" href="./index.html" aria-label="Усі рівні">A1</a>
@@ -40,8 +42,9 @@
     </div>
     <section class="card exercise" aria-labelledby="test-title">
       <p id="loading" role="status">Завантажую завдання…</p>
-      <a id="review-home" href="./index.html" hidden>До рівнів</a>
+      <a id="review-home" href="./index.html" hidden>До маршруту</a>
       <noscript>Для перегляду завдання потрібен JavaScript.</noscript>
+      <p id="step-count" hidden></p>
       <form id="exercise" hidden>
         <div id="sentence" class="sentence" role="group" aria-label="Німецьке речення з дослівним перекладом"></div>
         <input id="answer" class="answer" type="text" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Впишіть відповідь німецькою" aria-label="Пропущене слово або вираз німецькою" aria-describedby="blank-gloss sentence-translation" required>

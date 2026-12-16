@@ -1,0 +1,38 @@
+{
+  "placement": [
+    {"text":"Ich ___ aus der Ukraine.","options":["kommst","komme","kommt","kommen"],"answer":"komme"},
+    {"text":"Wie spät ist es? – Es ist halb acht.","prompt":"Котра година?","options":["08:30","07:15","07:30","08:15"],"answer":"07:30"},
+    {"text":"Hast du ___ Bruder?","options":["einen","ein","eine","einem"],"answer":"einen"},
+    {"text":"Gestern ___ wir mit dem Zug nach Köln gefahren.","options":["haben","werden","hattet","sind"],"answer":"sind"},
+    {"text":"Ich komme später, weil mein Bus ___.","options":["hat Verspätung","Verspätung hat","haben Verspätung","Verspätung haben"],"answer":"Verspätung hat"},
+    {"text":"Die Praxis bleibt bis einschließlich Mittwoch geschlossen. Ab Donnerstag sind wir wieder für Sie da.","prompt":"Коли лікар знову прийматиме пацієнтів?","options":["Am Dienstag","Am Mittwoch","Am Donnerstag","Am Freitag"],"answer":"Am Donnerstag"},
+    {"text":"Wenn ich mehr Zeit hätte, ___ ich öfter kochen.","options":["würde","werde","wurde","hätte"],"answer":"würde"},
+    {"text":"Das ist die Kollegin, ___ ich gestern geholfen habe.","options":["die","deren","den","der"],"answer":"der"},
+    {"text":"Obwohl der Zug ausfiel, kam Lea pünktlich an.","prompt":"Що сталося?","options":["Lea verpasste den Zug.","Lea war rechtzeitig da.","Der Zug kam zu spät.","Lea blieb zu Hause."],"answer":"Lea war rechtzeitig da."},
+    {"text":"Die Unterlagen müssen bis Freitag eingereicht ___.","options":["haben","worden","werden","würden"],"answer":"werden"},
+    {"text":"Hätte ich von der Änderung gewusst, ___ ich früher losgefahren.","options":["wäre","sei","hätte","würde"],"answer":"wäre"},
+    {"text":"Der Vorschlag stieß zwar auf Zustimmung, seine Umsetzung wurde jedoch vorerst vertagt.","prompt":"Який висновок можна зробити?","options":["Der Vorschlag wurde abgelehnt.","Die Umsetzung hat begonnen.","Die Entscheidung ist endgültig.","Die Umsetzung wurde verschoben."],"answer":"Die Umsetzung wurde verschoben."}
+  ],
+  "readings": {
+    "A1": [
+      {"title":"Знайомство","text":"Hallo, ich bin Anna. Ich wohne in Berlin. Ich lerne Deutsch und trinke gern Tee.","uk":"Привіт, я Анна. Я живу в Берліні. Я вчу німецьку й люблю пити чай."},
+      {"title":"У кав’ярні","text":"Guten Morgen! Ich möchte einen Kaffee und ein Stück Kuchen. Wie viel kostet das zusammen?","uk":"Доброго ранку! Я хочу каву та шматочок пирога. Скільки це коштує разом?"},
+      {"title":"Мій вихідний","text":"Heute ist Sonntag. Wir gehen in den Park. Die Kinder spielen und wir lesen ein Buch.","uk":"Сьогодні неділя. Ми йдемо в парк. Діти граються, а ми читаємо книжку."}
+    ],
+    "A2": [
+      {"title":"Дорога на роботу","text":"Jeden Morgen fahre ich mit dem Bus zur Arbeit. Heute ist das Wetter schön. Deshalb nehme ich mein Fahrrad.","uk":"Щоранку я їду на роботу автобусом. Сьогодні гарна погода. Тому я поїду велосипедом."},
+      {"title":"Запис до лікаря","text":"Ich habe morgen einen Termin beim Arzt. Leider muss ich länger arbeiten. Kann ich am Freitag kommen?","uk":"Завтра я маю запис до лікаря. На жаль, доведеться довше працювати. Чи можу я прийти в п’ятницю?"},
+      {"title":"Переїзд","text":"Letzte Woche sind wir in eine neue Wohnung gezogen. Sie hat einen großen Balkon und liegt ganz in der Nähe vom Bahnhof.","uk":"Минулого тижня ми переїхали в нову квартиру. У ній є великий балкон, і вона розташована зовсім близько до вокзалу."}
+    ],
+    "B1": [
+      {"title":"Перший робочий день","text":"Als ich im Büro ankam, war ich ziemlich nervös. Meine Kollegin hat mir alles gezeigt und mich zum Mittagessen eingeladen. Danach fühlte ich mich gleich viel wohler.","uk":"Коли я прийшов до офісу, то дуже хвилювався. Колега все мені показала й запросила на обід. Після цього я одразу почувався набагато спокійніше."},
+      {"title":"Зміна планів","text":"Eigentlich wollten wir am Wochenende in die Berge fahren. Da es aber den ganzen Tag regnen soll, haben wir beschlossen, stattdessen ein Museum zu besuchen.","uk":"На вихідних ми збиралися в гори. Але за прогнозом увесь день дощитиме, тому ми вирішили натомість відвідати музей."},
+      {"title":"Обмін книжками","text":"Vor unserer Schule steht ein Schrank, in den jeder gebrauchte Bücher stellen kann. Wer etwas Interessantes findet, darf es kostenlos mitnehmen.","uk":"Перед нашою школою стоїть шафа, куди кожен може поставити вживані книжки. Якщо знайдеш щось цікаве, можеш безкоштовно забрати собі."}
+    ],
+    "B2": [
+      {"title":"Робота з дому","text":"Seit wir unsere Arbeitszeiten flexibler gestalten können, fällt es mir leichter, Beruf und Familie miteinander zu vereinbaren. Dennoch vermisse ich manchmal den persönlichen Austausch mit meinem Team.","uk":"Відколи ми можемо гнучкіше планувати робочий час, мені легше поєднувати роботу й сім’ю. Проте іноді мені бракує живого спілкування з командою."},
+      {"title":"Місто для людей","text":"Obwohl der Ausbau der Radwege zunächst umstritten war, hat sich die Verkehrslage inzwischen deutlich verbessert. Besonders Familien profitieren davon, dass ihre Kinder sicherer zur Schule gelangen.","uk":"Хоча розширення мережі велодоріжок спочатку викликало суперечки, ситуація на дорогах відчутно покращилася. Особливо виграли сім’ї, адже дітям стало безпечніше добиратися до школи."},
+      {"title":"Свідоме споживання","text":"Anstatt defekte Geräte sofort zu ersetzen, lassen immer mehr Menschen sie reparieren. Damit sich eine Reparatur auch langfristig lohnt, müssen Ersatzteile allerdings zu erschwinglichen Preisen erhältlich sein.","uk":"Усе більше людей віддають несправну техніку в ремонт замість того, щоб одразу купувати нову. Щоб ремонт був вигідним у довгостроковій перспективі, запчастини мають продаватися за доступними цінами."}
+    ]
+  }
+}
