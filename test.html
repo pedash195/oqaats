@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Тест · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=path3">
+  <link rel="stylesheet" href="./css/site.css?v=dialog1">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
   <script src="./js/progress.js?v=drive1" defer></script>
   <script src="./js/course.js?v=drive1" defer></script>
   <script src="./js/topics.js?v=drive1" defer></script>
-  <script src="./js/site.js?v=drive1" defer></script>
+  <script src="./js/site.js?v=dialog1" defer></script>
 </head>
 <body class="page-test">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -29,37 +29,51 @@
   </header>
   <main id="main" class="shell">
     <p id="course-status" role="status" hidden></p>
-    <div class="exercise-heading">
-      <h1 id="test-title">
-        <a class="level-tag" id="test-level" href="./index.html" aria-label="Усі рівні">A1</a>
-        <span class="chevron" aria-hidden="true"></span>
-        <span id="exercise-title">Проходження тесту</span>
-      </h1>
-      <div class="test-progress" id="test-progress" hidden>
-        <span id="word-stage"></span>
-        <progress id="test-meter" aria-label="Серія правильних відповідей для поточного слова"></progress>
-        <span id="test-streak"></span>
+    <section class="exercise" aria-labelledby="test-title">
+      <div class="exercise-heading">
+        <h1 id="test-title">
+          <a class="level-tag" id="test-level" href="./index.html" aria-label="Усі рівні">A1</a>
+          <span id="exercise-title">Проходження тесту</span>
+        </h1>
+        <div class="test-progress" id="test-progress" hidden>
+          <span id="word-stage"></span>
+          <span id="test-streak" aria-live="polite"></span>
+          <progress id="test-meter" aria-label="Серія правильних відповідей для поточного слова"></progress>
+          <div id="test-segments" aria-hidden="true" hidden></div>
+        </div>
       </div>
-    </div>
-    <section class="card exercise" aria-labelledby="test-title">
       <p id="loading" role="status">Завантажую завдання…</p>
       <a id="next-reading" class="primary" hidden>Перейти до читання вголос →</a>
       <a id="review-home" href="./index.html" hidden>До маршруту</a>
       <noscript>Для перегляду завдання потрібен JavaScript.</noscript>
-      <p id="step-count" hidden></p>
       <form id="exercise" hidden>
-        <div id="sentence" class="sentence" role="group" aria-label="Німецьке речення з дослівним перекладом"></div>
-        <input id="answer" class="answer" type="text" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Впишіть відповідь німецькою" aria-label="Пропущене слово або вираз німецькою" aria-describedby="blank-gloss sentence-translation" required>
-        <p id="sentence-translation" class="sentence-translation" lang="uk" hidden></p>
-        <div class="hints-block">
-          <ul id="hints" class="hints" aria-label="Підказки" lang="de"></ul>
+        <div class="dialogue" aria-live="polite">
+          <img src="./assets/dialogue.svg" alt="" width="218" height="162">
+          <svg aria-hidden="true" viewBox="0 0 100 44"><path d="M0 44q13-19 32-12 11-23 32-12Q78 0 100 4v40" fill="#76c4a4"/><path d="M35 44q8-11 30-7 12-17 35-13v20" fill="#33906c"/></svg>
+          <div class="speech">
+            <span id="instruction"></span>
+            <h2 id="sentence-translation"></h2>
+          </div>
         </div>
-        <div class="exercise-actions">
-          <button id="check-answer" class="primary" type="submit">Перевірити</button>
-          <button id="next-question" class="primary" type="button" aria-describedby="exercise-feedback" hidden>Наступне завдання</button>
+        <div class="exercise-body">
+          <div id="sentence" class="sentence" role="group" aria-label="Німецьке речення з дослівним перекладом" hidden></div>
+          <input id="answer" class="answer" type="text" lang="de" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Напиши німецькою…" aria-label="Відповідь німецькою" aria-describedby="instruction sentence-translation sentence" required>
           <p class="feedback" id="exercise-feedback" role="status"></p>
+          <div id="hints-block" hidden>
+            <div class="hint-heading">
+              <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4"/></svg>Підказки</span>
+              <button id="toggle-hints" type="button" aria-controls="hints" aria-expanded="true">Сховати</button>
+            </div>
+            <ul id="hints" class="hints" aria-label="Підказки" lang="de"></ul>
+          </div>
+          <div class="exercise-actions">
+            <button id="check-answer" class="primary" type="submit">Перевірити
+              <svg viewBox="0 0 18 14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 1v8H2m4-4L2 9l4 4"/></svg>
+            </button>
+            <button id="next-question" class="primary" type="button" aria-describedby="exercise-feedback" hidden>Наступне завдання</button>
+          </div>
+          <small id="exercise-source" hidden>Речення від <a></a> · <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a></small>
         </div>
-        <small id="exercise-source" hidden>Речення від <a></a> · <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a></small>
       </form>
     </section>
   </main>

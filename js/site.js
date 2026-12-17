@@ -319,7 +319,6 @@ function createPracticeQueue(questions) {
 
 function startPractice(questions, translations, loading, review, exercises) {
   const routeStep = typeof course === 'undefined' ? null : course.currentStep(false);
-  const stepCount = document.querySelector('#step-count');
   const topic = routeStep && topics.path(routeStep.level).lessons[routeStep.index];
   const goal = questions.length;
   const pending = routeStep ? questions.slice() : [];
@@ -331,17 +330,40 @@ function startPractice(questions, translations, loading, review, exercises) {
     document.querySelector('#test-level').href = back;
   }
   const accepted = [];
-  if (routeStep) {
-    stepCount.hidden = false;
-    stepCount.textContent = `Правильних відповідей — 0 з ${goal}`;
-  }
   const sentence = document.querySelector('#sentence');
   const translation = document.querySelector('#sentence-translation');
   const hintList = document.querySelector('#hints');
+  const hintBlock = document.querySelector('#hints-block');
+  const hintToggle = document.querySelector('#toggle-hints');
+  let hintsOpen = true;
+  hintToggle.addEventListener('click', () => {
+    hintsOpen = !hintsOpen;
+    hintList.hidden = !hintsOpen;
+    hintToggle.textContent = hintsOpen ? 'Сховати' : 'Показати';
+    hintToggle.setAttribute('aria-expanded', String(hintsOpen));
+  });
   const feedback = document.querySelector('#exercise-feedback');
   const checkButton = document.querySelector('#check-answer');
   const nextButton = document.querySelector('#next-question');
   const progress = document.querySelector('#test-progress');
+  const meter = document.querySelector('#test-meter');
+  const segments = document.querySelector('#test-segments');
+  if (routeStep || review) {
+    meter.max = goal;
+    meter.setAttribute('aria-label', review ? 'Прогрес повторення' : 'Прогрес тесту');
+    meter.className = 'visually-hidden';
+    segments.hidden = false;
+    for (let i = 0; i < goal; i++) segments.append(document.createElement('span'));
+    document.querySelector('#word-stage').textContent = review ? 'Без підказок'
+      : routeStep.phase === 0 ? 'Крок 1 з 3 · З підказками' : 'Крок 3 з 3 · Без підказок';
+  }
+  function showProgress(done, current) {
+    meter.value = done;
+    document.querySelector('#test-streak').textContent = `${current} з ${goal}`;
+    for (let i = 0; i < goal; i++) {
+      segments.children[i].className = i < done ? 'done' : i === current - 1 ? 'current' : '';
+    }
+  }
   const sourceNote = document.querySelector('#exercise-source');
   const sourceLink = sourceNote.querySelector('a');
   const answer = document.querySelector('#answer');
@@ -371,7 +393,6 @@ function startPractice(questions, translations, loading, review, exercises) {
         ? (questions.length ? `Повторення завершено. З першої спроби — ${reviewCorrect} з ${questions.length}.` : 'Зараз немає слів до повторення.')
         : 'Усі слова цього рівня вивчено.';
       if (routeStep) {
-        stepCount.hidden = true;
         if (finished) loading.textContent = `Заняття завершено! Правильних відповідей — ${accepted.length}.`;
         const { level, index, phase } = routeStep;
         course.finish(routeStep, () => {
@@ -411,25 +432,15 @@ function startPractice(questions, translations, loading, review, exercises) {
     stage = current.stage;
     if (review) {
       reviewMissed = false;
-      const meter = document.querySelector('#test-meter');
-      meter.setAttribute('aria-label', 'Прогрес заняття з повторення');
-      meter.max = questions.length;
-      meter.value = reviewIndex - 1;
-      document.querySelector('#word-stage').textContent = 'Повторення без підказок';
-      document.querySelector('#test-streak').textContent = `${reviewIndex} з ${questions.length}`;
+      showProgress(reviewIndex - 1, reviewIndex);
     } else if (routeStep) {
-      const meter = document.querySelector('#test-meter');
-      meter.setAttribute('aria-label', 'Прогрес тесту');
-      meter.max = goal;
-      meter.value = accepted.length;
-      document.querySelector('#word-stage').textContent = routeStep.phase === 0
-        ? 'Крок 1 з 3 · З підказками' : 'Крок 3 з 3 · Без підказок';
-      document.querySelector('#test-streak').textContent = (accepted.length + 1) + ' з ' + goal;
+      showProgress(accepted.length, accepted.length + 1);
     } else {
       updateStreak(stage, current.streak);
     }
     const guided = !review && (routeStep ? routeStep.phase === 0 : stage === 'guided');
-    hintList.hidden = !guided;
+    hintBlock.hidden = !guided;
+    hintList.hidden = !guided || !hintsOpen;
 
     answer.value = '';
     delete answer.dataset.result;
@@ -438,12 +449,23 @@ function startPractice(questions, translations, loading, review, exercises) {
     answer.readOnly = false;
     answer.hidden = false;
     spelling.hidden = true;
-    renderSentence(sentence, question.words);
+    const wholePhrase = question.words.length === 1;
+    sentence.hidden = wholePhrase;
+    if (wholePhrase) sentence.replaceChildren();
+    else renderSentence(sentence, question.words);
     const completeSentence = question.words.map(word =>
       word.de || question.answer + (word.after || '')
     ).join(' ');
-    translation.textContent = question.translation ?? (Object.hasOwn(translations, completeSentence) ? translations[completeSentence] : '');
-    translation.hidden = !translation.textContent;
+    const translated = question.translation || (Object.hasOwn(translations, completeSentence) ? translations[completeSentence] : '');
+    const gap = question.words.find(word => !word.de);
+    document.querySelector('#instruction').textContent = wholePhrase
+      ? 'Як сказати німецькою?' : 'Доповни речення';
+    const prompt = wholePhrase && gap.uk
+      ? gap.uk.replace(/[.!?]+$/, '') + (gap.after || '')
+      : (translated || gap.uk || '').replace(/^—\s*/, '');
+    translation.textContent = prompt.charAt(0).toUpperCase() + prompt.slice(1);
+    if (prompt.length > 36) translation.setAttribute('data-long', '');
+    else translation.removeAttribute('data-long');
     sourceNote.hidden = !question.source;
     if (question.source) {
       sourceLink.textContent = question.source.author + ' · Tatoeba';
@@ -454,6 +476,7 @@ function startPractice(questions, translations, loading, review, exercises) {
 
     submitted = false;
     feedback.textContent = previousFeedback;
+    feedback.className = previousFeedback === 'Правильно!' ? 'feedback visually-hidden' : 'feedback';
     nextButton.textContent = 'Наступне завдання';
     nextButton.hidden = true;
     checkButton.hidden = false;
@@ -486,7 +509,13 @@ function startPractice(questions, translations, loading, review, exercises) {
       return;
     }
 
-    const match = scoreAnswer(question, answer.value);
+    // The full phrase is shown without a separate punctuation marker.
+    const written = question.words.length === 1 && /^[.!?]$/.test(question.words[0].after)
+      && answer.value.trimEnd().endsWith(question.words[0].after)
+      ? answer.value.trimEnd().slice(0, -1) : answer.value;
+    const match = scoreAnswer(question, written);
+    feedback.className = 'feedback';
+    feedback.textContent = '';
     const correct = Boolean(match);
     const autoAdvance = correct && (match.typoIndex ?? -1) === -1;
     if (review && !autoAdvance) {
@@ -536,14 +565,13 @@ function startPractice(questions, translations, loading, review, exercises) {
     if (routeStep && (!correct || !result)) pending.push(question);
     if (review && result) {
       if (firstTry) reviewCorrect++;
-      document.querySelector('#test-meter').value = reviewIndex;
+      showProgress(reviewIndex, reviewIndex);
     }
 
     if (correct) {
       if (routeStep && result) {
         accepted.push(question);
-        document.querySelector('#test-meter').value = accepted.length;
-        stepCount.textContent = `Правильних відповідей — ${accepted.length} з ${goal}`;
+        showProgress(accepted.length, accepted.length);
         if (accepted.length === goal) nextButton.textContent = 'Завершити заняття';
       }
       let detail = '';
