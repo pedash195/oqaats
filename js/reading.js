@@ -144,6 +144,8 @@ function germanVoices(voices) {
     if (/premium|natural|neural|natürlich|wavenet|siri/i.test(name)) score += 30;
     else if (/enhanced|erweitert|verbessert|покращен|улучшен/i.test(name)) score += 25;
     else if (/google deutsch|google german/i.test(name)) score += 15;
+    // macOS may list character voices before its standard German reader.
+    else if (/^(anna|анна)(?:\s|$)/i.test(voice.name) || /[.-]anna(?:$|[.-])/i.test(voice.voiceURI)) score += 10;
     else if (/compact|espeak|novelty/i.test(name)) score -= 10;
     return score + Number(!!voice.default);
   }
