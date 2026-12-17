@@ -125,6 +125,8 @@
     try {
       await course.save('course_level', value);
       level = value;
+      group = defaultGroup();
+      rememberGroup();
       dashboard();
     } catch {
       if (level) picker.value = level;
@@ -144,8 +146,20 @@
 
   const dialog = byId('topic-dialog');
   const grid = byId('topic-grid');
+  function defaultGroup(requested = -1) {
+    const data = topics.state();
+    const path = topics.path(level, data);
+    if (path.themes[requested]) return requested;
+    const next = path.lessons.find((lesson, i) =>
+      lesson && !data[level][i]?.[4] && topics.completed(level, i, data) < 3);
+    return next?.group ?? 0;
+  }
+  function rememberGroup() {
+    window.history?.replaceState(null, '', '?level=' + level + '&topic=' + (group + 1));
+  }
   function selectTopic(index) {
     group = index;
+    rememberGroup();
     if (dialog.open) dialog.close();
     dashboard(false);
     topicPicker.focus({preventScroll: true});
@@ -153,7 +167,7 @@
   }
   function illustration(id) {
     const image = document.createElement('img');
-    image.src = './assets/journey.svg#' + id;
+    image.src = './assets/journey.svg?v=routes1#' + id;
     image.alt = '';
     image.width = 120;
     image.height = 108;
@@ -162,16 +176,18 @@
   topicPicker.onclick = () => {
     const data = topics.state();
     grid.replaceChildren();
-    topics.themes.forEach((theme, i) => {
+    const path = topics.path(level, data);
+    byId('topic-heading').textContent = 'Оберіть тему ' + level;
+    path.themes.forEach((theme, i) => {
       const button = document.createElement('button');
       button.type = 'button';
       if (i === group) button.setAttribute('aria-current', 'true');
       const name = document.createElement('strong');
       name.textContent = (i + 1) + '. ' + theme.title;
       const progress = document.createElement('small');
-      const done = topics.lessons.filter((lesson, j) => lesson.group === i && topics.completed('A1', j, data) === 3);
+      const done = path.lessons.filter((lesson, j) => lesson?.group === i && topics.completed(level, j, data) === 3);
       progress.textContent = 'Пройдено ' + done.length + ' з ' + theme.lessons.length;
-      button.append(illustration('theme' + i), name, progress);
+      button.append(illustration(level === 'A1' ? 'theme' + i : 'lesson' + theme.art), name, progress);
       button.onclick = () => selectTopic(i);
       grid.append(button);
     });
@@ -187,27 +203,37 @@
   byId('prev-topic').onclick = () => selectTopic(group - 1);
   byId('next-topic').onclick = () => selectTopic(group + 1);
 
-  function renderSteps(a1, blocked) {
+  function renderSteps(path, blocked, data) {
     const steps = byId('steps');
     steps.replaceChildren();
-    const data = topics.state();
     const labels = ['Тест із підказками', 'Читання вголос', 'Тест без підказок'];
     let completed = 0;
     let current = false;
-    const total = a1 ? topics.lessons.length : course.goals.length;
-    for (let index = 0; index < total; index++) {
+    const total = path.lessons.filter(Boolean).length;
+    for (const [index, lesson] of path.lessons.entries()) {
+      if (!lesson) continue;
       const done = topics.completed(level, index, data);
       completed += done;
-      const lesson = a1 && topics.lessons[index];
-      if (a1 && lesson.group !== group) continue;
+      if (lesson.group !== group) continue;
       const item = document.createElement('li');
       const title = document.createElement('h3');
-      title.textContent = a1 ? lesson.title : 'Заняття ' + (index + 1);
+      title.textContent = lesson.title;
       const size = document.createElement('small');
-      size.textContent = 'Слів і виразів — ' + (a1 ? lesson.ids.length : topics.refs(level, index).length || course.goals[index]);
+      size.textContent = 'Слів і виразів — ' + lesson.ids.length;
       const intro = document.createElement('div');
       intro.className = 'lesson-art';
-      intro.append(illustration('lesson' + (a1 ? index : 76 + (levels.indexOf(level) - 1) * 3 + index)));
+      if (lesson.label) {
+        const scene = document.createElement('span');
+        scene.className = 'word-scene';
+        scene.setAttribute('aria-hidden', 'true');
+        const bubble = document.createElement('span');
+        bubble.textContent = lesson.label;
+        bubble.lang = 'de';
+        scene.append(illustration('scene' + lesson.art), bubble);
+        intro.append(scene);
+      } else {
+        intro.append(illustration('lesson' + (lesson.art ?? index)));
+      }
       const info = document.createElement('div');
       info.append(title, size);
       intro.append(info);
@@ -242,7 +268,8 @@
 
   function dashboard(focus = true) {
     picker.value = level;
-    const a1 = level === 'A1';
+    const data = topics.state();
+    const path = topics.path(level, data);
     const blocked = due.count > 0;
     byId('route-title').textContent = levelLabel(level);
     byId('practice-link').href = blocked ? due.url : './test.html?level=' + level;
@@ -258,16 +285,14 @@
     byId('percent').textContent = percent + '%';
     byId('percent').parentElement.style.setProperty('--progress', percent);
     byId('vocabulary').textContent = 'Вивчено слів і виразів — ' + known + ' з ' + words.size;
-    byId('topic-nav').hidden = byId('topic-pages').hidden = !a1;
-    if (a1) {
-      const theme = topics.themes[group];
-      byId('topic-title').textContent = theme.title;
-      const size = theme.lessons.reduce((sum, lesson) => sum + lesson.ids.length, 0);
-      byId('topic-info').textContent = 'Тема ' + (group + 1) + ' з ' + topics.themes.length + ' · Слів і виразів — ' + size;
-      byId('prev-topic').disabled = group === 0;
-      byId('next-topic').disabled = group === topics.themes.length - 1;
-    }
-    renderSteps(a1, blocked);
+    byId('topic-nav').hidden = byId('topic-pages').hidden = false;
+    const theme = path.themes[group];
+    byId('topic-title').textContent = theme.title;
+    const size = theme.lessons.reduce((sum, lesson) => sum + (lesson.ids || lesson.refs).length, 0);
+    byId('topic-info').textContent = 'Тема ' + (group + 1) + ' з ' + path.themes.length + ' · Слів і виразів — ' + size;
+    byId('prev-topic').disabled = group === 0;
+    byId('next-topic').disabled = group === path.themes.length - 1;
+    renderSteps(path, blocked, data);
     show('journey', focus);
   }
 
@@ -275,10 +300,6 @@
     try {
       [materials, exercises] = await Promise.all([course.load(), fetchExercises(), course.refresh(), topics.load(), accountReady]);
       due = topics.pending(exercises);
-      const data = topics.state();
-      const next = topics.lessons.findIndex((lesson, i) => topics.completed('A1', i, data) < 3);
-      const requested = Number(new URLSearchParams(location.search).get('topic')) - 1;
-      group = topics.themes[requested] ? requested : (topics.lessons[next]?.group ?? 0);
       for (const value of levels) {
         picker.add(new Option(value, value));
         const button = document.createElement('button');
@@ -287,9 +308,13 @@
         button.onclick = () => selectLevel(value);
         byId('level-options').append(button);
       }
-      level = course.read('course_level');
-      if (levels.includes(level)) dashboard(false);
-      else show('welcome', false);
+      const params = new URLSearchParams(location.search);
+      const requested = params.get('level');
+      level = levels.includes(requested) ? requested : course.read('course_level');
+      if (levels.includes(level)) {
+        group = defaultGroup(Number(params.get('topic')) - 1);
+        dashboard(false);
+      } else show('welcome', false);
     } catch {
       course.notice('Не вдалося завантажити маршрут. Оновіть сторінку або відкрийте «Мої заняття».');
     }

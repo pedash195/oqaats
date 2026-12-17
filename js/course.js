@@ -47,11 +47,13 @@ const course = (() => {
     const params = new URLSearchParams(location.search);
     const level = params.get('level');
     const step = Number(params.get('step'));
-    if (!levels.includes(level) || !Number.isInteger(step) || step < 1 || step > (level === 'A1' ? topics.lessons.length : goals.length) * 2) return null;
+    if (!levels.includes(level) || !Number.isInteger(step) || step < 1) return null;
+    const index = Math.floor((step - 1) / 2);
+    if (!topics.path(level).lessons[index]) return null;
     if (reading !== (step % 2 === 0) || params.get('review') === '1') return null;
     // Retain bookmarked quiz/reading URLs. The recall quiz shares its original quiz number.
     const phase = reading ? 1 : params.get('recall') === '1' ? 2 : 0;
-    return { level, step, phase, index: Math.floor((step - 1) / 2) };
+    return { level, step, phase, index };
   }
 
   function url(level, index, phase) {
@@ -74,16 +76,8 @@ const course = (() => {
       .slice(0, goals[step / 2 - 1]);
   }
 
-  function quizRefs(questions, accepted) {
-    const distinct = new Map(accepted.map(question => [question.wordId, question]));
-    return Array.from(distinct, ([id, question]) => {
-      const variants = questions.filter(item => item.wordId === id);
-      return id + ':' + variants.indexOf(question);
-    });
-  }
-
-  function finish(route, refs, onSaved) {
-    return persist(() => topics.complete(route, refs), onSaved);
+  function finish(route, onSaved) {
+    return persist(() => topics.complete(route), onSaved);
   }
 
   async function persist(write, onSaved) {
@@ -103,5 +97,5 @@ const course = (() => {
     onSaved();
   }
 
-  return { goals, levelNames, notice, load, read, save, refresh, stepKey, currentStep, url, prerequisite, finish, persist, readingRefs, quizRefs };
+  return { goals, levelNames, notice, load, read, save, refresh, stepKey, currentStep, url, prerequisite, finish, persist, readingRefs };
 })();

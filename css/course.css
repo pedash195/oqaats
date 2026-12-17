@@ -282,3 +282,26 @@ body:has(#topic-dialog[open]) { overflow: hidden; }
   .voice-options { grid-template-columns: minmax(0, 1fr); }
   #passage { margin-top: 1.1rem; }
 }
+
+.word-scene { display: flex; position: relative; flex: none; }
+.word-scene > span {
+  position: absolute;
+  top: 4%;
+  left: 1%;
+  transform: rotate(-8deg);
+  padding: .45em .65em;
+  border-radius: .55em;
+  color: #fffbec;
+  background: #174c44;
+  font: bold clamp(.62rem, 1vw, .8rem)/1.1 Arial, sans-serif;
+  white-space: nowrap;
+}
+.word-scene > span::after {
+  content: "";
+  position: absolute;
+  bottom: -.45em;
+  right: 12%;
+  border-width: .55em 0 0 .8em;
+  border-style: solid;
+  border-color: #174c44 transparent transparent;
+}

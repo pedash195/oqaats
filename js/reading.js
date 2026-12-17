@@ -18,23 +18,15 @@ function speechWords(text) {
   return clean.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
 }
 
-async function readingLesson(step) {
-  if (step.level === 'A1') return topics.passage(step.index);
-  const refs = topics.refs(step.level, step.index);
-  if (!refs.length) {
-    const data = await course.load();
-    const sample = data.readings[step.level][step.index];
-    return { ...sample, parts: [{ de: sample.text }], sources: [] };
-  }
-  const [catalog, translations] = await Promise.all([fetchExercises(), fetchTranslations()]);
+async function readingLesson(step, exercises) {
+  const lesson = topics.path(step.level).lessons[step.index];
+  if (lesson.de) return topics.passage(step.index, step.level);
+  const translations = await fetchTranslations();
   const parts = [];
   const sources = [];
   const uk = [];
-  for (const [index, ref] of refs.entries()) {
-    const [id, variant] = ref.split(':');
-    const variants = catalog[step.level].filter(item => item.wordId === id);
-    const question = variants[Number(variant)] || variants[0];
-    if (!question) throw new Error('Missing exercise');
+  const quiz = topics.questions(step.index, exercises, step.level);
+  for (const [index, question] of quiz.entries()) {
     const sentence = question.words.map(word => ({
       de: word.de || question.answer + (word.after || ''),
       target: !word.de
@@ -43,7 +35,7 @@ async function readingLesson(step) {
     uk.push(translations[sentence.map(word => word.de).join(' ')]);
     if (question.source) sources.push({ ...question.source, number: index + 1 });
   }
-  return { title: 'Слова з вашого тесту', personal: true, parts, sources, uk: uk.every(Boolean) ? uk.join(' ') : '' };
+  return { title: lesson.title, personal: true, sourcesFromQuiz: true, parts, sources, uk: uk.every(Boolean) ? uk.join(' ') : '' };
 }
 
 // Align speech with a prefix. A skipped or repeated word should not shift the rest of the text.
@@ -104,7 +96,7 @@ function buildPassage(passage, lesson, level, repeats) {
   const tokens = [];
   const pieces = [];
   for (const { de, target } of lesson.parts) {
-    if (text && level !== 'A1') {
+    if (text && lesson.sourcesFromQuiz) {
       pieces.push({ piece: ' ' });
       text += ' ';
     }
@@ -296,10 +288,9 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     if (due.count) return location.replace(due.url);
     const prerequisite = course.prerequisite(step);
     if (prerequisite) return location.replace(prerequisite);
-    if (step.level === 'A1') {
-      byId('back-route').href = './index.html?topic=' + (topics.lessons[step.index].group + 1);
-    }
-    lesson = await readingLesson(step);
+    const topic = topics.path(step.level).lessons[step.index];
+    byId('back-route').href = './index.html?level=' + step.level + '&topic=' + (topic.group + 1);
+    lesson = await readingLesson(step, exercises);
   } catch {
     state.textContent = 'Не вдалося завантажити заняття. Оновіть сторінку.';
     return;
@@ -467,7 +458,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     if (done()) {
       state.textContent = 'Читання завершено!';
       help.textContent = 'Далі впишіть слова з цього тексту без підказок.';
-      course.finish(step, null, () => {
+      course.finish(step, () => {
         saveCheckpoint();
         const due = topics.pending(exercises);
         const link = finished.querySelector('a');

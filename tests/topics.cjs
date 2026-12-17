@@ -10,7 +10,8 @@ async function check() {
   const ctx = vm.createContext({
     accountUser: null, navigator: {}, document: { addEventListener() {} }, window: { setTimeout() {} },
     localStorage: { getItem(key) { return stored.get(key); } },
-    fetch: async () => ({ ok: true, json: async () => catalog }),
+    fetch: async file => ({ ok: true, json: async () =>
+      file.includes('routes.json') ? require('../data/routes.json') : catalog }),
     course: {
       refresh: async () => {},
       read: () => records, goals: [5, 7, 10], readingRefs: () => [],
@@ -85,6 +86,69 @@ async function check() {
   for (const [prefix, items] of [['theme', topics.themes], ['lesson', topics.lessons]]) {
     items.forEach((_, i) => assert(svg.includes('<view id="' + prefix + i + '"')));
   }
+  const translations = require('../data/translations-uk.json');
+  const scenes = new Set();
+  for (const level of ['A2', 'B1', 'B2']) {
+    const path = topics.path(level);
+    const seen = new Set();
+    assert.deepEqual(Array.from(path.lessons.slice(0, 3)), [null, null, null]);
+    for (const theme of path.themes) {
+      assert(theme.lessons.length > 0);
+      assert(svg.includes('<view id="lesson' + theme.art + '"'));
+    }
+    for (const [index, item] of path.lessons.entries()) {
+      if (!item) continue;
+      assert(item.ids.length > 0 && item.ids.length < 31);
+      const quiz = topics.questions(index, exercises, level);
+      const targets = item.de && topics.passage(index, level).parts.filter(p => p.target);
+      if (targets) assert.equal(targets.length, quiz.length);
+      assert(item.label && quiz.some(q => q.answer === item.label));
+      assert(svg.includes('<view id="scene' + item.art + '"'));
+      const scene = item.art + ':' + item.label;
+      assert(!scenes.has(scene), scene);
+      scenes.add(scene);
+      for (const [j, q] of quiz.entries()) {
+        assert.equal(q.wordId, item.ids[j]);
+        assert(!seen.has(q.wordId), q.wordId);
+        seen.add(q.wordId);
+        assert.equal(q.hints.length, 4);
+        assert(q.hints.includes(q.answer), q.wordId);
+        assert.equal(q.words.filter(w => !w.de).length, 1);
+        if (targets) {
+          assert.equal(targets[j].de.toLowerCase(), q.answer.toLowerCase());
+          assert(item.uk);
+        } else {
+          const line = q.words.map(w => w.de || q.answer + (w.after || '')).join(' ');
+          assert(translations[line], line);
+        }
+      }
+    }
+    assert.deepEqual(seen, new Set(exercises[level].map(q => q.wordId)));
+    console.log(level, path.themes.length, 'themes,', path.lessons.length - 3, 'lessons,', seen.size, 'entries');
+  }
+
+  stored.clear();
+  records = { version: 2, A1: [], A2: [[today, 1, 0, 0, ['freund:0']]], B1: [], B2: [] };
+  assert.equal(topics.questions(0, exercises, 'A2')[0].wordId, 'freund');
+  await topics.complete({level: 'A2', index: 0, phase: 1});
+  for (const level of ['A2', 'B1', 'B2']) {
+    const index = topics.path(level).lessons.length - 1;
+    for (const phase of [0, 1, 2]) {
+      await topics.complete({level, index, phase});
+      assert.equal(topics.completed(level, index), phase + 1);
+    }
+    assert.equal(due().count, 0);
+  }
+  assert.equal(topics.completed('A2', 0), 2);
+  assert.equal(topics.path('A2').lessons[0].refs[0], 'freund:0');
+  records.tracks.B1.day--;
+  const last = topics.path('B1').lessons.at(-1);
+  assert.equal(due().count, last.ids.length);
+  await topics.reviewed(new Set(last.ids.slice(1)));
+  assert.equal(due().count, 1);
+  await topics.reviewed(new Set([last.ids[0]]));
+  assert.equal(due().count, 0);
+  assert.equal(topics.completed('B1', topics.path('B1').lessons.length - 1), 3);
   console.log(ids.length, 'A1 entries covered. Daily review checks passed.');
 }
 check().catch(error => { console.error(error); process.exitCode = 1; });

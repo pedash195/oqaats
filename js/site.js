@@ -247,31 +247,8 @@ async function loadExercise() {
     if (review) {
       questions = shuffle([...due.words.values()]).slice(0, reviewSessionSize)
         .map(variants => variants[Math.floor(Math.random() * variants.length)]);
-    } else if (route && level === 'A1') {
-      questions = shuffle(topics.questions(route.index, exercises));
     } else if (route) {
-      const refs = topics.refs(level, route.index);
-      if (refs.length) {
-        questions = shuffle(refs.map(ref => {
-          const [id, variant] = ref.split(':');
-          const variants = exercises[level].filter(q => q.wordId === id);
-          return variants[Number(variant)] || variants[0];
-        }));
-      } else {
-        const next = createPracticeQueue(questions);
-        const selected = new Map();
-        const goal = course.goals[route.index];
-        for (let i = 0; i < goal; i++) {
-          const q = next();
-          if (q) selected.set(q.wordId, q);
-        }
-        // A nearly completed level can still provide a full three-part lesson.
-        for (const q of questions) {
-          if (selected.size >= goal) break;
-          if (!selected.has(q.wordId)) selected.set(q.wordId, q);
-        }
-        questions = shuffle([...selected.values()]);
-      }
+      questions = shuffle(topics.questions(route.index, exercises, level));
     }
     startPractice(questions, translations, loading, review, exercises);
   } catch {
@@ -338,13 +315,13 @@ function createPracticeQueue(questions) {
 function startPractice(questions, translations, loading, review, exercises) {
   const routeStep = typeof course === 'undefined' ? null : course.currentStep(false);
   const stepCount = document.querySelector('#step-count');
-  const topic = routeStep?.level === 'A1' && topics.lessons[routeStep.index];
+  const topic = routeStep && topics.path(routeStep.level).lessons[routeStep.index];
   const goal = questions.length;
   const pending = routeStep ? questions.slice() : [];
   const daily = new Set();
   if (topic) {
     document.querySelector('#exercise-title').textContent = topic.title;
-    document.querySelector('#review-home').href = './index.html?topic=' + (topic.group + 1);
+    document.querySelector('#review-home').href = './index.html?level=' + routeStep.level + '&topic=' + (topic.group + 1);
   }
   const accepted = [];
   if (routeStep) {
@@ -390,8 +367,7 @@ function startPractice(questions, translations, loading, review, exercises) {
         stepCount.hidden = true;
         if (finished) loading.textContent = `Заняття завершено! Правильних відповідей — ${accepted.length}.`;
         const { level, index, phase } = routeStep;
-        const refs = !topic && phase === 0 ? course.quizRefs(exercises[level], accepted) : null;
-        course.finish(routeStep, refs, () => {
+        course.finish(routeStep, () => {
           const next = document.querySelector('#next-reading');
           if (phase === 0) {
             next.href = course.url(level, index, 1);

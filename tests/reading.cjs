@@ -51,12 +51,12 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
     localStorage, accountUser: user && {id: user}, accountTargets: {guided: 1, recall},
     accountReady: Promise.resolve(), fetch: async () => ({ok:true, json:async () => ({})}),
     topics: {
-      load() {}, pending: () => ({count: 0}), lessons: [{group: 0}],
+      load() {}, pending: () => ({count: 0}), path: () => ({lessons: [{group: 0, de: text}]}),
       passage: () => ({parts, personal: true, sources: []})
     },
     course: {
       refresh() {}, currentStep: () => ({level: 'A1', index: 0}), prerequisite() {},
-      finish(step, refs, saved) { saves++; saved(); }, url: () => 'recall'
+      finish(step, saved) { saves++; saved(); }, url: () => 'recall'
     },
     document: {getElementById: el, createElement: () => new Element(), addEventListener() {}},
     window: {
