@@ -2,6 +2,8 @@
 
 const progressKey = 'oqaats:v1:';
 const levels = ['A1', 'A2', 'B1', 'B2'];
+const courseIds = [...levels, 'drive'];
+const courseLabel = id => id === 'drive' ? 'Водіння' : id;
 const defaultTargets = { guided: 10, recall: 10 };
 
 function readSaved(key, fallback) {
@@ -149,7 +151,23 @@ function shuffle(items) {
 }
 
 async function fetchExercises() {
-  const response = await fetch('./data/exercises.json');
+  const [response] = await Promise.all([fetch('./data/exercises.json'), topics.load()]);
   if (!response.ok) throw new Error('Exercise data unavailable');
-  return response.json();
+  return { ...await response.json(), drive: topics.drivingExercises };
+}
+
+// The Web Speech API provides names and locales, but no standard quality flag.
+function germanVoices(voices) {
+  function rank(voice) {
+    const name = voice.name + ' ' + voice.voiceURI;
+    let score = /^de[-_]DE/i.test(voice.lang) ? 40 : 0;
+    if (/premium|natural|neural|natürlich|wavenet|siri/i.test(name)) score += 30;
+    else if (/enhanced|erweitert|verbessert|покращен|улучшен/i.test(name)) score += 25;
+    else if (/google deutsch|google german/i.test(name)) score += 15;
+    // macOS may list character voices before its standard German reader.
+    else if (/^(anna|анна)(?:\s|$)/i.test(voice.name) || /[.-]anna(?:$|[.-])/i.test(voice.voiceURI)) score += 10;
+    else if (/compact|espeak|novelty/i.test(name)) score -= 10;
+    return score + Number(!!voice.default);
+  }
+  return voices.filter(v => /^de([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a));
 }

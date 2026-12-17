@@ -10,12 +10,42 @@ const topics = (() => {
     return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / dayMs;
   };
 
+  // Each line supplies one gap, its Ukrainian gloss, and a complete translation.
+  function buildDriving(themes) {
+    const exercises = [];
+    const lessons = themes.flatMap((theme, group) => theme.lessons.map(lesson => {
+      const cards = lesson.lines.map(([sentence, uk, translation], i) => {
+        const [before, answer, after] = sentence.split(/\[([^\]]+)\]/);
+        const suffix = after.match(/^[.,!?]+/)?.[0] || '';
+        const tokens = text => text.trim().split(/\s+/).filter(Boolean).map(de => ({de, uk: ''}));
+        const words = [...tokens(before), {uk, after: suffix}, ...tokens(after.slice(suffix.length))];
+        const wordId = 'drive_' + lesson.id + '_' + i;
+        return {wordId, answer, words, translation, sentence: before + answer + after};
+      });
+      for (const card of cards) {
+        const others = cards.filter(item => item !== card).map(item => item.answer);
+        card.hints = [card.answer, ...shuffle(others).slice(0, 3)];
+      }
+      exercises.push(...cards);
+      lesson.ids = cards.map(card => card.wordId);
+      return {
+        ...lesson, group, cards, art: lesson.id,
+        de: lesson.lines.map(line => line[0]).join(' '),
+        uk: cards.map(card => card.translation).join(' ')
+      };
+    }));
+    return { themes, lessons, exercises };
+  }
+
+  const reserved = level => level === 'drive' ? 0 : course.goals.length;
+
   async function load() {
-    if (!catalog) catalog = Promise.all(['a1.json?v=1', 'routes.json?v=1'].map(async file => {
+    if (!catalog) catalog = Promise.all(['a1.json?v=1', 'routes.json?v=1', 'driving.json?v=1'].map(async file => {
       const response = await fetch('./data/' + file);
       if (!response.ok) throw new Error('Missing topics');
       return response.json();
-    })).then(([a1, routes]) => {
+    })).then(([a1, routes, driving]) => {
+      paths.drive = buildDriving(driving);
       glosses = a1.glosses;
       paths.A1 = { themes: a1.themes, lessons: a1.themes.flatMap((theme, group) =>
         theme.lessons.map(lesson => ({
@@ -41,7 +71,7 @@ const topics = (() => {
 
   function path(level, data = state()) {
     const base = paths[level];
-    if (level === 'A1') return base;
+    if (level === 'A1' || level === 'drive') return base;
     const lessons = base.lessons.slice();
     const themes = base.themes.slice();
     const previous = [];
@@ -64,13 +94,13 @@ const topics = (() => {
     const saved = course.read(key);
     if (saved?.version === 2) {
       const data = { ...saved };
-      for (const level of levels.slice(1)) {
+      for (const level of courseIds.slice(1)) {
         const rows = data[level] = (saved[level] || []).slice();
         const track = saved.tracks?.[level];
         if (!track) continue;
         for (const [i, digit] of [...track.steps].entries()) {
           if (digit === '0') continue;
-          const index = i + course.goals.length;
+          const index = i + reserved(level);
           const phase = (+digit - 1) % 3 + 1;
           const all = (1 << paths[level].lessons[index].ids.length) - 1;
           rows[index] = [track.day, +digit > 3 ? all : track.partial[i] || 0,
@@ -80,7 +110,11 @@ const topics = (() => {
       return data;
     }
     const data = { version: 2, A1: Array.isArray(saved) ? saved : [] };
-    for (const level of levels.slice(1)) {
+    for (const level of courseIds.slice(1)) {
+      if (level === 'drive') {
+        data.drive = [];
+        continue;
+      }
       data[level] = course.goals.map((goal, i) => {
         const refs = course.readingRefs(level, i * 2 + 2);
         if (!refs.length) return null;
@@ -93,21 +127,21 @@ const topics = (() => {
   function pack(data) {
     const today = day();
     const tracks = {};
-    for (const level of levels.slice(1)) {
+    for (const level of courseIds.slice(1)) {
       const rows = data[level];
-      if (rows.length <= course.goals.length) continue;
+      if (rows.length <= reserved(level)) continue;
       const partial = {};
       let steps = '';
-      for (let i = course.goals.length; i < rows.length; i++) {
+      for (let i = reserved(level); i < rows.length; i++) {
         const row = rows[i];
         if (!row) { steps += '0'; continue; }
         const mask = row[0] === today ? row[1] : 0;
         const full = mask === (1 << paths[level].lessons[i].ids.length) - 1;
-        if (mask && !full) partial[i - course.goals.length] = mask;
+        if (mask && !full) partial[i - reserved(level)] = mask;
         steps += completed(level, i, data) + (full ? 3 : 0);
       }
       tracks[level] = { day: today, steps, partial };
-      data[level] = rows.slice(0, course.goals.length);
+      data[level] = rows.slice(0, reserved(level));
     }
     return { ...data, tracks };
   }
@@ -145,6 +179,7 @@ const topics = (() => {
 
   function questions(index, exercises, level = 'A1') {
     const lesson = path(level).lessons[index];
+    if (level === 'drive') return lesson.cards;
     if (level !== 'A1') {
       const byId = new Map(lesson.ids.map(id => [id, []]));
       for (const q of exercises[level]) byId.get(q.wordId)?.push(q);
@@ -192,7 +227,7 @@ const topics = (() => {
   }
 
   function forEachWord(data, visit) {
-    for (const level of levels) {
+    for (const level of courseIds) {
       data[level].forEach((row, i) => {
         if (!row) return;
         const ids = paths[level].lessons[i]?.ids || row[4].map(ref => ref.split(':')[0]);
@@ -255,5 +290,6 @@ const topics = (() => {
   }
   watchDay();
   return { load, path, questions, passage, completed, state, complete, pending, reviewed,
+    get drivingExercises() { return paths.drive.exercises; },
     get lessons() { return paths.A1.lessons; }, get themes() { return paths.A1.themes; } };
 })();

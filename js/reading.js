@@ -128,22 +128,6 @@ function buildPassage(passage, lesson, level, repeats) {
   return { text, tokens, offsets, expected };
 }
 
-// The Web Speech API provides names and locales, but no standard quality flag.
-function germanVoices(voices) {
-  function rank(voice) {
-    const name = voice.name + ' ' + voice.voiceURI;
-    let score = /^de[-_]DE/i.test(voice.lang) ? 40 : 0;
-    if (/premium|natural|neural|natürlich|wavenet|siri/i.test(name)) score += 30;
-    else if (/enhanced|erweitert|verbessert|покращен|улучшен/i.test(name)) score += 25;
-    else if (/google deutsch|google german/i.test(name)) score += 15;
-    // macOS may list character voices before its standard German reader.
-    else if (/^(anna|анна)(?:\s|$)/i.test(voice.name) || /[.-]anna(?:$|[.-])/i.test(voice.voiceURI)) score += 10;
-    else if (/compact|espeak|novelty/i.test(name)) score -= 10;
-    return score + Number(!!voice.default);
-  }
-  return voices.filter(v => /^de([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a));
-}
-
 // Keep short sentences together so the voice can phrase a thought naturally.
 // Split at speaker changes or before a chunk becomes too long for mobile TTS.
 function voicePhrases(text) {
@@ -295,7 +279,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     state.textContent = 'Не вдалося завантажити заняття. Оновіть сторінку.';
     return;
   }
-  byId('reader-level').textContent = step.level + ' · Крок 2 з 3';
+  byId('reader-level').textContent = courseLabel(step.level) + ' · Крок 2 з 3';
   byId('reading-title').textContent = lesson.title;
   byId('translation').hidden = !lesson.uk;
   byId('translation').querySelector('p').textContent = lesson.uk;

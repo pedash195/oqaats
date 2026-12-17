@@ -11,6 +11,7 @@ async function check() {
     accountUser: null, navigator: {}, document: { addEventListener() {} }, window: { setTimeout() {} },
     localStorage: { getItem(key) { return stored.get(key); } },
     fetch: async file => ({ ok: true, json: async () =>
+      file.includes('driving.json') ? require('../data/driving.json') :
       file.includes('routes.json') ? require('../data/routes.json') : catalog }),
     course: {
       refresh: async () => {},
@@ -149,6 +150,41 @@ async function check() {
   await topics.reviewed(new Set([last.ids[0]]));
   assert.equal(due().count, 0);
   assert.equal(topics.completed('B1', topics.path('B1').lessons.length - 1), 3);
+  // Driving has independent progress and no legacy slots. It shares the review gate.
+  const driving = topics.path('drive');
+  const allExercises = { ...exercises, drive: topics.drivingExercises };
+  const drivingIds = new Set();
+  assert.equal(driving.themes.length, 10);
+  assert.equal(driving.lessons.length, 30);
+  for (const [index, unit] of driving.lessons.entries()) {
+    assert(svg.includes('<view id="drive' + unit.art + '"'));
+    const cards = topics.questions(index, allExercises, 'drive');
+    const text = topics.passage(index, 'drive');
+    const targets = text.parts.filter(p => p.target);
+    assert.equal(cards.length, 6);
+    assert.equal(text.parts.map(p => p.de).join(''), cards.map(c => c.sentence).join(' '));
+    assert.equal(text.uk, cards.map(c => c.translation).join(' '));
+    for (const [i, card] of cards.entries()) {
+      assert(!drivingIds.has(card.wordId));
+      assert(!Object.values(exercises).some(list => list.some(q => q.wordId === card.wordId)));
+      drivingIds.add(card.wordId);
+      assert.equal(card.answer, targets[i].de);
+      assert.equal(new Set(card.hints).size, 4);
+      assert(card.hints.includes(card.answer));
+      assert(card.words.find(w => !w.de).uk && card.translation);
+      assert.equal(card.words.map(w => w.de || card.answer + w.after).join(' '), card.sentence);
+    }
+  }
+  assert.equal(drivingIds.size, 180);
+  for (const phase of [0, 1, 2]) await topics.complete({level: 'drive', index: 0, phase});
+  assert.equal(topics.completed('drive', 0), 3);
+  assert.equal(topics.completed('A2', 0), 2);
+  assert.equal(topics.pending(allExercises).count, 0);
+  records.tracks.drive.day--;
+  assert.equal(topics.pending(allExercises).count, 6);
+  await topics.reviewed(new Set(driving.lessons[0].ids));
+  assert.equal(topics.pending(allExercises).count, 0);
+  console.log('Driving lessons, translations and shared daily review passed');
   console.log(ids.length, 'A1 entries covered. Daily review checks passed.');
 }
 check().catch(error => { console.error(error); process.exitCode = 1; });

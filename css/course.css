@@ -80,8 +80,8 @@
 .quiz p { color: var(--muted); margin-top: 1.5rem; }
 .quiz #score { margin: 0 0 .8rem; color: var(--green); font-weight: 650; }
 #question { margin-top: .6rem; line-height: 1.25; font-size: clamp(1.5rem, 3.4vw, 2rem); letter-spacing: -.03em; overflow-wrap: anywhere; }
-#options, #level-options { display: grid; gap: .75rem; margin-block: 1.7rem 2rem; }
-#options button, #level-options button {
+#options { display: grid; gap: .75rem; margin-block: 1.7rem 2rem; }
+#options button {
   border: 2px solid var(--line);
   border-radius: .95rem;
   padding: .88rem 1rem;
@@ -92,7 +92,7 @@
   gap: .8rem;
   line-height: 1.35;
 }
-#options button::before, #level-options button::before {
+#options button::before {
   content: '';
   border-radius: 50%;
   border: 2px solid #bccfc6;
@@ -100,12 +100,12 @@
   height: 1rem;
   flex: none;
 }
-#options button[aria-pressed=true], #level-options button[aria-pressed=true] {
+#options button[aria-pressed=true] {
   background: var(--soft);
   border-color: var(--leaf);
   color: var(--green);
 }
-#options button[aria-pressed=true]::before, #level-options button[aria-pressed=true]::before {
+#options button[aria-pressed=true]::before {
   border-color: var(--leaf);
   background: var(--leaf);
   box-shadow: inset 0 0 0 3px white;
@@ -142,16 +142,16 @@
 .change-topic::after { content: ''; width: .43rem; height: .43rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 #topic-picker:hover .change-topic { background: #cef0db; }
 #topic-picker:focus-visible { outline-offset: -4px; }
-body:has(#topic-dialog[open]) { overflow: hidden; }
-#topic-dialog { margin: auto; width: min(60rem, 95vw); max-width: 96vw; max-height: 90dvh; padding: 0; border: 0; border-radius: 1.5rem; color: inherit; background: white; box-shadow: 0 1.5rem 5rem #092d2338; }
-#topic-dialog[open] { display: flex; flex-direction: column; }
-#topic-dialog::backdrop { background: rgb(9 39 35 / .55); backdrop-filter: blur(4px); }
-#topic-dialog header { display:flex; justify-content:space-between; align-items:center; padding: 1rem 1.5rem; border-bottom:1px solid var(--line); }
-#topic-heading { font-size: 1.5rem; }
-#close-topics { height: 2.75rem; width: 2.75rem; font-size: 1.75rem; line-height: 1; background: var(--soft); border-radius: 50%; }
+body:has(:is(#topic-dialog, #level-dialog)[open]) { overflow: hidden; }
+:is(#topic-dialog, #level-dialog) { margin: auto; width: min(60rem, 95vw); max-width: 96vw; max-height: 90dvh; padding: 0; border: 0; border-radius: 1.5rem; color: inherit; background: white; box-shadow: 0 1.5rem 5rem #092d2338; }
+:is(#topic-dialog, #level-dialog)[open] { display: flex; flex-direction: column; }
+:is(#topic-dialog, #level-dialog)::backdrop { background: rgb(9 39 35 / .55); backdrop-filter: blur(4px); }
+:is(#topic-dialog, #level-dialog) header { display:flex; justify-content:space-between; align-items:center; padding: 1rem 1.5rem; border-bottom:1px solid var(--line); }
+:is(#topic-heading, #level-heading) { font-size: 1.5rem; }
+:is(#close-topics, #close-levels) { height: 2.75rem; width: 2.75rem; font-size: 1.75rem; line-height: 1; background: var(--soft); border-radius: 50%; }
 #topic-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .85rem; padding: 1.3rem; overflow: auto; overscroll-behavior: contain; scroll-padding: .9rem; }
 #topic-grid button { display:flex; flex-direction:column; align-items:center; padding: .8rem .45rem; border: 1px solid var(--line); box-shadow: 0 3px #eff5f1; border-radius: 1.2rem; line-height: 1.24; }
-#topic-grid button:hover, #close-topics:hover { background:#f3fbf7; }
+#topic-grid button:hover, :is(#close-topics, #close-levels):hover { background:#f3fbf7; }
 #topic-grid button[aria-current] { border-color: var(--leaf); box-shadow: inset 0 0 0 1px var(--leaf); background: var(--soft); }
 #topic-grid img { width: 6rem; height: auto; margin-bottom: .35rem; }
 #topic-grid strong { font-size: .95rem; margin: auto 0; overflow-wrap: anywhere; }
@@ -182,8 +182,8 @@ body:has(#topic-dialog[open]) { overflow: hidden; }
   #topic-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:.65rem; padding:.85rem; }
   #topic-grid img { width:5.25rem; }
   #topic-grid strong { font-size:.88rem; }
-  #topic-dialog header { padding:.75rem 1rem; }
-  #topic-heading { font-size:1.25rem; }
+  :is(#topic-dialog, #level-dialog) header { padding:.75rem 1rem; }
+  :is(#topic-heading, #level-heading) { font-size:1.25rem; }
   #steps { padding:0 1rem; }
   #steps li { grid-template-columns: 1fr; gap:.65rem; padding:1rem 0; }
   .lesson-art img { width:5rem; }
@@ -304,4 +304,90 @@ body:has(#topic-dialog[open]) { overflow: hidden; }
   border-width: .55em 0 0 .8em;
   border-style: solid;
   border-color: #174c44 transparent transparent;
+}
+
+#level { flex: none; }
+#level:hover { background: #d7f0e2; }
+#level-dialog { width: min(45rem, 94vw); }
+#level-error:not(:empty) { padding: .5rem 1rem 1rem; color: #983b2d; }
+.level-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#level-options { padding: .5rem; margin: 1.25rem -.5rem; }
+.level-cards button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: .95rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 0 3px #eff5f1;
+  background: white;
+  line-height: 1.25;
+}
+.level-cards img { width: min(100%, 6.5rem); height: auto; margin-bottom: .45rem; }
+.level-cards strong { display: block; font-size: 1.36rem; letter-spacing: -.025em; }
+.level-cards span span { display: block; font-size: .9rem; margin-top: .18rem; font-weight: 580; }
+.level-cards small { display: block; font-size: .83rem; color: var(--muted); margin-top: .36rem; }
+.level-cards button[value="drive"] {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: 1.2rem;
+  text-align: left;
+  justify-content: start;
+  padding: .65rem 2rem .65rem 1.3rem;
+  background: #f6faf8;
+}
+.level-cards button[value="drive"] img { margin: 0; width: 6.5rem; }
+.level-cards button[value="drive"] strong { font-size: 1.15rem; }
+.level-cards button:hover { background: #f2fbf6; border-color: #9acfb7; }
+.level-cards button:is([aria-current=true],[aria-pressed=true]) {
+  border-color: var(--leaf);
+  box-shadow: inset 0 0 0 1px var(--leaf);
+  background: var(--soft);
+}
+.level-cards button:is([aria-current=true],[aria-pressed=true])::after {
+  content: "✓";
+  position: absolute;
+  top: .48rem;
+  right: .48rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: white;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: .86rem;
+}
+#exam-note p + p { margin-top: .6rem; }
+.drive-lines { grid-column: 1 / -1; min-width: 0; }
+.drive-lines summary { cursor: pointer; color: var(--green); font-size: .94rem; font-weight: 650; padding: .35rem 0; }
+.drive-lines > div { display: flex; align-items: center; justify-content: space-between; gap: .7rem; border-top: 1px solid var(--line); padding-block: .8rem; }
+.drive-lines b, .drive-lines span, .drive-lines small { display: block; overflow-wrap: anywhere; }
+.drive-lines b { font-weight: 580; margin: .15rem 0; }
+.drive-lines span { color: var(--muted); font-size: .94rem; }
+.drive-lines small { color: var(--green); font-weight: 550; }
+.drive-lines button { border-radius: 50%; width: 2.75rem; height: 2.75rem; background: var(--soft); color: var(--green); flex: none; }
+.drive-lines button:hover { background: #cdecd9; }
+@media (max-width: 40rem) {
+  .level-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; padding: .9rem; }
+  .level-cards button { padding: .7rem .22rem; }
+  .level-cards img { width: 5.2rem; margin-bottom: .15rem; }
+  .level-cards strong { font-size: 1.18rem; }
+  .level-cards span span { font-size: .83rem; }
+  .level-cards button[value="drive"] { gap: .7rem; padding-left: .6rem; }
+  .level-cards button[value="drive"] img { width: 25%; }
+  .level-cards button[value="drive"] strong { font-size: 1.02rem; }
+  .course-shell #level-heading { font-size: 1.14rem; }
+  .route-heading { gap: .45rem; flex-wrap: wrap; }
+  #level { padding: .55rem .65rem; }
 }

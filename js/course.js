@@ -47,7 +47,7 @@ const course = (() => {
     const params = new URLSearchParams(location.search);
     const level = params.get('level');
     const step = Number(params.get('step'));
-    if (!levels.includes(level) || !Number.isInteger(step) || step < 1) return null;
+    if (!courseIds.includes(level) || !Number.isInteger(step) || step < 1) return null;
     const index = Math.floor((step - 1) / 2);
     if (!topics.path(level).lessons[index]) return null;
     if (reading !== (step % 2 === 0) || params.get('review') === '1') return null;

@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#ffffff">
   <title>Головна · Німецька онлайн</title>
   <link rel="stylesheet" href="./css/site.css?v=path3">
-  <link rel="stylesheet" href="./css/course.css?v=routes1">
+  <link rel="stylesheet" href="./css/course.css?v=drive1">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
-  <script src="./js/progress.js?v=path3" defer></script>
-  <script src="./js/course.js?v=routes1" defer></script>
-  <script src="./js/topics.js?v=routes1" defer></script>
-  <script src="./js/site.js?v=routes1" defer></script>
-  <script src="./js/home.js?v=routes1" defer></script>
+  <script src="./js/progress.js?v=drive1" defer></script>
+  <script src="./js/course.js?v=drive1" defer></script>
+  <script src="./js/topics.js?v=drive1" defer></script>
+  <script src="./js/site.js?v=drive1" defer></script>
+  <script src="./js/home.js?v=drive1" defer></script>
 </head>
 <body class="page-index">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -31,13 +31,20 @@
   </header>
   <main id="main" class="course-shell">
     <p id="course-status" role="status">Завантажую заняття…</p>
+    <dialog id="level-dialog" aria-labelledby="level-heading">
+      <header><h2 id="level-heading">Оберіть рівень або курс</h2>
+        <button type="button" id="close-levels" aria-label="Закрити" autofocus>×</button>
+      </header>
+      <div id="level-grid" class="level-cards"></div>
+      <p id="level-error" role="alert"></p>
+    </dialog>
     <section id="welcome" class="welcome" hidden>
       <div>
         <h1 tabindex="-1">З якого рівня<br><span>почнемо?</span></h1>
         <p>Пройдіть короткий тест, щоб підібрати заняття з німецької саме для вас.</p>
         <div class="duration"><span class="clock" aria-hidden="true"></span>12 запитань · близько 4 хвилин</div>
         <button id="start-placement" class="primary forward">Розпочати тест</button>
-        <button id="manual" class="text-button">Обрати рівень самостійно</button>
+        <button id="manual" class="text-button">Обрати рівень або курс водіння</button>
       </div>
       <img src="./assets/berlin.svg" width="540" height="460" alt="">
     </section>
@@ -53,20 +60,20 @@
       <p id="score"></p>
       <h1 tabindex="-1">Ваш стартовий рівень</h1>
       <p>Це орієнтир за тестом на лексику, граматику й розуміння тексту. Рівень можна змінити в будь-який момент.</p>
-      <div id="level-options"></div>
+      <div id="level-options" class="level-cards"></div>
       <div class="bar"><button id="cancel" class="text-button">Назад</button><button id="accept" class="primary forward">До занять</button></div>
     </section>
     <section id="journey" hidden>
       <div class="bar route-heading">
         <h1 tabindex="-1">Мій маршрут</h1>
-        <select id="level" aria-label="Рівень німецької"></select>
+        <button type="button" class="change-topic" id="level" aria-haspopup="dialog" aria-controls="level-dialog"></button>
       </div>
       <div class="review-alert" id="review-alert" hidden><strong>Спершу завершіть повторення за сьогодні</strong><a id="review-now" class="primary forward">Повторити</a></div>
       <div class="dashboard">
         <section class="trail" aria-label="Заняття за порядком">
           <div class="trail-top">
             <div><h2 id="route-title"></h2><p id="route-count"></p></div>
-            <img src="./assets/berlin.svg" width="540" height="460" alt="">
+            <img id="route-picture" src="./assets/berlin.svg" width="540" height="460" alt="">
           </div>
           <div id="topic-nav" hidden>
             <button type="button" id="topic-picker" aria-haspopup="dialog" aria-controls="topic-dialog">
@@ -85,7 +92,7 @@
         </section>
         <aside>
           <section class="panel">
-            <h2>Прогрес рівня</h2>
+            <h2 id="stats-title">Прогрес рівня</h2>
             <div class="word-stats"><span class="ring"><span id="percent">—</span></span><p id="vocabulary">Завантажую слова…</p></div>
             <a id="practice-link" class="quiet-link">Вільне тренування</a>
           </section>
@@ -93,6 +100,12 @@
             <h2>Повторити сьогодні</h2>
             <p id="due" role="status"></p>
             <a id="review-link" class="primary" href="./test.html?review=1" hidden>Повторити слова</a>
+          </section>
+          <section id="exam-note" class="panel" hidden>
+            <h2>Про курс водіння</h2>
+            <p>Тренуйте німецьку для практичного іспиту категорії B у Німеччині. Почніть із коротких команд і переходьте до складних маршрутів.</p>
+            <p>Це навчальні приклади. Формулювання екзаменатора можуть відрізнятися. Займайтеся лише поза кермом.</p>
+            <a class="quiet-link" href="https://www.tuev-nord.de/de/dienstleistungen/fuehrerschein-und-fahrzeug/praktische-pruefung/">Про іспит на сайті TÜV NORD ↗</a>
           </section>
           <button id="retake" class="text-button">Визначити рівень ще раз</button>
         </aside>

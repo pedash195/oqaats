@@ -78,7 +78,7 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
 }
 
 (async () => {
-  const ranking = vm.runInNewContext(reader.slice(0, reader.indexOf('(async () => {')) + '\ngermanVoices');
+  const ranking = vm.runInNewContext(progress + '\ngermanVoices');
   const mac = ['Eddy', 'Flo', 'Анна'].map(name => ({lang: 'de-DE', name}));
   assert.equal(ranking(mac)[0].name, 'Анна');
   assert.equal(ranking([...mac, {lang: 'de-DE', name: 'Katrin (Enhanced)'}])[0].name, 'Katrin (Enhanced)');

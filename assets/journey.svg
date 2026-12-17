@@ -71,6 +71,18 @@
  <g id="factory"><rect x="16" y="-26" width="12" height="47" rx="2" fill="#a75536"/><path d="M-34 24V-6L-11-17V-6L12-17V-6L34-17V24Z" fill="#e86143"/><rect x="-26" y="1" width="10" height="12" rx="2" fill="#fffbec"/><rect x="-7" y="1" width="10" height="12" rx="2" fill="#fffbec"/><rect x="12" y="1" width="10" height="12" rx="2" fill="#fffbec"/></g>
  <g id="lens"><path d="M6 6L23 23" stroke="#26475b" stroke-width="9"/><circle cx="-5" cy="-5" r="20" fill="#174c44"/><circle cx="-5" cy="-5" r="15" fill="#c4f3f5"/><path d="M-14-5Q-14-13-6-14" stroke="#fffbec" stroke-width="4"/></g>
  <g id="trophy"><path d="M-15-15H-29Q-29 4-11 4M15-15H29Q29 4 11 4M0 5V20" stroke="#ffba36" stroke-width="5"/><path d="M-20-22H20Q19 10 0 10T-20-22" fill="#ffba36"/><rect x="-15" y="18" width="30" height="7" rx="2" fill="#26475b"/><text x="0" y="0" text-anchor="middle" fill="#a75536" font-family="Arial,sans-serif" font-weight="bold" font-size="19">1</text></g>
+<g id="turn"><circle r="19" fill="#2879a1" stroke="#fff" stroke-width="2"/><path d="M5 10V-2H-9m6-6-6 6 6 6" stroke="white" stroke-width="4"/></g>
+<g id="light"><rect x="-12" y="-25" width="24" height="51" rx="7" fill="#254757"/><circle cy="-15" r="6" fill="#ff7053"/><circle r="6" fill="#ffd158"/><circle cy="15" r="6" fill="#67d5a5"/></g>
+<g id="wheel"><circle r="22" stroke="#243f4e" stroke-width="6"/><path d="M-19-4L0 0 19-4M0 0V20" stroke="#243f4e" stroke-width="7"/><circle r="8" fill="#243f4e"/><circle r="4" fill="#95bebe"/></g>
+<g id="yield"><path d="M-22-16H22L0 22Z" stroke="#e15439" stroke-width="6" fill="white"/></g>
+<g id="parking"><rect x="-19" y="-21" width="38" height="42" rx="4" fill="#24689c" stroke="white" stroke-width="2"/><path d="M-6 11V-11H1A7 7 0 1 1 1 3H-6" stroke="white" stroke-width="5"/></g>
+<g id="motorway"><rect x="-22" y="-20" width="44" height="40" rx="4" fill="#236d97" stroke="white" stroke-width="2"/><path d="M-12 14-4-14M12 14 4-14M-15-2H15M-14 3V-2M14 3V-2" stroke="white" stroke-width="3"/></g>
+<g id="cone"><path d="M-15 17-3-18Q0-25 3-18L15 17Z" fill="#eb623c"/><path d="M-7-6H7L9 0H-9M-11 6H11L13 12H-13" fill="#fff"/><path d="M-18 17H18" stroke="#254757" stroke-width="5"/></g>
+<g id="caution"><path d="M-23 18H23L0-22Z" stroke="#e15439" stroke-width="5" fill="#fff"/><path d="M0-7V3M0 10V10.5" stroke="#254757" stroke-width="5"/></g>
+<g id="round"><circle r="21" stroke="white" stroke-width="2" fill="#2879a1"/><path id="arc" d="M14 0A14 14 0 0 0 0-14M3-17-1-14 3-10" stroke="white" stroke-width="2.5"/><use href="#arc" transform="rotate(120)"/><use href="#arc" transform="rotate(240)"/></g>
+<g id="headlamp"><path d="M0-18Q25-14 25 0T0 18Z" fill="#ffec96" stroke="#284654" stroke-width="4"/><path d="M-7-10-25-3M-7 0-25 7M-7 10-25 17" stroke="#f69a16" stroke-width="4"/></g>
+<g id="tire"><circle r="24" fill="#254251"/><circle r="15" fill="#e1edec"/><circle r="6" fill="#5a8e97"/><path d="M0-14V-6M0 14V6M-14 0H-6M14 0H6" stroke="#5a8e97" stroke-width="4"/></g>
+<g id="drop"><path d="M0-25Q-18-3-18 5a18 18 0 1 0 36 0Q18-3 0-25" fill="#2784ac"/><path d="M-10 5q0 8 8 10" stroke="#a9e3f0" stroke-width="4"/></g>
 </defs>
 <view id="lesson0" viewBox="0 0 120 108"/>
 <g transform="translate(0 0)"><g id="motif0"><use href="#base"/><use href="#pair"/></g><g transform="translate(3 9) rotate(-8) scale(1)"><path d="M6 0h39q6 0 6 6v14q0 6-6 6h-5l4 7-14-7H6q-6 0-6-6V6q0-6 6-6" fill="#174c44"/><text x="25.5" y="17" text-anchor="middle" fill="#fffbec" font-family="Arial,sans-serif" font-weight="bold" font-size="12.0">Hallo!</text></g></g>
@@ -428,4 +440,66 @@
 <use href="#motif74" x="480" y="1944"/>
 <view id="scene75" viewBox="600 1944 120 108"/>
 <use href="#motif75" x="600" y="1944"/>
+<view id="drive0" viewBox="0 2052 120 108"/>
+<g transform="translate(0 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#turn"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive1" viewBox="120 2052 120 108"/>
+<g transform="translate(120 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#light"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive2" viewBox="240 2052 120 108"/>
+<g transform="translate(240 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#phone"/></g><g transform="translate(49 65) scale(0.87)"><use href="#idcard"/></g></g>
+<view id="drive3" viewBox="360 2052 120 108"/>
+<g transform="translate(360 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#flag"/></g><g transform="translate(49 65) scale(0.87)"><use href="#idcard"/></g></g>
+<view id="drive4" viewBox="480 2052 120 108"/>
+<g transform="translate(480 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#key"/></g><g transform="translate(46 60) scale(0.94)"><use href="#wheel"/></g></g>
+<view id="drive5" viewBox="600 2052 120 108"/>
+<g transform="translate(600 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#lens"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive6" viewBox="720 2052 120 108"/>
+<g transform="translate(720 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#key"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive7" viewBox="840 2052 120 108"/>
+<g transform="translate(840 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#tire"/></g><g transform="translate(46 60) scale(0.94)"><use href="#wheel"/></g></g>
+<view id="drive8" viewBox="960 2052 120 108"/>
+<g transform="translate(960 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#wheel"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive9" viewBox="1080 2052 120 108"/>
+<g transform="translate(1080 2052)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#pin"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive10" viewBox="0 2160 120 108"/>
+<g transform="translate(0 2160)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#turn"/></g><g transform="translate(46 60) scale(0.94)"><use href="#light"/></g></g>
+<view id="drive11" viewBox="120 2160 120 108"/>
+<g transform="translate(120 2160)"><use href="#base"/><g transform="translate(46 60) scale(0.94)"><use href="#yield"/></g><g transform="translate(78 69) scale(0.6)"><use href="#car"/></g></g>
+<view id="drive12" viewBox="240 2160 120 108"/>
+<g transform="translate(240 2160)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#turn"/></g><g transform="translate(49 65) scale(0.87)"><use href="#bike"/></g></g>
+<view id="drive13" viewBox="360 2160 120 108"/>
+<g transform="translate(360 2160)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#light"/></g><g transform="translate(46 60) scale(0.94)"><use href="#train"/></g></g>
+<view id="drive14" viewBox="480 2160 120 108"/>
+<g transform="translate(480 2160)"><use href="#base"/><g transform="translate(46 60) scale(0.94)"><use href="#round"/></g><g transform="translate(78 69) scale(0.6)"><use href="#car"/></g></g>
+<view id="drive15" viewBox="600 2160 120 108"/>
+<g transform="translate(600 2160)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#parking"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive16" viewBox="720 2160 120 108"/>
+<g transform="translate(720 2160)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#cone"/></g><g transform="translate(46 60) scale(0.94)"><use href="#parking"/></g></g>
+<view id="drive17" viewBox="840 2160 120 108"/>
+<g transform="translate(840 2160)"><use href="#base"/><g transform="translate(46 60) scale(0.94)"><use href="#turn"/></g><g transform="translate(78 69) scale(0.6)"><use href="#car"/></g></g>
+<view id="drive18" viewBox="960 2160 120 108"/>
+<g transform="translate(960 2160)"><use href="#base"/><g transform="translate(44 49) scale(0.7)"><use href="#car"/></g><g transform="translate(78 69) scale(0.6)"><use href="#car"/></g></g>
+<view id="drive19" viewBox="1080 2160 120 108"/>
+<g transform="translate(1080 2160)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#caution"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive20" viewBox="0 2268 120 108"/>
+<g transform="translate(0 2268)"><use href="#base"/><g transform="translate(46 60) scale(0.94)"><use href="#motorway"/></g><g transform="translate(78 69) scale(0.6)"><use href="#car"/></g></g>
+<view id="drive21" viewBox="120 2268 120 108"/>
+<g transform="translate(120 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#light"/></g><g transform="translate(46 60) scale(0.94)"><use href="#headlamp"/></g></g>
+<view id="drive22" viewBox="240 2268 120 108"/>
+<g transform="translate(240 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#lens"/></g><g transform="translate(46 60) scale(0.94)"><use href="#tire"/></g></g>
+<view id="drive23" viewBox="360 2268 120 108"/>
+<g transform="translate(360 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#key"/></g><g transform="translate(46 60) scale(0.94)"><use href="#drop"/></g></g>
+<view id="drive24" viewBox="480 2268 120 108"/>
+<g transform="translate(480 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#cone"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive25" viewBox="600 2268 120 108"/>
+<g transform="translate(600 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#note"/></g><g transform="translate(46 60) scale(0.94)"><use href="#turn"/></g></g>
+<view id="drive26" viewBox="720 2268 120 108"/>
+<g transform="translate(720 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#caution"/></g><g transform="translate(46 60) scale(0.94)"><use href="#cone"/></g></g>
+<view id="drive27" viewBox="840 2268 120 108"/>
+<g transform="translate(840 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#flag"/></g><g transform="translate(52 64) scale(0.93)"><use href="#car"/></g></g>
+<view id="drive28" viewBox="960 2268 120 108"/>
+<g transform="translate(960 2268)"><use href="#base"/><g transform="translate(85 47) scale(0.65)"><use href="#turn"/></g><g transform="translate(46 60) scale(0.94)"><use href="#pin"/></g></g>
+<view id="drive29" viewBox="1080 2268 120 108"/>
+<g transform="translate(1080 2268)"><use href="#base"/><g transform="translate(46 60) scale(0.94)"><use href="#trophy"/></g><g transform="translate(78 69) scale(0.6)"><use href="#car"/></g></g>
+<view id="exam" viewBox="0 2376 120 108"/>
+<g transform="translate(0 2376)"><use href="#base"/><g transform="translate(88 49) scale(0.84)"><use href="#light"/></g><g transform="translate(54 63) scale(1)"><use href="#car"/></g><g transform="translate(2 10) rotate(-8)"><path d="M5 0h41q5 0 5 5v15q0 5-5 5h-6l4 7-14-7H5q-5 0-5-5V5Q0 0 5 0" fill="#154d42"/><text x="25" y="17" font-family="Arial,sans-serif" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">Los!</text></g></g>
 </svg>

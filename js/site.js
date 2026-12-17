@@ -185,6 +185,10 @@ async function updateLevelCards(catalog, cards) {
       const continueLink = card.querySelector('a');
       continueLink.href = due.count ? due.url : './test.html?level=' + card.dataset.level;
       continueLink.textContent = due.count ? 'Спочатку повторення' : 'Тренувати ' + card.dataset.level;
+      if (!due.count && card.dataset.level === 'drive') {
+        continueLink.href = './index.html?level=drive';
+        continueLink.textContent = 'До курсу';
+      }
       const words = [...new Set(exercises[card.dataset.level].map(question => question.wordId))];
       const learned = words.filter(word => readWord(word).stage === 'learned').length;
       const percent = words.length ? Math.round(learned / words.length * 100) : 0;
@@ -217,13 +221,14 @@ async function loadExercise() {
   const params = new URLSearchParams(location.search);
   const review = params.get('review') === '1';
   const requestedLevel = params.get('level');
-  const level = levels.includes(requestedLevel) ? requestedLevel : 'A1';
+  const level = courseIds.includes(requestedLevel) ? requestedLevel : 'A1';
   const loading = document.querySelector('#loading');
   const levelLink = document.querySelector('#test-level');
 
-  levelLink.textContent = level;
-  levelLink.setAttribute('aria-label', `Рівень ${level}. До всіх рівнів`);
-  document.title = review ? 'Повторення · Німецька онлайн' : `Тест ${level} · Німецька онлайн`;
+  levelLink.textContent = courseLabel(level);
+  if (!review) levelLink.href = './index.html?level=' + level;
+  levelLink.setAttribute('aria-label', `${courseLabel(level)}. До маршруту`);
+  document.title = review ? 'Повторення · Німецька онлайн' : `Тест ${courseLabel(level)} · Німецька онлайн`;
   if (review) {
     levelLink.textContent = '‹';
     levelLink.setAttribute('aria-label', 'До всіх рівнів');
@@ -321,7 +326,9 @@ function startPractice(questions, translations, loading, review, exercises) {
   const daily = new Set();
   if (topic) {
     document.querySelector('#exercise-title').textContent = topic.title;
-    document.querySelector('#review-home').href = './index.html?level=' + routeStep.level + '&topic=' + (topic.group + 1);
+    const back = './index.html?level=' + routeStep.level + '&topic=' + (topic.group + 1);
+    document.querySelector('#review-home').href = back;
+    document.querySelector('#test-level').href = back;
   }
   const accepted = [];
   if (routeStep) {

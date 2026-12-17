@@ -10,7 +10,7 @@
   let selected;
   let page = 0;
   let answers = [];
-  let testing = false;
+
 
 
   function show(screen, focus = true) {
@@ -23,6 +23,7 @@
   }
 
   function levelLabel(value) {
+    if (value === 'drive') return 'Водіння · Категорія B';
     return value + ' · ' + course.levelNames[levels.indexOf(value)];
   }
 
@@ -60,26 +61,21 @@
   }
 
   function displayResult() {
-    let recommended = level || 'A1';
-    if (testing) {
-      const scores = levels.map(() => 0);
-      materials.placement.forEach((question, index) => {
-        if (answers[index] === question.answer) scores[Math.floor(index / 3)]++;
-      });
-      // Move up after a perfect block or two solid blocks in a row.
-      let block = 0;
-      while (block < levels.length - 1) {
-        const ready = scores[block] === 3 || (scores[block] === 2 && scores[block + 1] >= 2);
-        if (!ready) break;
-        block++;
-      }
-      recommended = levels[block];
-      const count = scores.reduce((sum, score) => sum + score, 0);
-      byId('score').textContent = 'Правильних відповідей — ' + count + ' з ' + answers.length;
+    const scores = levels.map(() => 0);
+    materials.placement.forEach((question, index) => {
+      if (answers[index] === question.answer) scores[Math.floor(index / 3)]++;
+    });
+    // Move up after a perfect block or two solid blocks in a row.
+    let block = 0;
+    while (block < levels.length - 1) {
+      const ready = scores[block] === 3 || (scores[block] === 2 && scores[block + 1] >= 2);
+      if (!ready) break;
+      block++;
     }
-    byId('score').hidden = !testing;
-    byId('result').querySelector('h1').textContent = testing ? 'Радимо почати з ' + recommended : 'Оберіть рівень';
-    byId('result').querySelector('h1 + p').hidden = !testing;
+    const recommended = levels[block];
+    const count = scores.reduce((sum, score) => sum + score, 0);
+    byId('score').textContent = 'Правильних відповідей — ' + count + ' з ' + answers.length;
+    byId('result').querySelector('h1').textContent = 'Радимо почати з ' + recommended;
     selectLevel(recommended);
     show('result');
   }
@@ -91,14 +87,9 @@
   }
 
   byId('start-placement').onclick = () => {
-    testing = true;
     answers = [];
     page = 0;
     questionPage();
-  };
-  byId('manual').onclick = () => {
-    testing = false;
-    displayResult();
   };
   byId('skip').onclick = () => {
     answers[page] = null;
@@ -109,35 +100,76 @@
     if (page > 0) {
       page--;
       questionPage();
-    } else if (levels.includes(level)) dashboard();
+    } else if (courseIds.includes(level)) dashboard();
     else show('welcome');
   };
   byId('cancel').onclick = () => {
-    if (!testing) return show('welcome');
     page = materials.placement.length - 1;
     questionPage();
   };
   byId('retake').onclick = () => byId('start-placement').click();
 
   async function changeLevel(value) {
+    if (picker.disabled) return;
     picker.disabled = true;
+    for (const card of levelGrid.children) card.disabled = true;
     for (const button of byId('result').querySelectorAll('button')) button.disabled = true;
     try {
       await course.save('course_level', value);
+      if (levelDialog.open) levelDialog.close();
       level = value;
       group = defaultGroup();
       rememberGroup();
       dashboard();
     } catch {
-      if (level) picker.value = level;
-      course.notice('Не вдалося зберегти рівень. Перевірте з’єднання та повторіть спробу.');
+      const error = 'Не вдалося зберегти вибір. Перевірте з’єднання та повторіть спробу.';
+      if (levelDialog.open) byId('level-error').textContent = error;
+      else course.notice(error);
     } finally {
       picker.disabled = false;
+      for (const card of levelGrid.children) card.disabled = false;
       for (const button of byId('result').querySelectorAll('button')) button.disabled = false;
     }
   }
   byId('accept').onclick = () => changeLevel(selected);
-  picker.onchange = () => changeLevel(picker.value);
+  const levelDialog = byId('level-dialog');
+  const levelGrid = byId('level-grid');
+  const levelImages = {A1: 'lesson0', A2: 'lesson36', B1: 'lesson66', B2: 'lesson61', drive: 'exam'};
+
+  function levelCard(value) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.value = value;
+    const caption = document.createElement('span');
+    const title = document.createElement('strong');
+    title.textContent = value === 'drive' ? 'Практичний іспит з водіння' : value;
+    const detail = document.createElement('span');
+    detail.textContent = value === 'drive' ? 'Німеччина · Категорія B' : course.levelNames[levels.indexOf(value)];
+    const count = document.createElement('small');
+    count.textContent = 'Тем — ' + topics.path(value).themes.length;
+    caption.append(title, detail, count);
+    card.append(illustration(levelImages[value]), caption);
+    return card;
+  }
+
+  function openLevels() {
+    levelGrid.replaceChildren();
+    byId('level-error').textContent = '';
+    for (const value of courseIds) {
+      const card = levelCard(value);
+      if (value === level) card.setAttribute('aria-current', 'true');
+      card.onclick = () => {
+        if (value === level && course.read('course_level') === level) levelDialog.close();
+        else changeLevel(value);
+      };
+      levelGrid.append(card);
+    }
+    levelDialog.showModal();
+  }
+  picker.onclick = openLevels;
+  byId('manual').onclick = openLevels;
+  byId('close-levels').onclick = () => levelDialog.close();
+
 
   const topicPicker = byId('topic-picker');
   let group = 0;
@@ -167,7 +199,7 @@
   }
   function illustration(id) {
     const image = document.createElement('img');
-    image.src = './assets/journey.svg?v=routes1#' + id;
+    image.src = './assets/journey.svg?v=drive1#' + id;
     image.alt = '';
     image.width = 120;
     image.height = 108;
@@ -177,7 +209,7 @@
     const data = topics.state();
     grid.replaceChildren();
     const path = topics.path(level, data);
-    byId('topic-heading').textContent = 'Оберіть тему ' + level;
+    byId('topic-heading').textContent = level === 'drive' ? 'Теми курсу водіння' : 'Оберіть тему ' + level;
     path.themes.forEach((theme, i) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -187,7 +219,7 @@
       const progress = document.createElement('small');
       const done = path.lessons.filter((lesson, j) => lesson?.group === i && topics.completed(level, j, data) === 3);
       progress.textContent = 'Пройдено ' + done.length + ' з ' + theme.lessons.length;
-      button.append(illustration(level === 'A1' ? 'theme' + i : 'lesson' + theme.art), name, progress);
+      button.append(illustration(level === 'A1' ? 'theme' + i : (level === 'drive' ? 'drive' : 'lesson') + theme.art), name, progress);
       button.onclick = () => selectTopic(i);
       grid.append(button);
     });
@@ -195,15 +227,85 @@
     grid.children[group].scrollIntoView?.({block: 'nearest'});
   };
   byId('close-topics').onclick = () => dialog.close();
-  dialog.onclick = event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  levelDialog.onclick = dialog.onclick = event => {
+    const modal = event.currentTarget;
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
   };
   byId('prev-topic').onclick = () => selectTopic(group - 1);
   byId('next-topic').onclick = () => selectTopic(group + 1);
 
+  let activeAudio;
+  function stopAudio() {
+    if (!activeAudio) return;
+    activeAudio.button.textContent = '▶';
+    activeAudio = null;
+    window.speechSynthesis.cancel();
+  }
+  window.addEventListener('pagehide', stopAudio);
+
+  function phraseList(cards) {
+    const list = document.createElement('details');
+    list.className = 'drive-lines';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Слова й речення';
+    list.append(summary);
+    const synth = window.speechSynthesis;
+    const message = document.createElement('small');
+    message.setAttribute('role', 'status');
+    list.ontoggle = () => {
+      if (!list.open && activeAudio?.list === list) stopAudio();
+    };
+    for (const card of cards) {
+      const row = document.createElement('div');
+      const copy = document.createElement('div');
+      const phrase = document.createElement('b');
+      phrase.lang = 'de';
+      phrase.textContent = card.sentence;
+      const meaning = document.createElement('span');
+      meaning.textContent = card.translation;
+      const term = document.createElement('small');
+      term.textContent = card.answer + ' — ' + card.words.find(word => !word.de).uk;
+      copy.append(term, phrase, meaning);
+      row.append(copy);
+      if (synth && window.SpeechSynthesisUtterance) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Послухати або зупинити · ' + card.sentence);
+        button.textContent = '▶';
+        button.onclick = () => {
+          const playing = activeAudio?.button === button;
+          stopAudio();
+          if (playing) return;
+          const saved = readSaved('voice:' + (accountUser?.id || 'guest'), {});
+          const voices = germanVoices(synth.getVoices());
+          const voice = voices.find(v => (v.voiceURI || v.name) === saved.voice) || voices[0];
+          const line = new window.SpeechSynthesisUtterance(card.sentence);
+          line.lang = voice?.lang || 'de-DE';
+          if (voice) line.voice = voice;
+          line.rate = Number(saved.rate) || .96;
+          message.textContent = '';
+          activeAudio = { button, list, line };
+          button.textContent = '■';
+          line.onend = line.onerror = event => {
+            if (activeAudio?.line !== line) return;
+            activeAudio = null;
+            button.textContent = '▶';
+            if (event.error) message.textContent = 'Не вдалося озвучити речення. Перевірте німецький голос на пристрої.';
+          };
+          synth.speak(line);
+        };
+        row.append(button);
+      }
+      list.append(row);
+    }
+    list.append(message);
+    return list;
+  }
+
   function renderSteps(path, blocked, data) {
+    stopAudio();
     const steps = byId('steps');
     steps.replaceChildren();
     const labels = ['Тест із підказками', 'Читання вголос', 'Тест без підказок'];
@@ -229,7 +331,7 @@
         const bubble = document.createElement('span');
         bubble.textContent = lesson.label;
         bubble.lang = 'de';
-        scene.append(illustration('scene' + lesson.art), bubble);
+        scene.append(illustration((level === 'drive' ? 'drive' : 'scene') + lesson.art), bubble);
         intro.append(scene);
       } else {
         intro.append(illustration('lesson' + (lesson.art ?? index)));
@@ -260,6 +362,7 @@
         actions.append(link);
       }
       item.append(actions);
+      if (lesson.cards && !blocked) item.append(phraseList(lesson.cards));
       steps.append(item);
     }
     byId('route-count').textContent = completed === total * 3 ? 'Маршрут пройдено!' :
@@ -267,7 +370,12 @@
   }
 
   function dashboard(focus = true) {
-    picker.value = level;
+    const driving = level === 'drive';
+    picker.textContent = courseLabel(level);
+    picker.setAttribute('aria-label', courseLabel(level) + ' · Змінити рівень або курс');
+    byId('route-picture').src = driving ? './assets/journey.svg?v=drive1#exam' : './assets/berlin.svg';
+    byId('stats-title').textContent = driving ? 'Прогрес курсу' : 'Прогрес рівня';
+    byId('exam-note').hidden = !driving;
     const data = topics.state();
     const path = topics.path(level, data);
     const blocked = due.count > 0;
@@ -300,18 +408,15 @@
     try {
       [materials, exercises] = await Promise.all([course.load(), fetchExercises(), course.refresh(), topics.load(), accountReady]);
       due = topics.pending(exercises);
-      for (const value of levels) {
-        picker.add(new Option(value, value));
-        const button = document.createElement('button');
-        button.value = value;
-        button.textContent = levelLabel(value);
+      for (const value of courseIds) {
+        const button = levelCard(value);
         button.onclick = () => selectLevel(value);
         byId('level-options').append(button);
       }
       const params = new URLSearchParams(location.search);
       const requested = params.get('level');
-      level = levels.includes(requested) ? requested : course.read('course_level');
-      if (levels.includes(level)) {
+      level = courseIds.includes(requested) ? requested : course.read('course_level');
+      if (courseIds.includes(level)) {
         group = defaultGroup(Number(params.get('topic')) - 1);
         dashboard(false);
       } else show('welcome', false);
