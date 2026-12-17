@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#ffffff">
   <title>Читання вголос · Німецька онлайн</title>
   <link rel="stylesheet" href="./css/site.css?v=path3">
-  <link rel="stylesheet" href="./css/course.css?v=path3">
+  <link rel="stylesheet" href="./css/course.css?v=voice1">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
   <script src="./js/progress.js?v=path3" defer></script>
   <script src="./js/course.js?v=path3" defer></script>
   <script src="./js/topics.js?v=path3" defer></script>
   <script src="./js/site.js?v=path3" defer></script>
-  <script src="./js/reading.js?v=path3" defer></script>
+  <script src="./js/reading.js?v=voice1" defer></script>
 </head>
 <body class="page-reading">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -36,23 +36,30 @@
       <p id="sample-info" hidden>Це приклад для тренування. <a id="take-quiz">Пройдіть тест на слова</a>, щоб прочитати свої речення.</p>
       <div id="recall-tools" hidden>
         <button type="button" class="text-button" id="hide-targets" aria-pressed="false" aria-controls="passage">Приховати слова з тесту</button>
-        <span id="rounds" role="status"></span>
       </div>
-      <p id="passage" lang="de"></p>
+      <div id="reading-area">
+        <div class="bar"><strong id="rounds" role="status"></strong><span id="read-count"></span></div>
+        <progress id="read-progress" aria-label="Прочитано слів" value="0" max="1"></progress>
+        <p id="passage" lang="de" tabindex="0" role="region" aria-labelledby="reading-title"></p>
+        <div class="read-buttons">
+          <button id="listen" disabled type="button" aria-controls="passage">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+            <span>Послухати</span>
+          </button>
+          <button id="mic" class="primary" disabled>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+            <span>Увімкнути мікрофон</span>
+          </button>
+        </div>
+        <p id="mic-state" role="status">Завантажую текст…</p>
+        <p id="voice-state" role="status"></p>
+        <button id="restart" class="text-button" hidden>Почати поточний повтор заново</button>
+        <p id="course-status" role="status"></p>
+        <div id="finished" hidden><a class="primary" href="./index.html">До маршруту</a></div>
+      </div>
       <details hidden id="translation"><summary>Показати переклад</summary><p></p></details>
-      <div class="bar"><span id="mic-state" role="status">Завантажую текст…</span><strong id="read-count"></strong></div>
-      <progress id="read-progress" aria-label="Розпізнано слів" value="0" max="1"></progress>
-      <div class="read-buttons">
-        <button id="mic" class="primary" disabled>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
-          <span>Увімкнути мікрофон</span>
-        </button>
-        <button id="restart" class="text-button" hidden>Прочитати заново</button>
-      </div>
-      <p id="mic-help">Читайте текст німецькою. Збіги підсвітяться зеленим. Для завершення прочитайте до кінця зі збігом щонайменше 80% слів.</p>
+      <p id="mic-help">Читайте без зупинок між повторами. У кожному потрібно дійти до кінця й прочитати щонайменше 80% слів правильно.</p>
       <p class="mic-info">Браузер може передавати голос службі розпізнавання мовлення. Сайт зберігає лише результат заняття. <a href="./privacy.html">Докладніше</a></p>
-      <p id="course-status" role="status"></p>
-      <div id="finished" hidden><a class="primary" href="./index.html">До маршруту</a></div>
       <details id="credits" hidden>
         <summary>Джерела речень</summary>
         <p>Tatoeba · <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a></p>

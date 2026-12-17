@@ -46,7 +46,8 @@
         <label for="guided-target">Правильних поспіль із варіантами</label>
         <input id="guided-target" type="number" min="1" max="100" step="1" value="10" required>
         <label for="recall-target">Правильних поспіль без варіантів</label>
-        <input id="recall-target" type="number" min="1" max="100" step="1" value="10" required>
+        <input id="recall-target" type="number" min="1" max="100" step="1" value="10" required aria-describedby="reading-setting">
+        <small id="reading-setting">Це число також визначає, скільки разів поспіль потрібно прочитати кожен текст уголос.</small>
         <button class="primary" type="submit">Зберегти налаштування</button>
         <p id="settings-feedback" class="feedback" role="status"></p>
       </form>
