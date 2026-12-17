@@ -349,7 +349,7 @@ function startPractice(questions, translations, loading, review, exercises) {
   let question;
   let stage;
   let submitted = false;
-  let reviewed = 0;
+  let reviewMissed = false;
   let reviewCorrect = 0;
 
   function showNext(previousFeedback = '') {
@@ -361,7 +361,7 @@ function startPractice(questions, translations, loading, review, exercises) {
       exercise.hidden = true;
       progress.hidden = true;
       loading.textContent = review
-        ? (questions.length ? `Повторення завершено. Правильно: ${reviewCorrect} з ${reviewed}.` : 'Зараз немає слів до повторення.')
+        ? (questions.length ? `Повторення завершено. З першої спроби — ${reviewCorrect} з ${questions.length}.` : 'Зараз немає слів до повторення.')
         : 'Усі слова цього рівня вивчено.';
       if (routeStep) {
         stepCount.hidden = true;
@@ -403,6 +403,7 @@ function startPractice(questions, translations, loading, review, exercises) {
     const current = readWord(question.wordId);
     stage = current.stage;
     if (review) {
+      reviewMissed = false;
       const meter = document.querySelector('#test-meter');
       meter.setAttribute('aria-label', 'Прогрес заняття з повторення');
       meter.max = questions.length;
@@ -446,7 +447,7 @@ function startPractice(questions, translations, loading, review, exercises) {
 
     submitted = false;
     feedback.textContent = previousFeedback;
-    nextButton.textContent = review && reviewIndex === questions.length ? 'Завершити повторення' : 'Наступне завдання';
+    nextButton.textContent = 'Наступне завдання';
     nextButton.hidden = true;
     checkButton.hidden = false;
     checkButton.disabled = false;
@@ -455,6 +456,13 @@ function startPractice(questions, translations, loading, review, exercises) {
     loading.hidden = true;
     answer.focus();
   }
+
+  answer.addEventListener('input', () => {
+    if (!review || answer.dataset.result !== 'incorrect') return;
+    delete answer.dataset.result;
+    answer.removeAttribute('aria-invalid');
+    feedback.textContent = '';
+  });
 
   answer.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.isComposing) return;
@@ -474,6 +482,19 @@ function startPractice(questions, translations, loading, review, exercises) {
     const match = scoreAnswer(question, answer.value);
     const correct = Boolean(match);
     const autoAdvance = correct && (match.typoIndex ?? -1) === -1;
+    if (review && !autoAdvance) {
+      // Keep the word due even if the learner leaves before correcting it.
+      reviewMissed = true;
+      answer.dataset.result = 'incorrect';
+      answer.setAttribute('aria-invalid', 'true');
+      feedback.textContent = `Правильна відповідь — ${question.answer}. Впишіть її ще раз.`;
+      answer.focus();
+      answer.select();
+      return;
+    }
+
+    // A correction completes the card, but only unaided recall earns a longer interval.
+    const firstTry = correct && !reviewMissed;
     submitted = true;
     if (autoAdvance) {
       answer.dataset.result = 'correct';
@@ -488,12 +509,12 @@ function startPractice(questions, translations, loading, review, exercises) {
     try {
       if (stage === 'learned') {
         result = review && reviewIsDue(readStoredWord(question.wordId), Date.now())
-          ? await saveReview(question.wordId, correct) : { stage, streak: 0 };
+          ? await saveReview(question.wordId, firstTry) : { stage, streak: 0 };
       } else if (routeStep?.phase === 0 && stage === 'recall') {
         // A guided replay cannot earn or reset an independent recall streak.
         result = { stage };
       } else {
-        result = await saveAttempt(question.wordId, stage, correct);
+        result = await saveAttempt(question.wordId, stage, firstTry);
       }
       if (result && review) daily.add(question.wordId);
     } catch {
@@ -507,8 +528,7 @@ function startPractice(questions, translations, loading, review, exercises) {
 
     if (routeStep && (!correct || !result)) pending.push(question);
     if (review && result) {
-      reviewed++;
-      if (correct) reviewCorrect++;
+      if (firstTry) reviewCorrect++;
       document.querySelector('#test-meter').value = reviewIndex;
     }
 
@@ -556,8 +576,6 @@ function startPractice(questions, translations, loading, review, exercises) {
       answer.setAttribute('aria-invalid', 'true');
       if (!result) {
         feedback.textContent = `Правильна відповідь — ${question.answer}. Прогрес уже оновлено.`;
-      } else if (review) {
-        feedback.textContent = 'Правильна відповідь — ' + question.answer + '.';
       } else if (routeStep) {
         for (const hint of hintList.children) {
           if (hint.textContent === question.answer) hint.classList.add('hint-correct');
@@ -578,7 +596,7 @@ function startPractice(questions, translations, loading, review, exercises) {
     nextButton.focus();
   });
 
-  nextButton.addEventListener('click', () => showNext());
+  if (!review) nextButton.addEventListener('click', () => showNext());
 
   showNext();
 }
