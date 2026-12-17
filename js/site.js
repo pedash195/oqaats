@@ -317,9 +317,39 @@ function createPracticeQueue(questions) {
   };
 }
 
+// Draw every illustration once per round, including across a reshuffle.
+function illustrationDeck(ids) {
+  let queue = [];
+  let previous;
+  return () => {
+    if (!queue.length) {
+      queue = shuffle(ids);
+      if (queue[0] === previous && queue.length > 1) {
+        [queue[0], queue[1]] = [queue[1], queue[0]];
+      }
+    }
+    previous = queue.shift();
+    return previous;
+  };
+}
+
+function dialoguePlaces(theme) {
+  if (/транспорт|дорог|рух,/i.test(theme)) return ['traffic', 'tram', 'highway', 'night'];
+  if (/подорож|країни|погода|природа|пори року/i.test(theme)) return ['lake', 'alps', 'garden', 'tram', 'park'];
+  if (/освіта|робота|наука|документи/i.test(theme)) return ['books', 'cafe', 'park', 'tram'];
+  if (/їжа|покупки|дозвілля/i.test(theme)) return ['cafe', 'garden', 'park', 'night'];
+  return ['park', 'books', 'cafe', 'garden', 'lake', 'tram', 'night', 'alps'];
+}
+
 function startPractice(questions, translations, loading, review, exercises) {
   const routeStep = typeof course === 'undefined' ? null : course.currentStep(false);
-  const topic = routeStep && topics.path(routeStep.level).lessons[routeStep.index];
+  const path = routeStep && topics.path(routeStep.level);
+  const topic = path && path.lessons[routeStep.index];
+  const speaker = illustrationDeck(['max', 'anna', 'leo', 'mira', 'felix', 'otto',
+    'lina', 'jonas', 'ella', 'paul', 'sam', 'sara']);
+  const place = illustrationDeck(dialoguePlaces(topic ? path.themes[topic.group].title : ''));
+  const drivingPlace = illustrationDeck(['traffic', 'highway', 'tram', 'night']);
+  const artwork = './assets/dialogue-scenes.svg#';
   const goal = questions.length;
   const pending = routeStep ? questions.slice() : [];
   const daily = new Set();
@@ -428,6 +458,10 @@ function startPractice(questions, translations, loading, review, exercises) {
       return;
     }
 
+    // Choose once per new card. Reviewing a mistake keeps the same speaker.
+    const scene = question.wordId.startsWith('drive_') ? drivingPlace() : place();
+    document.querySelector('#dialogue-place').setAttribute('href', artwork + scene);
+    document.querySelector('#dialogue-speaker').setAttribute('href', artwork + speaker());
     const current = readWord(question.wordId);
     stage = current.stage;
     if (review) {

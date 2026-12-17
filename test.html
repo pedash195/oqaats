@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Тест · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=dialog1">
+  <link rel="stylesheet" href="./css/site.css?v=dialog2">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
   <script src="./js/progress.js?v=drive1" defer></script>
   <script src="./js/course.js?v=drive1" defer></script>
   <script src="./js/topics.js?v=drive1" defer></script>
-  <script src="./js/site.js?v=dialog1" defer></script>
+  <script src="./js/site.js?v=dialog2" defer></script>
 </head>
 <body class="page-test">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -48,7 +48,10 @@
       <noscript>Для перегляду завдання потрібен JavaScript.</noscript>
       <form id="exercise" hidden>
         <div class="dialogue" aria-live="polite">
-          <img src="./assets/dialogue.svg" alt="" width="218" height="162">
+          <svg class="portrait" viewBox="0 0 218 162" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <use id="dialogue-place"></use>
+            <use id="dialogue-speaker"></use>
+          </svg>
           <svg aria-hidden="true" viewBox="0 0 100 44"><path d="M0 44q13-19 32-12 11-23 32-12Q78 0 100 4v40" fill="#76c4a4"/><path d="M35 44q8-11 30-7 12-17 35-13v20" fill="#33906c"/></svg>
           <div class="speech">
             <span id="instruction"></span>

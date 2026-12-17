@@ -295,8 +295,8 @@ dd { margin: 0; }
   min-height: 9.7rem;
   padding: .9rem 1.4rem .9rem 31%;
 }
-.dialogue img { position: absolute; height: 100%; width: 33%; object-fit: contain; object-position: bottom; left: 0; bottom: 0; z-index: -1; }
-.dialogue > svg { position: absolute; bottom: 0; right: 0; width: 19%; z-index: -2; }
+.dialogue .portrait { position: absolute; height: 100%; width: 33%; left: 0; bottom: 0; z-index: -1; }
+.dialogue > svg:not(.portrait) { position: absolute; bottom: 0; right: 0; width: 19%; z-index: -2; }
 .speech { position: relative; flex: 1; min-width: 0; background: white; border-radius: 1.25rem; padding: 1.1rem 1.25rem; box-shadow: 0 3px 0 #184e3512; }
 .speech::before {
   content: "";
@@ -369,7 +369,7 @@ dd { margin: 0; }
 @media (max-width: 32rem) {
   .exercise-heading { padding-block: .85rem; }
   .dialogue { min-height: 8rem; padding: .85rem .75rem .85rem 34%; }
-  .dialogue img { width: 39%; left: -3%; }
+  .dialogue .portrait { width: 39%; left: -3%; }
   .speech { padding: .8rem; border-radius: 1rem; }
   #instruction { font-size: .75rem; }
   .exercise-body { padding-block: 1.1rem 1.3rem; }

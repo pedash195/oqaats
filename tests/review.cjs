@@ -60,7 +60,7 @@ async function start(route = null) {
     store.clear();
   }
   for (const name of route ? ['progress', 'topics', 'site'] : ['progress', 'site']) {
-    if (name === 'site') vm.runInContext('shuffle = items => items', ctx);
+    if (name === 'site') vm.runInContext('shuffle = items => items.slice()', ctx);
     vm.runInContext(fs.readFileSync(require.resolve('../js/' + name + '.js'), 'utf8'), ctx);
   }
   await new Promise(resolve => setImmediate(resolve));
@@ -78,13 +78,14 @@ async function start(route = null) {
     field.handlers.keydown({key:'Enter', preventDefault() {}});
     return form.saving;
   }
-  return {el, field, form, type, meter, read, questions, focused: () => focused, completion: () => completed};
+  return {el, field, form, type, meter, read, questions, ctx, focused: () => focused, completion: () => completed};
 }
 
 async function check() {
   const {el, field, form, type, meter, read, questions, focused, completion} = await start();
   assert.equal(el('#hints-block').hidden, true);
   const first = el('#sentence-translation').textContent;
+  const portrait = el('#dialogue-speaker').attributes.href;
   for (const value of ['Auto', 'Bahnhef', 'Auto']) {
     await type(value, true);
     assert.equal(field.selection, value);
@@ -95,12 +96,14 @@ async function check() {
     assert.equal(el('#next-question').hidden, true);
     assert.equal(el('#check-answer').disabled, false);
     assert.equal(el('#sentence-translation').textContent, first);
+    assert.equal(el('#dialogue-speaker').attributes.href, portrait);
     assert.match(el('#exercise-feedback').textContent, /Bahnhof/);
     assert.equal(meter.value, 0);
     assert.equal(read('Bahnhof').reviewDueAt, undefined);
     assert.equal(completion(), undefined);
   }
   await type('bahnhof');
+  assert.notEqual(el('#dialogue-speaker').attributes.href, portrait);
   assert.equal(meter.value, 1);
   assert.equal(read('Bahnhof').reviewStep, 0);
   assert(Math.abs(Date.parse(read('Bahnhof').reviewDueAt) - Date.now() - 86400000) < 5000);
@@ -121,7 +124,19 @@ async function check() {
 
 async function dialogue() {
   const route = {level:'A1', index:0, phase:0};
-  const {el, field, form, type, meter, focused, completion} = await start(route);
+  const {el, field, form, type, meter, focused, completion, ctx} = await start(route);
+  const portraits = new Set();
+  const places = new Set();
+  const art = fs.readFileSync(require.resolve('../assets/dialogue-scenes.svg'), 'utf8');
+  function recordArt() {
+    for (const [id, seen] of [['#dialogue-speaker', portraits], ['#dialogue-place', places]]) {
+      const [file, name] = el(id).attributes.href.split('#');
+      assert.equal(file, './assets/dialogue-scenes.svg');
+      assert.ok(art.includes('id="' + name + '"'), name);
+      seen.add(name);
+    }
+  }
+  recordArt();
   const toggle = el('#toggle-hints');
   const hints = el('#hints');
   const segments = el('#test-segments').children;
@@ -134,23 +149,29 @@ async function dialogue() {
   assert.equal(hints.hidden, true);
   assert.equal(toggle.attributes['aria-expanded'], 'false');
   await type('hallo', true);
+  recordArt();
   assert.equal(hints.hidden, true);
   assert.equal(segments[0].className, 'done');
   toggle.handlers.click();
   assert.equal(hints.hidden, false);
   await type('ich heiße');
+  recordArt();
   assert.equal(el('#sentence-translation').textContent, 'Звідки ти родом?');
   assert.equal(el('#sentence').hidden, true);
   assert.equal(el('#sentence').children.length, 0);
   assert.equal(el('#test-streak').textContent, '3 з 5');
   assert.equal(focused(), field);
   await type('woher kommst du?', true);
+  recordArt();
   assert.equal(el('#sentence').hidden, false);
   assert.equal(el('#sentence-translation').textContent, 'Я з України.');
   await type('Ich kamme aus');
   assert.equal(field.following.children[1].textContent, 'a');
   assert.equal(meter.value, 4);
   el('#next-question').handlers.click();
+  recordArt();
+  assert.equal(portraits.size, 5);
+  assert.equal(places.size, 5);
   await type('falsch');
   el('#next-question').handlers.click();
   assert.equal(meter.value, 4);
@@ -162,6 +183,13 @@ async function dialogue() {
   const recall = await start({...route, phase:2});
   assert.equal(recall.el('#hints-block').hidden, true);
   assert.equal(recall.el('#hints').children.length, 0);
+  const draw = vm.runInContext("shuffle = xs => xs.slice().reverse(); illustrationDeck(['a','b','c'])", ctx);
+  const round = () => Array.from({length:3}, () => draw());
+  const one = round();
+  vm.runInContext("shuffle = xs => xs.slice()", ctx);
+  const two = round();
+  assert.notEqual(one[2], two[0]);
+  assert.equal(new Set(two).size, 3);
   console.log('Dialogue prompts, hint visibility, Enter, typo, retry and lesson completion passed');
 }
 check().then(dialogue).catch(error => { console.error(error); process.exitCode = 1; });
