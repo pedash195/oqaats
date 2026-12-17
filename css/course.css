@@ -223,6 +223,26 @@ body:has(#topic-dialog[open]) { overflow: hidden; }
 .reader details { margin-bottom: 1.65rem; }
 .reader summary { color: var(--green); cursor: pointer; font-weight: 600; width: fit-content; }
 .reader details p { margin-top: .65rem; }
+.reader #voice-settings { margin-bottom: .75rem; }
+.voice-options {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(9rem, 1fr);
+  gap: .75rem;
+  margin-top: .75rem;
+  color: var(--muted);
+}
+.voice-options select {
+  display: block;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .5rem;
+  margin-top: .25rem;
+  background: white;
+  border: 1px solid #b1dac5;
+  border-radius: .75rem;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
 #read-count { white-space: nowrap; }
 .read-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
 .read-buttons button { flex: 1 1 auto; min-height: 3rem; }
@@ -259,5 +279,6 @@ body:has(#topic-dialog[open]) { overflow: hidden; }
   .reader .bar { gap: .4rem; }
   .reader .primary { width: 100%; }
   .read-buttons { justify-content: center; }
+  .voice-options { grid-template-columns: minmax(0, 1fr); }
   #passage { margin-top: 1.1rem; }
 }

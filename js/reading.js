@@ -136,6 +136,36 @@ function buildPassage(passage, lesson, level, repeats) {
   return { text, tokens, offsets, expected };
 }
 
+// The Web Speech API provides names and locales, but no standard quality flag.
+function germanVoices(voices) {
+  function rank(voice) {
+    const name = voice.name + ' ' + voice.voiceURI;
+    let score = /^de[-_]DE/i.test(voice.lang) ? 40 : 0;
+    if (/premium|natural|neural|natürlich|wavenet|siri/i.test(name)) score += 30;
+    else if (/enhanced|erweitert|verbessert|покращен|улучшен/i.test(name)) score += 25;
+    else if (/google deutsch|google german/i.test(name)) score += 15;
+    else if (/compact|espeak|novelty/i.test(name)) score -= 10;
+    return score + Number(!!voice.default);
+  }
+  return voices.filter(v => /^de([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a));
+}
+
+// Keep short sentences together so the voice can phrase a thought naturally.
+// Split at speaker changes or before a chunk becomes too long for mobile TTS.
+function voicePhrases(text) {
+  const phrases = [];
+  for (const match of text.matchAll(/\S.*?(?:[.!?]+[“”»"]*(?=\s|$)|$)/gu)) {
+    const last = phrases.at(-1);
+    const { 0: sentence, index } = match;
+    if (last && !sentence.startsWith('—') && index + sentence.length - last.index <= 120) {
+      last.text = text.slice(last.index, index + sentence.length);
+    } else {
+      phrases.push({ text: sentence, index });
+    }
+  }
+  return phrases;
+}
+
 // Speak a single model reading, in short phrases for mobile speech engines.
 // Playback never feeds the learner's transcript or changes the score.
 function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, follow }) {
@@ -147,7 +177,31 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     status.textContent = 'У цьому браузері озвучка недоступна.';
     return;
   }
-  const phrases = [...text.matchAll(/\S.*?(?:[.!?]+[“”»"]*(?=\s|$)|$)/gu)];
+  const phrases = voicePhrases(text);
+  const choice = document.getElementById('voice-choice');
+  const rate = document.getElementById('voice-rate');
+  const key = 'voice:' + (accountUser?.id || 'guest');
+  const saved = readSaved(key, {});
+  let preferred = saved.voice;
+  rate.value = ['0.8', '0.96', '1.1'].includes(saved.rate) ? saved.rate : '0.96';
+  const id = v => v.voiceURI || v.name;
+  function refreshVoices() {
+    const voices = germanVoices(synth.getVoices());
+    const auto = voices[0]?.name ? 'Автоматично · ' + voices[0].name : 'Автоматично';
+    choice.replaceChildren(new Option(auto, ''), ...voices.map(v => new Option(v.name + ' · ' + v.lang, id(v))));
+    choice.value = voices.some(v => id(v) === preferred) ? preferred : '';
+  }
+  function remember() {
+    stop();
+    preferred = choice.value;
+    try {
+      localStorage.setItem(progressKey + key, JSON.stringify({ voice: preferred, rate: rate.value }));
+    } catch { /* Playback is available even if device storage is disabled. */ }
+  }
+  refreshVoices();
+  synth.addEventListener?.('voiceschanged', refreshVoices);
+  choice.onchange = rate.onchange = remember;
+  document.getElementById('voice-settings').hidden = false;
   let active, marked;
   function stop(message = '') {
     if (!active) return;
@@ -166,7 +220,8 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
   listen.onclick = () => {
     if (active) return stop();
     const voices = synth.getVoices();
-    const voice = voices.find(v => /^de[-_]DE$/i.test(v.lang)) || voices.find(v => /^de([-_]|$)/i.test(v.lang));
+    const german = germanVoices(voices);
+    const voice = german.find(v => id(v) === preferred) || german[0];
     if (voices.length && !voice) {
       status.textContent = 'Додайте німецький голос у налаштуваннях пристрою й повторіть спробу.';
       return;
@@ -179,14 +234,14 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     listen.querySelector('span').textContent = 'Зупинити озвучку';
     document.getElementById('mic-state').hidden = true;
     status.textContent = 'Зразок вимови · одне прочитання';
-    function play(index) {
+    function play(index, speaker = voice) {
       const phrase = phrases[index];
       if (!phrase) return stop();
-      const utterance = new window.SpeechSynthesisUtterance(phrase[0]);
+      const utterance = new window.SpeechSynthesisUtterance(phrase.text);
       active = utterance;
-      utterance.lang = voice?.lang || 'de-DE';
-      if (voice) utterance.voice = voice;
-      utterance.rate = 0.9;
+      utterance.lang = speaker?.lang || 'de-DE';
+      if (speaker) utterance.voice = speaker;
+      utterance.rate = Number(rate.value);
       function highlight(position) {
         if (active !== utterance) return;
         const word = offsets.findIndex(at => at >= phrase.index + position);
@@ -200,8 +255,15 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
       utterance.onboundary = event => {
         if (event.name !== 'sentence') highlight(event.charIndex);
       };
-      utterance.onend = () => { if (active === utterance) play(index + 1); };
-      utterance.onerror = () => { if (active === utterance) stop(failure); };
+      utterance.onend = () => { if (active === utterance) play(index + 1, speaker); };
+      utterance.onerror = () => {
+        if (active !== utterance) return;
+        const fallback = german.find(v => v.localService && v !== speaker);
+        if (speaker === voice && fallback) {
+          status.textContent = 'Обраний голос недоступний. Читає ' + fallback.name + '.';
+          play(index, fallback);
+        } else stop(failure);
+      };
       try {
         synth.speak(utterance);
       } catch {
@@ -262,6 +324,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
   const model = buildPassage(passage, lesson, step.level, repeats);
   const { tokens, expected } = model;
   const size = expected.length;
+  const requiredMatches = Math.ceil(size / 2);
   const total = tokens.length;
   const listen = byId('listen');
   const hideTargets = byId('hide-targets');
@@ -317,7 +380,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
   const saved = readSaved(checkpoint, null);
   if (saved?.text === model.text && Array.isArray(saved.passed) && saved.passed.length < repeats &&
       saved.passed.every(bits => typeof bits === 'string' && bits.length === size &&
-        /^[01]+$/.test(bits) && bits.replaceAll('0', '').length >= size * .8)) {
+        /^[01]+$/.test(bits) && bits.replaceAll('0', '').length >= requiredMatches)) {
     passed = saved.passed;
     passed.forEach((bits, i) => color(i * size, [...bits].map(Number), size));
   }
@@ -332,7 +395,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
       color(position, result.matches, result.end);
       painted = position + size;
       position += result.end;
-      if (failed || result.end < size || result.count < size * .8 || !result.consumed) break;
+      if (failed || result.end < size || result.count < requiredMatches || !result.consumed) break;
       preview = preview.slice(result.consumed);
     }
     // Clear later highlights when the recognizer revises a multi-pass preview.
@@ -357,7 +420,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
         failed = pending.length >= size * 2;
         break;
       }
-      if (result.count < size * .8 || !result.consumed) {
+      if (result.count < requiredMatches || !result.consumed) {
         failed = true;
         break;
       }
@@ -413,7 +476,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
       });
     } else if (failed) {
       state.textContent = 'Повтор ' + (passed.length + 1) + ' не зараховано. Спробуйте ще раз.';
-      help.textContent = 'Потрібно щонайменше 80% збігів. Попередні повтори збережено.';
+      help.textContent = 'Потрібно щонайменше 50% збігів (' + requiredMatches + ' із ' + size + '). Попередні повтори збережено.';
     } else {
       const started = pending.length || passed.length;
       state.textContent = message || (started ? 'Пауза. Продовжуйте з виділеного слова.' : 'Послухайте зразок або почніть читати вголос.');

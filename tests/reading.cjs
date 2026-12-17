@@ -20,6 +20,7 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
     children = [];
     classList = { add() {}, remove() {}, toggle() {} };
     append(child) { this.children.push(child); }
+    replaceChildren(...children) { this.children = children; }
     querySelector() { return this.child ??= new Element(); }
     scrollIntoView() {}
     scrollTop = 0;
@@ -46,6 +47,7 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
   };
   if (!user) localStorage.setItem('oqaats:v1:targets', JSON.stringify({guided: 1, recall}));
   const context = vm.createContext({
+    Option: class { constructor(text, value) { this.text = text; this.value = value; } },
     localStorage, accountUser: user && {id: user}, accountTargets: {guided: 1, recall},
     accountReady: Promise.resolve(), fetch: async () => ({ok:true, json:async () => ({})}),
     topics: {
@@ -61,7 +63,11 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
       isSecureContext: true, addEventListener() {}, SpeechRecognition: voiceOnly ? null : SpeechRecognition,
       SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
       speechSynthesis: {
-        getVoices: () => [{lang:'en-US'}, {lang:'de-DE'}],
+        getVoices: () => [
+          {lang:'en-US', name:'English (Premium)'},
+          {lang:'de-DE', name:'Standard', localService:true},
+          {lang:'de-DE', name:'Deutsch (Natural)'}
+        ],
         speak(u) { utterances.push(u); u.onstart(); }, cancel() {}
       }
     }
@@ -83,8 +89,11 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
   assert.equal(el('mic').disabled, true);
   for (const phrase of utterances) {
     assert.equal(phrase.voice.lang, 'de-DE');
+    assert.equal(phrase.voice.name, 'Deutsch (Natural)');
+    assert.equal(phrase.rate, .96);
     phrase.onend();
   }
+  assert(utterances.length < sample.lines.length);
   assert.equal(utterances.map(u => u.text).join(' '), text);
   assert.equal(el('mic').disabled, false);
   assert.equal(el('read-progress').value, 0);
@@ -109,13 +118,15 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
   assert.equal(q.el('read-progress').value, 50);
   q.el('mic').onclick();
   const noisy = count => words.map((w, i) => i < count ? 'falsch' : w).join(' ');
-  q.mic().say(noisy(11));
+  q.mic().say(noisy(26));
   assert.equal(q.el('restart').hidden, false);
+  assert.match(q.el('mic-help').textContent, /50%/);
   assert.equal(q.saves(), 0);
   q.el('restart').onclick();
   assert.equal(q.el('read-progress').value, 50);
-  q.mic().say(noisy(10));
+  q.mic().say(noisy(25));
   assert.equal(q.el('rounds').textContent, 'Читання 3 з 3');
+  assert.equal((await lesson(3, storage)).el('read-progress').value, 100);
   const previous = q.mic();
   previous.onend();
   assert.notEqual(q.mic(), previous);
@@ -137,5 +148,17 @@ async function lesson(recall, storage = new Map(), user = 'student', voiceOnly =
   demo.el('listen').onclick();
   demo.utterances[0].onend();
   assert.equal(demo.utterances.length, 1);
+  const prefs = new Map();
+  const custom = await lesson(1, prefs);
+  custom.el('listen').onclick();
+  custom.utterances[0].onerror();
+  assert.equal(custom.utterances[1].voice.name, 'Standard');
+  custom.el('voice-choice').value = 'Standard';
+  custom.el('voice-rate').value = '0.8';
+  custom.el('voice-rate').onchange();
+  const reopened = await lesson(1, prefs);
+  reopened.el('listen').onclick();
+  assert.equal(reopened.utterances[0].voice.name, 'Standard');
+  assert.equal(reopened.utterances[0].rate, .8);
   console.log('German voice, scroll, retry, pause, recovery, account isolation and 1–100 repeats passed');
 })().catch(error => { console.error(error); process.exitCode = 1; });
