@@ -142,13 +142,103 @@
   let due;
   let exercises;
 
+  const dialog = byId('topic-dialog');
+  const grid = byId('topic-grid');
   function selectTopic(index) {
     group = index;
-    dashboard();
+    if (dialog.open) dialog.close();
+    dashboard(false);
+    topicPicker.focus({preventScroll: true});
+    byId('topic-nav').scrollIntoView?.({block: 'start'});
   }
-  topicPicker.onchange = () => selectTopic(Number(topicPicker.value));
+  function illustration(id) {
+    const image = document.createElement('img');
+    image.src = './assets/journey.svg#' + id;
+    image.alt = '';
+    image.width = 120;
+    image.height = 108;
+    return image;
+  }
+  topicPicker.onclick = () => {
+    const data = topics.state();
+    grid.replaceChildren();
+    topics.themes.forEach((theme, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (i === group) button.setAttribute('aria-current', 'true');
+      const name = document.createElement('strong');
+      name.textContent = (i + 1) + '. ' + theme.title;
+      const progress = document.createElement('small');
+      const done = topics.lessons.filter((lesson, j) => lesson.group === i && topics.completed('A1', j, data) === 3);
+      progress.textContent = 'Пройдено ' + done.length + ' з ' + theme.lessons.length;
+      button.append(illustration('theme' + i), name, progress);
+      button.onclick = () => selectTopic(i);
+      grid.append(button);
+    });
+    dialog.showModal();
+    grid.children[group].scrollIntoView?.({block: 'nearest'});
+  };
+  byId('close-topics').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  };
   byId('prev-topic').onclick = () => selectTopic(group - 1);
   byId('next-topic').onclick = () => selectTopic(group + 1);
+
+  function renderSteps(a1, blocked) {
+    const steps = byId('steps');
+    steps.replaceChildren();
+    const data = topics.state();
+    const labels = ['Тест із підказками', 'Читання вголос', 'Тест без підказок'];
+    let completed = 0;
+    let current = false;
+    const total = a1 ? topics.lessons.length : course.goals.length;
+    for (let index = 0; index < total; index++) {
+      const done = topics.completed(level, index, data);
+      completed += done;
+      const lesson = a1 && topics.lessons[index];
+      if (a1 && lesson.group !== group) continue;
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      title.textContent = a1 ? lesson.title : 'Заняття ' + (index + 1);
+      const size = document.createElement('small');
+      size.textContent = 'Слів і виразів — ' + (a1 ? lesson.ids.length : topics.refs(level, index).length || course.goals[index]);
+      const intro = document.createElement('div');
+      intro.className = 'lesson-art';
+      intro.append(illustration('lesson' + (a1 ? index : 76 + (levels.indexOf(level) - 1) * 3 + index)));
+      const info = document.createElement('div');
+      info.append(title, size);
+      intro.append(info);
+      item.append(intro);
+      const actions = document.createElement('div');
+      actions.className = 'lesson-actions';
+      for (const [phase, label] of labels.entries()) {
+        const locked = !blocked && phase > done;
+        const link = document.createElement(locked ? 'span' : 'a');
+        link.className = phase < done ? 'passed' : phase === done && !blocked ? 'available' : 'waiting';
+        if (!locked) link.href = blocked ? due.url : course.url(level, index, phase);
+        else link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('aria-label', title.textContent + ' · ' + label +
+          (blocked ? ' · Спершу повторення' : phase < done ? ' · Виконано' : locked ? ' · Після попереднього кроку' : ''));
+        const badge = document.createElement('span');
+        badge.textContent = phase < done ? '✓' : String(phase + 1);
+        const text = document.createElement('span');
+        text.textContent = label;
+        link.append(badge, text);
+        if (!blocked && phase === done && !current) {
+          current = true;
+          link.setAttribute('aria-current', 'step');
+        }
+        actions.append(link);
+      }
+      item.append(actions);
+      steps.append(item);
+    }
+    byId('route-count').textContent = completed === total * 3 ? 'Маршрут пройдено!' :
+      'Виконано ' + completed + ' з ' + total * 3 + ' кроків';
+  }
 
   function dashboard(focus = true) {
     picker.value = level;
@@ -159,7 +249,7 @@
     byId('practice-link').hidden = blocked;
     byId('review-alert').hidden = !blocked;
     byId('review-now').href = byId('review-link').href = due.url;
-    byId('review-link').textContent = due.words.size ? 'Повторити слова' : 'Повторити читання';
+    byId('review-link').textContent = 'Повторити слова';
     byId('review-link').hidden = !blocked;
     byId('due').textContent = due.label;
     const words = new Set(exercises[level].map(item => item.wordId));
@@ -170,68 +260,14 @@
     byId('vocabulary').textContent = 'Вивчено слів і виразів — ' + known + ' з ' + words.size;
     byId('topic-nav').hidden = byId('topic-pages').hidden = !a1;
     if (a1) {
-      topicPicker.value = group;
       const theme = topics.themes[group];
+      byId('topic-title').textContent = theme.title;
       const size = theme.lessons.reduce((sum, lesson) => sum + lesson.ids.length, 0);
       byId('topic-info').textContent = 'Тема ' + (group + 1) + ' з ' + topics.themes.length + ' · Слів і виразів — ' + size;
       byId('prev-topic').disabled = group === 0;
       byId('next-topic').disabled = group === topics.themes.length - 1;
     }
-    const steps = byId('steps');
-    steps.replaceChildren();
-    const total = (a1 ? topics.lessons.length : course.goals.length) * 2;
-    let completed = 0;
-    let current = null;
-    for (let step = 1; step <= total; step++) {
-      const index = Math.floor((step - 1) / 2);
-      const reading = step % 2 === 0;
-      const lesson = a1 && topics.lessons[index];
-      const refs = !a1 && course.readingRefs(level, reading ? step : step + 1);
-      const done = a1 ? topics.done(step) : course.read(course.stepKey(level, step)) === true || (!reading && refs.length > 0);
-      if (done) completed++;
-      if (a1 && lesson.group !== group) continue;
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      const needsQuiz = a1 && reading && !topics.done(step - 1);
-      link.href = blocked ? due.url : './' + (reading && !needsQuiz ? 'reading' : 'test') +
-        '.html?level=' + level + '&step=' + (needsQuiz ? step - 1 : step);
-      const icon = document.createElement('span');
-      icon.className = 'scene';
-      icon.setAttribute('aria-hidden', 'true');
-      const image = document.createElement('img');
-      const scene = a1 ? [0,2,1,3,4,1,5,6,7,2,3,8,4,6,7,0,3][group] : index;
-      image.src = './assets/scenes.svg#' + (reading ? 'read' : 'quiz') + scene;
-      image.alt = '';
-      icon.append(image);
-      const label = document.createElement('span');
-      const name = document.createElement('strong');
-      name.textContent = lesson ? lesson.title : reading ? 'Читання вголос' : 'Тест на слова';
-      const subtitle = document.createElement('small');
-      subtitle.textContent = lesson
-        ? (reading ? 'Читання вголос' : 'Тест на слова · ' + lesson.ids.length)
-        : reading ? (refs.length ? 'Слова з тесту · ' + refs.length : 'Після тесту — з вашими словами')
-          : course.goals[index] + ' правильних відповідей';
-      label.append(name, subtitle);
-      if (done) {
-        item.className = 'done';
-        subtitle.append(' · Виконано');
-      } else if (blocked || needsQuiz) {
-        item.className = 'waiting';
-        subtitle.append(blocked ? ' · Після повторення' : ' · Після тесту');
-      } else if (!current) {
-        current = link;
-        item.className = 'current';
-        link.setAttribute('aria-current', 'step');
-        const go = document.createElement('span');
-        go.textContent = 'Почати';
-        go.className = 'go';
-        label.append(go);
-      }
-      link.append(icon, label);
-      item.append(link);
-      steps.append(item);
-    }
-    byId('route-count').textContent = completed === total ? 'Маршрут пройдено!' : 'Виконано ' + completed + ' з ' + total + ' занять';
+    renderSteps(a1, blocked);
     show('journey', focus);
   }
 
@@ -239,8 +275,8 @@
     try {
       [materials, exercises] = await Promise.all([course.load(), fetchExercises(), course.refresh(), topics.load(), accountReady]);
       due = topics.pending(exercises);
-      topics.themes.forEach((theme, i) => topicPicker.add(new Option((i + 1) + '. ' + theme.title, i)));
-      const next = topics.lessons.findIndex((lesson, i) => !topics.done(2 * i + 2));
+      const data = topics.state();
+      const next = topics.lessons.findIndex((lesson, i) => topics.completed('A1', i, data) < 3);
       const requested = Number(new URLSearchParams(location.search).get('topic')) - 1;
       group = topics.themes[requested] ? requested : (topics.lessons[next]?.group ?? 0);
       for (const value of levels) {

@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Головна · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=topics1">
-  <link rel="stylesheet" href="./css/course.css?v=topics2">
+  <link rel="stylesheet" href="./css/site.css?v=path3">
+  <link rel="stylesheet" href="./css/course.css?v=path3">
   <script src="./js/supabase-config.js" defer></script>
   <script src="./js/account.js?v=restore-session" defer></script>
-  <script src="./js/progress.js?v=topics1" defer></script>
-  <script src="./js/course.js?v=topics1" defer></script>
-  <script src="./js/topics.js?v=topics1" defer></script>
-  <script src="./js/site.js?v=topics1" defer></script>
-  <script src="./js/home.js?v=topics1" defer></script>
+  <script src="./js/progress.js?v=path3" defer></script>
+  <script src="./js/course.js?v=path3" defer></script>
+  <script src="./js/topics.js?v=path3" defer></script>
+  <script src="./js/site.js?v=path3" defer></script>
+  <script src="./js/home.js?v=path3" defer></script>
 </head>
 <body class="page-index">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -69,9 +69,16 @@
             <img src="./assets/berlin.svg" width="540" height="460" alt="">
           </div>
           <div id="topic-nav" hidden>
-            <label for="topic-picker">Тема</label>
-            <select id="topic-picker"></select>
-            <p id="topic-info"></p>
+            <button type="button" id="topic-picker" aria-haspopup="dialog" aria-controls="topic-dialog">
+              <span><strong id="topic-title"></strong><small id="topic-info"></small></span>
+              <span class="change-topic">Змінити</span>
+            </button>
+            <dialog id="topic-dialog" aria-labelledby="topic-heading">
+              <header><h2 id="topic-heading">Оберіть тему A1</h2>
+                <button type="button" id="close-topics" aria-label="Закрити" autofocus>×</button>
+              </header>
+              <div id="topic-grid"></div>
+            </dialog>
           </div>
           <ol id="steps"></ol>
           <div id="topic-pages" hidden><button class="text-button" id="prev-topic">‹ Попередня тема</button><button class="text-button" id="next-topic">Наступна тема ›</button></div>

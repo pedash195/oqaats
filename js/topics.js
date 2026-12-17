@@ -23,37 +23,55 @@ const topics = (() => {
     return catalog;
   }
 
-  // Compact per-lesson record: last practice day, reviewed word bits, first
-  // reading day (0 = unread, -1 = the next-day reading is complete).
+  // Per lesson: practice day, reviewed word bits, reading completed, recall
+  // completed, and (for randomized courses only) the exact quiz variants.
+  // Old reading dates and -1 both represent a completed reading.
   function state() {
     const saved = course.read(key);
-    return Array.isArray(saved) ? saved.slice(0, lessons.length) : [];
+    if (saved?.version === 2) return saved;
+    const data = { version: 2, A1: Array.isArray(saved) ? saved : [] };
+    for (const level of levels.slice(1)) {
+      data[level] = course.goals.map((goal, i) => {
+        const refs = course.readingRefs(level, i * 2 + 2);
+        if (!refs.length) return null;
+        return [0, 0, Number(Boolean(course.read(course.stepKey(level, i * 2 + 2)))), 0, refs];
+      });
+    }
+    return data;
   }
-  function done(step) {
-    const row = state()[Math.floor((step - 1) / 2)];
-    return Boolean(row && (step % 2 || row[2]));
+
+  function completed(level, index, data = state()) {
+    const row = data[level][index];
+    return !row ? 0 : row[3] ? 3 : row[2] ? 2 : 1;
+  }
+
+  function refs(level, index) {
+    return state()[level][index]?.[4] || [];
   }
 
   async function update(change) {
     async function write() {
       await course.refresh();
-      const rows = state().map(row => row?.slice() ?? null);
-      change(rows);
-      await course.save(key, rows);
+      const data = JSON.parse(JSON.stringify(state()));
+      change(data);
+      await course.save(key, data);
     }
     if (navigator.locks) return navigator.locks.request(progressKey + key, write);
     return write();
   }
 
-  function complete({index, step}, repeat = false) {
-    return update(rows => {
-      const row = rows[index];
-      if (step % 2) {
-        if (!row) rows[index] = [day(), (1 << lessons[index].ids.length) - 1, 0];
+  function complete({level, index, phase}, variants) {
+    return update(data => {
+      const current = completed(level, index, data);
+      if (current > phase) return;
+      if (current !== phase) throw new Error('Prerequisite missing');
+      if (phase === 0) {
+        const size = level === 'A1' ? lessons[index].ids.length : variants.length;
+        const row = [day(), (1 << size) - 1, 0, 0];
+        if (level !== 'A1') row.push(variants);
+        data[level][index] = row;
       } else {
-        if (!row) throw new Error('Quiz missing');
-        if (repeat && row[2] > 0 && row[2] < day()) row[2] = -1;
-        else if (!row[2]) row[2] = day();
+        data[level][index][phase + 1] = 1;
       }
     });
   }
@@ -97,44 +115,56 @@ const topics = (() => {
     };
   }
 
+  function forEachWord(data, visit) {
+    for (const level of levels) {
+      data[level].forEach((row, i) => {
+        if (!row) return;
+        const ids = level === 'A1' ? lessons[i].ids : row[4].map(ref => ref.split(':')[0]);
+        ids.forEach((id, position) => visit(id, row, 1 << position));
+      });
+    }
+  }
+
   function pending(exercises) {
     const words = collectDueReviews(exercises);
-    const readings = [];
-    const active = new Map();
+    const data = state();
     const today = day();
-    const rows = state();
-    lessons.forEach((lesson, index) => {
-      const row = rows[index];
-      if (!row) return;
-      if (row[2] > 0 && row[2] < today) readings.push(index);
-      lesson.ids.forEach((id, position) => {
-        if (row[0] === today && (row[1] & (1 << position))) return;
-        if (readWord(id).stage === 'learned') return;
-        active.set(id, []);
-      });
+    const active = new Map();
+    const learned = new Set();
+    forEachWord(data, (id, row, bit) => {
+      if (row[0] === today && (row[1] & bit)) return;
+      if (readWord(id).stage === 'learned') learned.add(id);
+      else active.set(id, []);
     });
-    if (active.size) {
-      for (const q of exercises.A1) active.get(q.wordId)?.push(q);
-      for (const [id, variants] of active) words.set(id, variants);
+    // On a day between scheduled reviews, practise up to five familiar words
+    // without advancing their spaced-repetition intervals.
+    if (!active.size && !words.size && data.reviewDay !== today && learned.size) {
+      const pool = [...learned];
+      for (let i = 0; i < Math.min(5, pool.length); i++) {
+        active.set(pool[(today + i) % pool.length], []);
+      }
     }
-    const count = words.size + readings.length;
-    const url = words.size ? './test.html?review=1' : readings.length
-      ? './reading.html?level=A1&step=' + (2 * readings[0] + 2) + '&repeat=1' : './index.html';
-    const label = count ? 'Слів — ' + words.size + ' · Текстів — ' + readings.length : 'На сьогодні повторень немає.';
-    return { words, readings, count, url, label };
+    if (active.size) {
+      for (const list of Object.values(exercises)) {
+        for (const q of list) active.get(q.wordId)?.push(q);
+      }
+      for (const [id, variants] of active) if (variants.length) words.set(id, variants);
+    }
+    const count = words.size;
+    const url = count ? './test.html?review=1' : './index.html';
+    const label = count ? 'Без підказок · Слів до повторення — ' + count
+      : data.reviewDay === today ? 'На сьогодні все повторено!' : 'На сьогодні повторень немає.';
+    return { words, count, url, label };
   }
 
   function reviewed(ids) {
     const today = day();
-    return update(rows => {
-      lessons.forEach((lesson, index) => {
-        const row = rows[index];
-        if (!row) return;
-        lesson.ids.forEach((id, position) => {
-          if (!ids.has(id)) return;
-          if (row[0] !== today) { row[0] = today; row[1] = 0; }
-          row[1] |= 1 << position;
-        });
+    return update(data => {
+      data.reviewDay = today;
+      forEachWord(data, (id, row, bit) => {
+        if (!ids.has(id)) return;
+        if (row[0] !== today) { row[0] = today; row[1] = 0; }
+        row[1] |= bit;
       });
     });
   }
@@ -148,6 +178,6 @@ const topics = (() => {
     window.setTimeout(check, midnight - Date.now());
   }
   watchDay();
-  return { load, questions, passage, done, complete, pending, reviewed,
+  return { load, questions, passage, completed, state, refs, complete, pending, reviewed,
     get lessons() { return lessons; }, get themes() { return themes; } };
 })();

@@ -239,10 +239,40 @@ async function loadExercise() {
     }
     const route = course.currentStep(false);
     if (!review && params.has('step') && !route) return location.replace('./index.html');
-    const questions = review
-      ? shuffle([...due.words.values()]).slice(0, reviewSessionSize)
-        .map(variants => variants[Math.floor(Math.random() * variants.length)])
-      : route?.level === 'A1' ? shuffle(topics.questions(route.index, exercises)) : exercises[level];
+    if (route) {
+      const prerequisite = course.prerequisite(route);
+      if (prerequisite) return location.replace(prerequisite);
+    }
+    let questions = exercises[level];
+    if (review) {
+      questions = shuffle([...due.words.values()]).slice(0, reviewSessionSize)
+        .map(variants => variants[Math.floor(Math.random() * variants.length)]);
+    } else if (route && level === 'A1') {
+      questions = shuffle(topics.questions(route.index, exercises));
+    } else if (route) {
+      const refs = topics.refs(level, route.index);
+      if (refs.length) {
+        questions = shuffle(refs.map(ref => {
+          const [id, variant] = ref.split(':');
+          const variants = exercises[level].filter(q => q.wordId === id);
+          return variants[Number(variant)] || variants[0];
+        }));
+      } else {
+        const next = createPracticeQueue(questions);
+        const selected = new Map();
+        const goal = course.goals[route.index];
+        for (let i = 0; i < goal; i++) {
+          const q = next();
+          if (q) selected.set(q.wordId, q);
+        }
+        // A nearly completed level can still provide a full three-part lesson.
+        for (const q of questions) {
+          if (selected.size >= goal) break;
+          if (!selected.has(q.wordId)) selected.set(q.wordId, q);
+        }
+        questions = shuffle([...selected.values()]);
+      }
+    }
     startPractice(questions, translations, loading, review, exercises);
   } catch {
     loading.textContent = 'Не вдалося завантажити завдання або прогрес. Оновіть сторінку.';
@@ -309,8 +339,8 @@ function startPractice(questions, translations, loading, review, exercises) {
   const routeStep = typeof course === 'undefined' ? null : course.currentStep(false);
   const stepCount = document.querySelector('#step-count');
   const topic = routeStep?.level === 'A1' && topics.lessons[routeStep.index];
-  const goal = topic ? questions.length : routeStep && course.goals[routeStep.index];
-  const pending = topic ? questions.slice() : [];
+  const goal = questions.length;
+  const pending = routeStep ? questions.slice() : [];
   const daily = new Set();
   if (topic) {
     document.querySelector('#exercise-title').textContent = topic.title;
@@ -337,7 +367,7 @@ function startPractice(questions, translations, loading, review, exercises) {
   spelling.dataset.result = 'correct';
   spelling.hidden = true;
   answer.after(spelling);
-  const nextPracticeQuestion = review || topic ? null : createPracticeQueue(questions);
+  const nextPracticeQuestion = review || routeStep ? null : createPracticeQueue(questions);
   let reviewIndex = 0;
   let question;
   let stage;
@@ -348,7 +378,7 @@ function startPractice(questions, translations, loading, review, exercises) {
   function showNext(previousFeedback = '') {
     const finished = routeStep && accepted.length >= goal;
     if (review) question = questions[reviewIndex++];
-    else if (topic) question = pending.shift();
+    else if (routeStep) question = pending.shift();
     else question = finished ? null : nextPracticeQuestion();
     if (!question) {
       exercise.hidden = true;
@@ -359,12 +389,17 @@ function startPractice(questions, translations, loading, review, exercises) {
       if (routeStep) {
         stepCount.hidden = true;
         if (finished) loading.textContent = `Заняття завершено! Правильних відповідей — ${accepted.length}.`;
-        const { level, step } = routeStep;
-        const refs = topic ? [] : accepted.length ? course.quizRefs(questions, accepted) : course.readingRefs(level, step + 1);
-        course.finish(routeStep, refs.length ? refs : true, () => {
+        const { level, index, phase } = routeStep;
+        const refs = !topic && phase === 0 ? course.quizRefs(exercises[level], accepted) : null;
+        course.finish(routeStep, refs, () => {
           const next = document.querySelector('#next-reading');
-          next.href = './reading.html?level=' + level + '&step=' + (step + 1);
-          next.hidden = false;
+          if (phase === 0) {
+            next.href = course.url(level, index, 1);
+            next.hidden = false;
+          } else {
+            loading.textContent = 'Підтему завершено! Правильних відповідей — ' + goal + '.';
+            document.querySelector('#review-home').classList.add('primary');
+          }
           document.querySelector('#review-home').hidden = false;
         });
       }
@@ -374,7 +409,7 @@ function startPractice(questions, translations, loading, review, exercises) {
           const link = document.querySelector('#review-home');
           if (due.count) {
             loading.textContent = 'Залишилося повторити. ' + due.label;
-            link.textContent = due.words.size ? 'Продовжити повторення →' : 'Повторити читання →';
+            link.textContent = 'Продовжити повторення →';
             link.href = due.url;
           }
           link.classList.add('primary');
@@ -396,16 +431,20 @@ function startPractice(questions, translations, loading, review, exercises) {
       meter.setAttribute('aria-label', 'Прогрес заняття з повторення');
       meter.max = questions.length;
       meter.value = reviewIndex - 1;
-      document.querySelector('#word-stage').textContent = stage === 'guided' ? 'Повторення з підказками' : 'Повторення без підказок';
+      document.querySelector('#word-stage').textContent = 'Повторення без підказок';
       document.querySelector('#test-streak').textContent = `${reviewIndex} з ${questions.length}`;
-    } else if (stage === 'learned') {
-      document.querySelector('#word-stage').textContent = 'Вивчене слово';
-      document.querySelector('#test-streak').textContent = '✓';
-      document.querySelector('#test-meter').max = document.querySelector('#test-meter').value = 1;
+    } else if (routeStep) {
+      const meter = document.querySelector('#test-meter');
+      meter.setAttribute('aria-label', 'Прогрес тесту');
+      meter.max = goal;
+      meter.value = accepted.length;
+      document.querySelector('#word-stage').textContent = routeStep.phase === 0
+        ? 'Крок 1 з 3 · З підказками' : 'Крок 3 з 3 · Без підказок';
+      document.querySelector('#test-streak').textContent = (accepted.length + 1) + ' з ' + goal;
     } else {
       updateStreak(stage, current.streak);
     }
-    const guided = stage === 'guided';
+    const guided = !review && (routeStep ? routeStep.phase === 0 : stage === 'guided');
     hintList.hidden = !guided;
 
     answer.value = '';
@@ -472,11 +511,15 @@ function startPractice(questions, translations, loading, review, exercises) {
     let result;
     try {
       if (stage === 'learned') {
-        result = review ? await saveReview(question.wordId, correct) : { stage, streak: 0 };
+        result = review && reviewIsDue(readStoredWord(question.wordId), Date.now())
+          ? await saveReview(question.wordId, correct) : { stage, streak: 0 };
+      } else if (routeStep?.phase === 0 && stage === 'recall') {
+        // A guided replay cannot earn or reset an independent recall streak.
+        result = { stage };
       } else {
         result = await saveAttempt(question.wordId, stage, correct);
-        if (result && review) daily.add(question.wordId);
       }
+      if (result && review) daily.add(question.wordId);
     } catch {
       feedback.textContent = 'Не вдалося зберегти прогрес. Спробуйте ще раз.';
       submitted = false;
@@ -486,7 +529,7 @@ function startPractice(questions, translations, loading, review, exercises) {
       return;
     }
 
-    if (topic && (!correct || !result)) pending.push(question);
+    if (routeStep && (!correct || !result)) pending.push(question);
     if (review && result) {
       reviewed++;
       if (correct) reviewCorrect++;
@@ -496,6 +539,7 @@ function startPractice(questions, translations, loading, review, exercises) {
     if (correct) {
       if (routeStep && result) {
         accepted.push(question);
+        document.querySelector('#test-meter').value = accepted.length;
         stepCount.textContent = `Правильних відповідей — ${accepted.length} з ${goal}`;
         if (accepted.length === goal) nextButton.textContent = 'Завершити заняття';
       }
@@ -506,7 +550,7 @@ function startPractice(questions, translations, loading, review, exercises) {
         const date = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long' })
           .format(new Date(result.reviewDueAt));
         detail = `Наступне повторення: ${date}.`;
-      } else if (result.stage !== stage) {
+      } else if (!routeStep && result.stage !== stage) {
         detail = result.stage === 'learned'
           ? `Слово ${question.answer} вивчено!`
           : 'Перший етап завершено. Наступного разу це слово буде без варіантів.';
@@ -516,7 +560,7 @@ function startPractice(questions, translations, loading, review, exercises) {
         return;
       }
 
-      if (!review && result && stage !== 'learned') {
+      if (!routeStep && !review && result && stage !== 'learned') {
         updateStreak(stage, result.stage === stage ? result.streak : readTargets()[stage]);
       }
       const { characters, typoIndex } = match;
@@ -537,12 +581,12 @@ function startPractice(questions, translations, loading, review, exercises) {
       if (!result) {
         feedback.textContent = `Правильна відповідь — ${question.answer}. Прогрес уже оновлено.`;
       } else if (review) {
+        feedback.textContent = 'Правильна відповідь — ' + question.answer + '.';
+      } else if (routeStep) {
         for (const hint of hintList.children) {
           if (hint.textContent === question.answer) hint.classList.add('hint-correct');
         }
-        feedback.textContent = `Правильна відповідь — ${question.answer}. Повторимо завтра.`;
-      } else if (stage === 'learned') {
-        feedback.textContent = `Правильна відповідь — ${question.answer}. Спробуйте ще раз.`;
+        feedback.textContent = 'Правильна відповідь — ' + question.answer + '. Картка повернеться в кінці тесту.';
       } else {
         updateStreak(stage, 0);
         for (const hint of hintList.children) {
