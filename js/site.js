@@ -31,6 +31,15 @@ if (profileLabel && typeof authReady !== 'undefined') {
 }
 
 const googleLogin = document.querySelector('#google-login');
+if (googleLogin && accountConfigured) {
+  fetch(supabaseConfig.url+'/auth/v1/settings',{headers:{apikey:supabaseConfig.publishableKey}})
+    .then(r=>r.ok ? r.json() : null)
+    .then(settings=>{
+      if (!settings?.external) return;
+      document.querySelector('#apple-login').hidden = !settings.external.apple;
+      googleLogin.hidden = !settings.external.google;
+    }).catch(()=>{ /* Email and the configured Google login remain available. */ });
+}
 for (const provider of ['google','apple']) {
   if (!googleLogin) break;
   const social = document.querySelector('#'+provider+'-login');

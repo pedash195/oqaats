@@ -128,6 +128,7 @@ const syncCourse = (() => {
       } else if (key?.startsWith(prefix+'reader:guest:')) get(key.slice(prefix.length));
     }
     const doc = legacy({words,targets:get('targets')},{course_level:get('course_level'),a1_topics_v1:get('a1_topics_v1')},'guest');
+    doc.progress.groups = get('guest-groups') || {};
     const pending = get('guest-review');
     if (Array.isArray(pending) && pending.length) doc.progress.unfinishedReview = pending;
     const voice = readSaved('voice:guest',null);

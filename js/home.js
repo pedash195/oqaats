@@ -194,6 +194,10 @@
     if (typeof syncCourse !== 'undefined' && syncCourse.current) {
       const selected = level;
       syncCourse.commit(doc=>{ doc.progress.groups[selected]=selected+'-'+index; });
+    } else if (!accountUser) {
+      const groups = readSaved('guest-groups',{});
+      groups[level] = level+'-'+index;
+      localStorage.setItem(progressKey+'guest-groups',JSON.stringify(groups));
     }
     rememberGroup();
     if (dialog.open) dialog.close();
@@ -421,7 +425,7 @@
       const requested = params.get('level');
       level = courseIds.includes(requested) ? requested : course.read('course_level');
       if (courseIds.includes(level)) {
-        const stored = typeof syncCourse === 'undefined' ? null : syncCourse.current?.progress.groups[level];
+        const stored = accountUser ? syncCourse.current?.progress.groups[level] : readSaved('guest-groups',{})[level];
         group = defaultGroup(params.has('topic') ? Number(params.get('topic')) - 1 : Number(stored?.split('-')[1]));
         dashboard(false);
       } else show('welcome', false);

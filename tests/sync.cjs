@@ -48,6 +48,7 @@ function browser(id) {
   const put=(k,v)=>localStorage.setItem(prefix+k,JSON.stringify(v));
   put('targets',{guided:4,recall:5});
   put('course_level','A2');
+  put('guest-groups',{A2:'A2-3'});
   put('a1_topics_v1',{version:2,A1:[[20001,31,0,0]],tracks:{A2:{steps:'6',day:20001,partial:{}}}});
   put('reader:guest:A1:0',{passed:['101','111']});
   put('word:hallo',{stage:'learned',streak:0,reviewStep:2,reviewDueAt:'2026-12-19T12:00:00+00:00'});
@@ -72,6 +73,7 @@ function browser(id) {
   await a.syncCourse.migrate();
   assert.equal(localStorage.getItem(prefix+'word:hallo'),null);
   const remote=()=>cloud.get('ada').document;
+  assert.equal(remote().progress.groups.A2,'A2-3');
   assert.equal(remote().progress.words.hallo.interval,2);
   assert.equal(remote().progress.words.hallo.due,Date.parse('2026-12-19T12:00:00Z'));
   assert.equal(a.topics.completed('A2',3),3);
