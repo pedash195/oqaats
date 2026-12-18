@@ -31,21 +31,27 @@ if (profileLabel && typeof authReady !== 'undefined') {
 }
 
 const googleLogin = document.querySelector('#google-login');
-if (googleLogin) {
-  googleLogin.addEventListener('click', async () => {
+for (const provider of ['google','apple']) {
+  if (!googleLogin) break;
+  const social = document.querySelector('#'+provider+'-login');
+  social.addEventListener('click', async () => {
     const feedback = document.querySelector('#google-feedback');
-    googleLogin.disabled = true;
-    feedback.textContent = 'Відкриваю вхід через Google…';
+    social.disabled = true;
+    feedback.textContent = 'Відкриваю вхід…';
     try {
       await authReady;
+      if (document.getElementById('guest-transfer').checked)
+        sessionStorage.setItem('oqaats:v1:social-transfer',String(Date.now()));
+      else sessionStorage.removeItem('oqaats:v1:social-transfer');
       const { error } = await accountClient.auth.signInWithOAuth({
-        provider: 'google',
+        provider,
         options: { redirectTo: new URL('./profile.html', location.href).href }
       });
       if (error) throw error;
     } catch {
-      feedback.textContent = 'Не вдалося відкрити вхід через Google. Спробуйте ще раз.';
-      googleLogin.disabled = false;
+      sessionStorage.removeItem('oqaats:v1:social-transfer');
+      feedback.textContent = 'Не вдалося відкрити вхід. Спробуйте ще раз.';
+      social.disabled = false;
     }
   });
 }
@@ -71,6 +77,10 @@ if (login) {
         return;
       }
       changingAccount = true;
+      sessionStorage.removeItem('oqaats:v1:social-transfer');
+      if (document.getElementById('guest-transfer').checked)
+        localStorage.setItem('oqaats:v1:transfer',email.toLowerCase());
+      else localStorage.removeItem('oqaats:v1:transfer');
       const { data, error } = register
         ? await accountClient.auth.signUp({ email, password, options: {
           emailRedirectTo: new URL('./profile.html', location.href).href
@@ -84,6 +94,7 @@ if (login) {
         document.querySelector('#password').value = '';
       }
     } catch (error) {
+      if (changingAccount) localStorage.removeItem('oqaats:v1:transfer');
       feedback.textContent = error.code === 'invalid_credentials'
         ? 'Неправильна електронна пошта або пароль.'
         : error.code === 'email_not_confirmed'
@@ -139,6 +150,27 @@ async function initializeProfile() {
   });
   try {
     await accountReady;
+    if (accountUser && syncCourse.current) {
+      const form = document.getElementById('cloud-profile');
+      const prefs = syncCourse.current.preferences;
+      form.hidden = false;
+      const name = document.getElementById('cloud-name');
+      name.value = prefs.displayName || '';
+      const avatar = document.getElementById('cloud-avatar');
+      for (const emoji of ['🦊','🐼','🐨','🦉','🐳','🌿','☀️','🚀']) avatar.add(new Option(emoji,emoji));
+      avatar.value = prefs.avatar || '';
+      form.onsubmit = async event=>{
+        event.preventDefault();
+        await syncCourse.commit(doc=>Object.assign(doc.preferences,{displayName:name.value.trim(),avatar:avatar.value}));
+      };
+      const transfer = document.getElementById('import-guest');
+      transfer.hidden = !syncCourse.guest().entries.size;
+      transfer.onclick = async ()=>{
+        transfer.disabled = true;
+        try { await syncCourse.migrate(); location.reload(); }
+        catch { status.textContent='Дані гостя збережено. Спробуйте ще раз.'; transfer.disabled=false; }
+      };
+    }
     const targets = readTargets();
     guided.value = targets.guided;
     recall.value = targets.recall;
@@ -250,6 +282,11 @@ async function loadExercise() {
     }
     let questions = exercises[level];
     if (review) {
+      if (accountUser && syncCourse.current && due.words.size) {
+        syncCourse.commit(doc=>{ doc.progress.unfinishedReview = [...due.words.keys()]; });
+      } else if (!accountUser && typeof localStorage !== 'undefined' && due.words.size) {
+        localStorage.setItem(progressKey+'guest-review',JSON.stringify([...due.words.keys()]));
+      }
       questions = shuffle([...due.words.values()]).slice(0, reviewSessionSize)
         .map(variants => variants[Math.floor(Math.random() * variants.length)]);
     } else if (route) {
@@ -586,7 +623,20 @@ function startPractice(questions, translations, loading, review, exercises) {
       } else {
         result = await saveAttempt(question.wordId, stage, firstTry);
       }
-      if (result && review) daily.add(question.wordId);
+      if (result && review) {
+        daily.add(question.wordId);
+        if (!accountUser) {
+          const left = readSaved('guest-review',[]).filter(id=>id!==question.wordId);
+          if (left.length) localStorage.setItem(progressKey+'guest-review',JSON.stringify(left));
+          else localStorage.removeItem(progressKey+'guest-review');
+          await topics.reviewed(new Set([question.wordId]));
+        }
+        if (accountUser && syncCourse.current) syncCourse.commit(({progress:p})=>{
+          const word = p.words[question.wordId];
+          if (word) word.lastDay = Date.now();
+          if (p.unfinishedReview) p.unfinishedReview = p.unfinishedReview.filter(id=>id!==question.wordId);
+        });
+      }
     } catch {
       feedback.textContent = 'Не вдалося зберегти прогрес. Спробуйте ще раз.';
       submitted = false;

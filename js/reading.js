@@ -160,6 +160,8 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
   const rate = document.getElementById('voice-rate');
   const key = 'voice:' + (accountUser?.id || 'guest');
   const saved = readSaved(key, {});
+  const profile = typeof syncCourse !== 'undefined' && syncCourse.current;
+  if (profile) saved.rate = String(profile.preferences.speed);
   let preferred = saved.voice;
   rate.value = ['0.8', '0.96', '1.1'].includes(saved.rate) ? saved.rate : '0.96';
   const id = v => v.voiceURI || v.name;
@@ -174,6 +176,7 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     preferred = choice.value;
     try {
       localStorage.setItem(progressKey + key, JSON.stringify({ voice: preferred, rate: rate.value }));
+      if (profile) syncCourse.commit(doc=>{ doc.preferences.speed = Number(rate.value); });
     } catch { /* Playback is available even if device storage is disabled. */ }
   }
   refreshVoices();
@@ -326,7 +329,13 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
   const offset = () => passed.length * size;
   const checkpoint = 'reader:' + (accountUser?.id || 'guest') + ':' + step.level + ':' + step.index;
   // Only checkpoint accepted rounds. Never persist microphone input or transcripts.
+  const lessonID = step.level+'-'+step.index;
+  const shared = typeof syncCourse !== 'undefined' && syncCourse.current;
   function saveCheckpoint() {
+    if (shared) syncCourse.commit(({progress:p})=>{
+      if (done() || p.phases[lessonID]>=2) delete p.readPasses[lessonID];
+      else p.readPasses[lessonID] = Math.max(p.readPasses[lessonID] || 0,passed.length);
+    });
     try {
       if (done()) localStorage.removeItem(progressKey + checkpoint);
       else localStorage.setItem(progressKey + checkpoint, JSON.stringify({ text: model.text, passed }));
@@ -362,6 +371,13 @@ function setupVoice({ text, offsets, tokens, mic, restart, passage, getOffset, f
     passed.forEach((bits, i) => color(i * size, [...bits].map(Number), size));
   }
 
+  // Other devices transfer a count, never raw speech or fabricated matches.
+  const rounds = shared?.progress?.readPasses[lessonID] || 0;
+  while (passed.length < Math.min(rounds,repeats-1)) {
+    const start = passed.length*size;
+    for (let i=start;i<start+size;i++) tokens[i].className = 'heard';
+    passed.push('');
+  }
   let previewEnd = 0;
   function paint(partial = []) {
     let position = offset();

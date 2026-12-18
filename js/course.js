@@ -17,10 +17,16 @@ const course = (() => {
   }
 
   function read(key) {
+    if (accountUser && typeof syncCourse !== 'undefined' && syncCourse.current && key === 'course_level')
+      return syncCourse.current.progress.level;
     return accountUser ? accountUser.user_metadata?.[key] : readSaved(key, null);
   }
 
   async function save(key, value) {
+    if (accountUser && typeof syncCourse !== 'undefined' && syncCourse.current) {
+      if (key === 'course_level') return syncCourse.commit(doc=>{doc.progress.level=value;});
+      if (key === 'a1_topics_v1') return syncCourse.commit(doc=>syncCourse.importRoute(doc.progress,value));
+    }
     if (read(key) === value) return;
     if (accountUser) {
       const { data, error } = await accountClient.auth.updateUser({ data: { [key]: value } });
@@ -34,6 +40,8 @@ const course = (() => {
   async function refresh() {
     await authReady;
     if (!accountUser) return;
+    await accountReady;
+    if (typeof syncCourse !== 'undefined' && syncCourse.current) return;
     const { data, error } = await accountClient.auth.getUser();
     if (error || data.user?.id !== accountUser.id) throw new Error('Account unavailable');
     accountUser = data.user;

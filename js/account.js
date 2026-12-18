@@ -28,6 +28,17 @@ async function initializeAccount() {
 async function loadAccountProgress() {
   await authReady;
   if (!accountUser) return;
+  if (typeof syncCourse !== 'undefined') {
+    // Defer scripts can finish fetching at different times.
+    if (typeof topics === 'undefined') await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+    try { await syncCourse.open(); return; }
+    catch (error) {
+      // Existing installations keep the original RPCs until the migration is deployed.
+      if (error.code !== 'PGRST202') throw error;
+      const notice = document.getElementById('sync-status');
+      if (notice) notice.textContent = 'Синхронізація з iPhone ще не підключена. Гостьові дані залишилися у браузері.';
+    }
+  }
   const snapshot = await accountRpc('oqaats_snapshot');
   accountWords = new Map(Object.entries(snapshot.words));
   accountTargets = snapshot.targets;

@@ -45,6 +45,7 @@ function advanceWord({ stage, streak }, correct, targets) {
 }
 
 async function saveTargets(targets) {
+  if (accountUser && syncCourse.current) return syncCourse.commit(doc=>Object.assign(doc.preferences,targets));
   if (accountUser) {
     const { error } = await accountClient.from('oqaats_settings').upsert({ user_id: accountUser.id, ...targets });
     if (error) throw error;
@@ -55,6 +56,18 @@ async function saveTargets(targets) {
 }
 
 async function saveAttempt(wordId, stage, correct) {
+  if (accountUser && syncCourse.current) {
+    let result;
+    await syncCourse.commit(doc=>{
+      const w = doc.progress.words[wordId] ??= {stage:0,streak:0,interval:0};
+      if (['guided','recall','learned'][w.stage] !== stage) return;
+      result = advanceWord({stage,streak:w.streak},correct,doc.preferences);
+      w.stage = ['guided','recall','learned'].indexOf(result.stage);
+      w.streak = result.streak;
+      if (w.stage === 2) w.due = Date.now()+dayMs;
+    });
+    return result;
+  }
   if (accountUser) {
     const result = await accountRpc('oqaats_save_attempt', {
       p_account: accountUser.id,
@@ -103,6 +116,17 @@ function collectDueReviews(exercises, now = Date.now()) {
 }
 
 async function saveReview(wordId, correct) {
+  if (accountUser && syncCourse.current) {
+    let result;
+    await syncCourse.commit(doc=>{
+      const w = doc.progress.words[wordId];
+      if (!w || w.stage !== 2 || w.due > Date.now()) return;
+      w.interval = correct ? Math.min(w.interval+1,4) : 0;
+      w.due = Date.now()+reviewIntervals[w.interval]*dayMs;
+      result = {reviewStep:w.interval,reviewDueAt:new Date(w.due).toISOString()};
+    });
+    return result;
+  }
   if (accountUser) {
     const result = await accountRpc('oqaats_save_review', {
       p_account: accountUser.id, p_word_id: wordId, p_correct: correct

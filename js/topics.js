@@ -90,10 +90,12 @@ const topics = (() => {
 
   // Keep the original three random lessons and A1 rows intact. Extra routes use
   // one digit per lesson plus today's partial masks, keeping account metadata small.
-  function state() {
-    const saved = course.read(key);
+  function state(source) {
+    const saved = source ?? course.read(key);
+    const shared = !source && typeof syncCourse !== 'undefined' && syncCourse.current;
+    const finish = data => shared ? syncCourse.restoreRoute(data,shared.progress) : data;
     if (saved?.version === 2) {
-      const data = { ...saved };
+      const data = { ...saved, A1: (saved.A1 || []).slice() };
       for (const level of courseIds.slice(1)) {
         const rows = data[level] = (saved[level] || []).slice();
         const track = saved.tracks?.[level];
@@ -107,9 +109,9 @@ const topics = (() => {
             Number(phase >= 2), Number(phase === 3)];
         }
       }
-      return data;
+      return finish(data);
     }
-    const data = { version: 2, A1: Array.isArray(saved) ? saved : [] };
+    const data = { version: 2, A1: Array.isArray(saved) ? saved.slice() : [] };
     for (const level of courseIds.slice(1)) {
       if (level === 'drive') {
         data.drive = [];
@@ -121,7 +123,7 @@ const topics = (() => {
         return [0, 0, Number(Boolean(course.read(course.stepKey(level, i * 2 + 2)))), 0, refs];
       });
     }
-    return data;
+    return finish(data);
   }
 
   function pack(data) {
@@ -254,6 +256,12 @@ const topics = (() => {
       for (let i = 0; i < Math.min(5, pool.length); i++) {
         active.set(pool[(today + i) % pool.length], []);
       }
+    }
+    if (typeof syncCourse !== 'undefined' && syncCourse.current) {
+      for (const id of syncCourse.current.progress.unfinishedReview || []) active.set(id,[]);
+    }
+    if (typeof accountUser !== 'undefined' && !accountUser && typeof readSaved === 'function') {
+      for (const id of readSaved('guest-review',[])) active.set(id,[]);
     }
     if (active.size) {
       for (const list of Object.values(exercises)) {

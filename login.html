@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Вхід · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=profile-name">
+  <link rel="stylesheet" href="./css/site.css?v=movastep1">
   <script src="./js/supabase-config.js" defer></script>
-  <script src="./js/account.js?v=restore-session" defer></script>
-  <script src="./js/site.js?v=profile-name" defer></script>
+  <script src="./js/account.js?v=movastep1" defer></script>
+  <script src="./js/site.js?v=movastep1" defer></script>
 </head>
 <body class="page-login">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -26,9 +26,11 @@
   </header>
   <main id="main" class="shell">
     <section class="card account" aria-labelledby="login-title">
-      <h1 id="login-title">Вхід</h1>
-      <p>Увійдіть, щоб зберігати прогрес і продовжувати заняття на різних пристроях.</p>
+      <h1 id="login-title">Вхід і реєстрація</h1>
+      <p>Використовуйте той самий спосіб входу, що й у MovaStep на iPhone. Якщо ви вже маєте акаунт, гостьовий прогрес об’єднається з ним за вашим вибором.</p>
       <div class="stack">
+        <label class="transfer-choice"><input id="guest-transfer" type="checkbox" checked> Перенести прогрес гостя в цей акаунт після входу</label>
+        <button id="apple-login" class="primary" type="button">Продовжити з Apple</button>
         <button id="google-login" class="primary" type="button">Продовжити з Google</button>
         <p id="google-feedback" class="feedback" role="status"></p>
       </div>

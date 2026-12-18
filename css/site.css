@@ -377,3 +377,9 @@ dd { margin: 0; }
   .hints li { font-size: .875rem; }
   .exercise-actions svg { display: none; }
 }
+
+.transfer-choice { display: flex; align-items: center; gap: .75rem; line-height: 1.4; cursor: pointer; }
+.transfer-choice input { flex: 0 0 1.25rem; min-height: 1.25rem; margin: 0; accent-color: var(--green); }
+#cloud-profile select, #import-guest { font: inherit; border: 1px solid var(--line); padding: .65rem; border-radius: .8rem; }
+#import-guest { color: var(--green); background: white; cursor: pointer; }
+#sync-status { font-size: .9rem; }

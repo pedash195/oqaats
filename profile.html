@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#ffffff">
   <title>Профіль · Німецька онлайн</title>
-  <link rel="stylesheet" href="./css/site.css?v=profile-name">
+  <link rel="stylesheet" href="./css/site.css?v=movastep1">
   <script src="./js/supabase-config.js" defer></script>
-  <script src="./js/account.js?v=restore-session" defer></script>
-  <script src="./js/progress.js" defer></script>
-  <script src="./js/site.js?v=profile-name" defer></script>
+  <script src="./js/sync.js?v=movastep1" defer></script>
+  <script src="./js/account.js?v=movastep1" defer></script>
+  <script src="./js/progress.js?v=movastep1" defer></script>
+  <script src="./js/course.js?v=movastep1" defer></script>
+  <script src="./js/topics.js?v=movastep1" defer></script>
+  <script src="./js/site.js?v=movastep1" defer></script>
 </head>
 <body class="page-profile">
   <a href="#main" class="skip">До основного вмісту</a>
@@ -37,6 +40,15 @@
         <button class="primary" id="profile-logout" type="button" hidden>Вийти</button>
         <a href="./lessons.html">Мої заняття</a>
       </div>
+      <p id="sync-status" role="status"></p>
+      <form class="stack" id="cloud-profile" hidden>
+        <label for="cloud-name">Ім’я</label>
+        <input id="cloud-name" maxlength="50" autocomplete="given-name">
+        <label for="cloud-avatar">Аватар</label>
+        <select id="cloud-avatar"><option value="">Без аватара</option></select>
+        <button class="primary" type="submit">Зберегти профіль</button>
+        <button id="import-guest" type="button" hidden>Перенести прогрес гостя в цей акаунт</button>
+      </form>
       <p id="profile-status" class="feedback" role="status"></p>
     </section>
     <section class="card account progress-settings" aria-labelledby="progress-settings-title">

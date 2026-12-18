@@ -191,6 +191,10 @@
   }
   function selectTopic(index) {
     group = index;
+    if (typeof syncCourse !== 'undefined' && syncCourse.current) {
+      const selected = level;
+      syncCourse.commit(doc=>{ doc.progress.groups[selected]=selected+'-'+index; });
+    }
     rememberGroup();
     if (dialog.open) dialog.close();
     dashboard(false);
@@ -417,9 +421,14 @@
       const requested = params.get('level');
       level = courseIds.includes(requested) ? requested : course.read('course_level');
       if (courseIds.includes(level)) {
-        group = defaultGroup(Number(params.get('topic')) - 1);
+        const stored = typeof syncCourse === 'undefined' ? null : syncCourse.current?.progress.groups[level];
+        group = defaultGroup(params.has('topic') ? Number(params.get('topic')) - 1 : Number(stored?.split('-')[1]));
         dashboard(false);
       } else show('welcome', false);
+      window.addEventListener?.('movastep-progress',()=>{
+        due = topics.pending(exercises);
+        if (!byId('journey').hidden && !dialog.open && !picker.disabled) dashboard(false);
+      });
     } catch {
       course.notice('Не вдалося завантажити маршрут. Оновіть сторінку або відкрийте «Мої заняття».');
     }

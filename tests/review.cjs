@@ -32,9 +32,10 @@ async function start(route = null) {
   store.set(key('Bahnhof'), JSON.stringify({stage:'learned', reviewStep: 2}));
   store.set(key('Straße'), JSON.stringify({stage:'recall', streak: 3}));
   let completed;
+  const checkpoints = [];
   const ctx = vm.createContext({
     accountUser: null, navigator: {}, window: {setTimeout() {}},
-    localStorage: {getItem: k => store.get(k), setItem: (k,v) => store.set(k,v)},
+    localStorage: {getItem: k => store.get(k), setItem: (k,v) => store.set(k,v),removeItem:k=>store.delete(k)},
     document: {
       querySelector: id => ['#login-form', '#google-login', '#progress-settings'].includes(id) ? null : el(id),
       querySelectorAll: () => [], addEventListener() {}, createElement: () => new Element()
@@ -45,9 +46,9 @@ async function start(route = null) {
       load() {}, pending: () => completed ? {count:0} : {
         count: questions.length, words: new Map(questions.map(q => [q.wordId, [q]]))
       },
-      reviewed: ids => { completed = Array.from(ids); }
+      reviewed: ids => { checkpoints.push(Array.from(ids)); }
     },
-    course: {currentStep: () => null, refresh() {}, persist(fn, done) { fn(); done(); }}
+    course: {currentStep: () => null, refresh() {}, persist(fn, done) { fn(); completed = checkpoints.at(-1); done(); }}
   });
   if (route) {
     ctx.fetch = async path => ({ok:true, json:async () => require('../' + path.split('?')[0])});
@@ -78,11 +79,11 @@ async function start(route = null) {
     field.handlers.keydown({key:'Enter', preventDefault() {}});
     return form.saving;
   }
-  return {el, field, form, type, meter, read, questions, ctx, focused: () => focused, completion: () => completed};
+  return {el, field, form, type, meter, read, questions, ctx, focused: () => focused, checkpoints, completion: () => completed};
 }
 
 async function check() {
-  const {el, field, form, type, meter, read, questions, focused, completion} = await start();
+  const {el, field, form, type, meter, read, questions, focused, completion, checkpoints} = await start();
   assert.equal(el('#hints-block').hidden, true);
   const first = el('#sentence-translation').textContent;
   const portrait = el('#dialogue-speaker').attributes.href;
@@ -110,6 +111,7 @@ async function check() {
   await type('guten morgen', true);
   assert.equal(meter.value, 2);
   assert.equal(read('Guten Morgen').streak, 1);
+  assert.deepEqual(checkpoints, [['Bahnhof'],['Guten Morgen']]);
   await type('Stra');
   assert.equal(meter.value, 2);
   assert.equal(form.hidden, false);
